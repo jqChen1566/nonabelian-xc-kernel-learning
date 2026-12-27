@@ -1,5 +1,7 @@
 # Public code and data release
 
+Repository: https://github.com/jqChen1566/nonabelian-xc-kernel-learning
+
 Companion release for the manuscript *Structure-preserving local learning of non-Abelian exchange-correlation response kernels in relativistic spinor density-functional theory* (Jianqi Chen and Juan Li).
 
 This package contains the computational/analysis scripts, processed numerical datasets, raw external-program inputs/outputs, and the ABACUS source patches needed to reproduce the numerical results and tables of the paper.
