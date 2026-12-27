@@ -1,0 +1,74 @@
+{
+  "program": "Quantum ESPRESSO 7.6 pw.x",
+  "calculation": "scf, PBE, fully relativistic PAW, noncollinear spin-orbit",
+  "input": "data/qe_external/mose2_pbe_2h_k12.in",
+  "output": "data/qe_external/mose2_pbe_2h_k12.out",
+  "structure": "2H-MoSe2 monolayer, a=3.288 Angstrom, c=20 Angstrom, z_Se=1.65 Angstrom",
+  "k_mesh": [
+    12,
+    12,
+    1
+  ],
+  "ecutwfc_ry": 60.0,
+  "ecutrho_ry": 480.0,
+  "pseudopotentials": [
+    "Mo.rel-pbe-spn-kjpaw_psl.1.0.0.UPF",
+    "Se.rel-pbe-n-kjpaw_psl.1.0.0.UPF"
+  ],
+  "total_energy_ry": -743.53787598,
+  "k_point_tpiba": [
+    0.3333,
+    0.5774,
+    0.0
+  ],
+  "k_bands_ev": [
+    -61.0254,
+    -61.0254,
+    -36.92,
+    -36.9023,
+    -34.481,
+    -34.4436,
+    -34.4205,
+    -34.4078,
+    -12.5384,
+    -12.4906,
+    -12.4184,
+    -12.4156,
+    -5.4976,
+    -5.3747,
+    -4.9646,
+    -4.7994,
+    -4.3844,
+    -4.3023,
+    -3.7671,
+    -3.7283,
+    -3.3488,
+    -3.1495,
+    -2.4263,
+    -2.3999,
+    -0.3638,
+    -0.177,
+    1.2235,
+    1.2453,
+    2.3674,
+    2.3787,
+    2.8386,
+    2.9834
+  ],
+  "n_occupied_spinor_bands": 26,
+  "k_valence_band_splitting_ev": 0.18680000000000002,
+  "k_gap_ev": 1.4005,
+  "highest_occupied_lowest_unoccupied_qe_ev": [
+    -0.177,
+    1.2235
+  ],
+  "reference_paper_r2scan": {
+    "split_ev": 0.14,
+    "gap_ev": 1.57
+  },
+  "reference_paper_jscan": {
+    "split_ev": 0.2,
+    "gap_ev": 1.53
+  },
+  "reference_experiment_split_ev": 0.18
+}

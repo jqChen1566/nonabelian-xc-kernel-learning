@@ -1,0 +1,227 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with PW JSCAN and unpolarized nspin=4 mGGA patches",
+  "system": "2H-MoSe2 monolayer, 4x4x1 k-mesh, 40/160 Ry, nspin=4 spinor SCF when SOC is on",
+  "cases": {
+    "r2scan_scalar": {
+      "energy_ev": -8461.097544318143,
+      "scf_iterations": 26,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          2.62201e-05,
+          0.0002310227,
+          -0.0003467825
+        ],
+        "Se1": [
+          3.39894e-05,
+          -0.0001876007,
+          0.2335008501
+        ],
+        "Se2": [
+          -6.02094e-05,
+          -4.34219e-05,
+          -0.2331540676
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3924.5909492363,
+          -2.64045e-05,
+          -2.19571e-05
+        ],
+        [
+          -2.64045e-05,
+          -3924.5905199401,
+          -1.17885e-05
+        ],
+        [
+          -2.19571e-05,
+          -1.17885e-05,
+          -3917.3419208431
+        ]
+      ],
+      "label": "R2SCAN scalar nspin=1"
+    },
+    "r2scan_nspin4_nosoc": {
+      "energy_ev": -8461.097544251972,
+      "scf_iterations": 32,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          7.9082e-06,
+          0.0001070994,
+          -0.0003807851
+        ],
+        "Se1": [
+          6.5623e-05,
+          -3.02559e-05,
+          0.2140990061
+        ],
+        "Se2": [
+          -7.35312e-05,
+          -7.68435e-05,
+          -0.2137182209
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3924.5437816895,
+          -9.41267e-05,
+          -4.10073e-05
+        ],
+        [
+          -9.41267e-05,
+          -3924.5436901072,
+          4.47682e-05
+        ],
+        [
+          -4.10073e-05,
+          4.47682e-05,
+          -3917.2964949029
+        ]
+      ],
+      "label": "R2SCAN nspin=4 no SOC"
+    },
+    "jscan_nspin4_nosoc": {
+      "energy_ev": -8461.097544140399,
+      "scf_iterations": 31,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          4.12114e-05,
+          0.0001476212,
+          -0.0010831051
+        ],
+        "Se1": [
+          3.6915e-05,
+          -7.39978e-05,
+          0.25168118
+        ],
+        "Se2": [
+          -7.81263e-05,
+          -7.36233e-05,
+          -0.2505980749
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3924.5731787913,
+          -0.0001520967,
+          -0.0001146089
+        ],
+        [
+          -0.0001520967,
+          -3924.5732736594,
+          -3.0343e-06
+        ],
+        [
+          -0.0001146089,
+          -3.0343e-06,
+          -3917.2493677737
+        ]
+      ],
+      "label": "JSCAN nspin=4 no SOC"
+    },
+    "r2scan_nspin4_soc": {
+      "energy_ev": -8461.099303743706,
+      "scf_iterations": 31,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          1.20533e-05,
+          4.931e-07,
+          0.000803737
+        ],
+        "Se1": [
+          -6.9974e-06,
+          -2.08609e-05,
+          0.2402628349
+        ],
+        "Se2": [
+          -5.0559e-06,
+          2.03678e-05,
+          -0.2410665719
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3924.1273871321,
+          6.45267e-05,
+          1.63874e-05
+        ],
+        [
+          6.45267e-05,
+          -3924.1274462037,
+          9.2145e-06
+        ],
+        [
+          1.63874e-05,
+          9.2145e-06,
+          -3916.7063180317
+        ]
+      ],
+      "label": "R2SCAN nspin=4 SOC"
+    },
+    "jscan_nspin4_soc": {
+      "energy_ev": -8461.102069024546,
+      "scf_iterations": 27,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          3.80123e-05,
+          0.000240967,
+          0.0004278976
+        ],
+        "Se1": [
+          0.0002031635,
+          9.65104e-05,
+          0.2441351535
+        ],
+        "Se2": [
+          -0.0002411758,
+          -0.0003374774,
+          -0.2445630511
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3924.0794582037,
+          -0.0002514188,
+          0.0001101266
+        ],
+        [
+          -0.0002514188,
+          -3924.0794590743,
+          -0.0001331135
+        ],
+        [
+          0.0001101266,
+          -0.0001331135,
+          -3916.7208134731
+        ]
+      ],
+      "label": "JSCAN nspin=4 SOC"
+    }
+  },
+  "validation": {
+    "r2scan_nspin4_minus_scalar_energy_ev": 6.617119652219117e-08,
+    "jscan_minus_r2scan_scalar_energy_ev": 1.777443685568869e-07,
+    "jscan_minus_r2scan_nspin4_nosoc_energy_ev": 1.1157317203469574e-07,
+    "r2scan_nspin4_vs_scalar_max_force_diff_ev_ang": 0.01943584669999998,
+    "jscan_vs_r2scan_scalar_max_force_diff_ev_ang": 0.018180329900000014,
+    "r2scan_nspin4_vs_scalar_max_stress_diff_kbar": 0.047167546799755655,
+    "jscan_vs_r2scan_scalar_max_stress_diff_kbar": 0.0925530693998553,
+    "jscan_minus_r2scan_soc_energy_ev": -0.0027652808403217932,
+    "jscan_minus_r2scan_soc_max_force_diff_ev_ang": 0.0038723186000000076,
+    "jscan_minus_r2scan_soc_stress_zz_diff_kbar": -0.014495441399958509
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan_fs.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan_fs.patch"
+  ],
+  "notes": "nspin=4 nonmagnetic SOC spinors are evaluated with unpolarized R2SCAN on the total charge density and total kinetic energy density, keeping the J^2/(2n) spin-current correction. Without SOC the spin-current density vanishes and JSCAN reduces to R2SCAN; the nspin=4 results are compared against the scalar nspin=1 calculation to verify the total-density approximation for energy, forces and stress."
+}

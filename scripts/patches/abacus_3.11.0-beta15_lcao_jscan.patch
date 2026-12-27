@@ -1,0 +1,703 @@
+diff --git a/source/Makefile.Objects b/source/Makefile.Objects
+index 580f977..331eb96 100644
+--- a/source/Makefile.Objects
++++ b/source/Makefile.Objects
+@@ -391,7 +391,9 @@ OBJS_GINT=batch_biggrid.o\
+       gint_rho.o\
+       gint_drho.o\
+       gint_tau.o\
++      gint_jspin.o\
+       gint_vl_mgga_n4.o\
++      gint_vl_jspin_nspin4.o\
+       gint_vl_metagga.o\
+       gint_vl_nspin4.o\
+       gint_vl.o\
+diff --git a/source/source_esolver/esolver_dm2rho.cpp b/source/source_esolver/esolver_dm2rho.cpp
+index 0fa3131..347ee25 100644
+--- a/source/source_esolver/esolver_dm2rho.cpp
++++ b/source/source_esolver/esolver_dm2rho.cpp
+@@ -70,6 +70,7 @@ void ESolver_DM2rho<TK, TR>::runner(BaseCell &basecell, const int istep)
+     // this->pelec->psiToRho(*this->psi);
+     LCAO_domain::dm2rho(
+         this->dmat.dm->get_dmr_vec(), this->inp_->nspin, &this->chr, this->inp_->nelec, ucell.omega, false);
++    LCAO_domain::dm2jspin(*this->dmat.dm, &this->chr);
+ 
+     // Write every density channel (rho[0..3] for nspin=4) so the file set
+     // matches ctrl_output_fp: the init_chg=file reader reads chgs1..chgs<nspin>
+diff --git a/source/source_esolver/esolver_fp.cpp b/source/source_esolver/esolver_fp.cpp
+index 73d64f3..dcc5c49 100644
+--- a/source/source_esolver/esolver_fp.cpp
++++ b/source/source_esolver/esolver_fp.cpp
+@@ -78,12 +78,19 @@ void ESolver_FP::before_all_runners(BaseCell &basecell, const Input_para &inp)
+     XC_Functional::set_xc_type(ucell.atoms[0].ncpp.xc_func);
+     if (XC_Functional::get_jscan_flag())
+     {
+-        if (inp.basis_type != "pw" || inp.nspin != 4 || inp.device != "cpu" || inp.precision != "double"
++        const bool basis_supported = (inp.basis_type == "pw" || inp.basis_type == "lcao");
++        if (!basis_supported || inp.nspin != 4 || inp.device != "cpu" || inp.precision != "double"
+             || PARAM.globalv.double_grid || atoms_info.use_uspp || inp.mixing_tau)
+         {
+             ModuleBase::WARNING_QUIT(
+                 "ESolver_FP::before_all_runners",
+-                "JSCAN requires PW basis, nspin = 4, CPU double precision, no double grid or USPP, and mixing_tau = 0.");
++                "JSCAN requires PW or LCAO basis, nspin = 4, CPU double precision, no double grid or USPP, and mixing_tau = 0.");
++        }
++        if (inp.basis_type == "lcao" && (PARAM.globalv.gamma_only_local || inp.gint_precision != "double"))
++        {
++            ModuleBase::WARNING_QUIT(
++                "ESolver_FP::before_all_runners",
++                "LCAO JSCAN requires multi-k LCAO with gamma_only = 0 and gint_precision = double.");
+         }
+     }
+     pw::validate_uspp_support(
+diff --git a/source/source_esolver/esolver_ks_lcao.cpp b/source/source_esolver/esolver_ks_lcao.cpp
+index 52fe6bf..8e6b23b 100644
+--- a/source/source_esolver/esolver_ks_lcao.cpp
++++ b/source/source_esolver/esolver_ks_lcao.cpp
+@@ -437,6 +437,7 @@ void ESolver_KS_LCAO<TK, TR>::iter_init(UnitCell &ucell, const int istep, const
+         init_dm_cfg.dm2rho_func = &LCAO_domain::dm2rho;
+         module_dm::init_dm<TK>(
+             ucell, this->pelec, this->dmat, this->psi, this->chr, this->pv, iter, exx_two_level_step, init_dm_cfg);
++        LCAO_domain::dm2jspin(*this->dmat.dm, &this->chr);
+     }
+ 
+ #ifdef __EXX
+@@ -538,6 +539,10 @@ void ESolver_KS_LCAO<TK, TR>::hamilt2rho_single(
+         LCAO_domain::dm2rho(
+             this->dmat.dm->get_dmr_vec(), this->inp_->nspin, &this->chr, this->inp_->nelec, ucell.omega, false);
+     }
++    if (!skip_charge)
++    {
++        LCAO_domain::dm2jspin(*this->dmat.dm, &this->chr);
++    }
+ 
+     // 4) EXX
+ #ifdef __EXX
+diff --git a/source/source_hamilt/module_gint/CMakeLists.txt b/source/source_hamilt/module_gint/CMakeLists.txt
+index 3a7ec2d..0e7eb40 100644
+--- a/source/source_hamilt/module_gint/CMakeLists.txt
++++ b/source/source_hamilt/module_gint/CMakeLists.txt
+@@ -14,9 +14,11 @@ if(ENABLE_LCAO)
+     gint_vl_metagga.cpp
+     gint_vl_nspin4.cpp
+     gint_vl_mgga_n4.cpp
++    gint_vl_jspin_nspin4.cpp
+     gint_rho.cpp
+     gint_drho.cpp
+     gint_tau.cpp
++    gint_jspin.cpp
+     gint_fvl.cpp
+     gint_fvl_meta.cpp
+     gint_env_gamma.cpp
+diff --git a/source/source_hamilt/module_gint/gint_interface.cpp b/source/source_hamilt/module_gint/gint_interface.cpp
+index 7ae7aff..5981206 100644
+--- a/source/source_hamilt/module_gint/gint_interface.cpp
++++ b/source/source_hamilt/module_gint/gint_interface.cpp
+@@ -2,10 +2,12 @@
+ #include "gint_drho.h"
+ #include "gint_fvl.h"
+ #include "gint_fvl_meta.h"
++#include "gint_jspin.h"
+ #include "gint_rho.h"
+ #include "gint_tau.h"
+ #include "gint_vl.h"
+ #include "gint_vl_metagga.h"
++#include "gint_vl_jspin_nspin4.h"
+ #include "gint_vl_mgga_n4.h"
+ #include "gint_vl_nspin4.h"
+ #include "source_base/timer.h"
+@@ -139,6 +141,18 @@ void cal_gint_tau(const std::vector<HContainer<double> *> &dm_vec, const int nsp
+     }
+ }
+ 
++void cal_gint_jspin(const std::vector<HContainer<double> *> &dm_im_vec, double **j)
++{
++    Gint_jspin gint_jspin(dm_im_vec, j);
++    gint_jspin.cal_gint();
++}
++
++void cal_gint_vl_jspin(std::vector<const double *> vj, HContainer<std::complex<double>> *hR)
++{
++    Gint_vl_jspin_nspin4 gint_vl_jspin(vj, hR);
++    gint_vl_jspin.cal_gint();
++}
++
+ void cal_gint_fvl(
+     const int nspin,
+     const std::vector<const double *> &vr_eff,
+diff --git a/source/source_hamilt/module_gint/gint_interface.h b/source/source_hamilt/module_gint/gint_interface.h
+index 8b25e66..49b9103 100644
+--- a/source/source_hamilt/module_gint/gint_interface.h
++++ b/source/source_hamilt/module_gint/gint_interface.h
+@@ -39,6 +39,10 @@ void cal_gint_drho(
+ 
+ void cal_gint_tau(const std::vector<HContainer<double> *> &dm_vec, const int nspin, double **tau);
+ 
++void cal_gint_jspin(const std::vector<HContainer<double> *> &dm_im_vec, double **j);
++
++void cal_gint_vl_jspin(std::vector<const double *> vj, HContainer<std::complex<double>> *hR);
++
+ void cal_gint_fvl(
+     const int nspin,
+     const std::vector<const double *> &vr_eff,
+diff --git b/source/source_hamilt/module_gint/gint_jspin.cpp b/source/source_hamilt/module_gint/gint_jspin.cpp
+new file mode 100644
+index 0000000..fd01061
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_jspin.cpp
+@@ -0,0 +1,67 @@
++#include "gint_jspin.h"
++#include "gint_common.h"
++#include "phi_operator.h"
++#include "source_base/global_function.h"
++
++namespace ModuleGint
++{
++
++void Gint_jspin::cal_gint()
++{
++    ModuleBase::TITLE("Gint", "cal_gint_jspin");
++    ModuleBase::timer::start("Gint", "cal_gint_jspin");
++    std::vector<hamilt::HContainer<double>> dm_gint(4);
++    for (int is = 0; is < 4; ++is)
++    {
++        dm_gint[is] = gint_info_->get_hr<double>();
++    }
++    dm_2d_to_gint(*gint_info_, dm_im_vec_, dm_gint);
++    cal_jspin_(dm_gint);
++    ModuleBase::timer::end("Gint", "cal_gint_jspin");
++}
++
++void Gint_jspin::cal_jspin_(const std::vector<hamilt::HContainer<double>> &dm_gint) const
++{
++#pragma omp parallel
++    {
++        PhiOperator phi_op;
++        std::vector<double> phi;
++        std::vector<double> dphi_x;
++        std::vector<double> dphi_y;
++        std::vector<double> dphi_z;
++        std::vector<double> phi_dm;
++        std::vector<double> dphi_dm;
++#pragma omp for schedule(dynamic)
++        for (int i = 0; i < gint_info_->get_bgrids_num(); i++)
++        {
++            const std::shared_ptr<BigGrid> &biggrid = gint_info_->get_biggrids()[i];
++            if (biggrid->get_atoms().empty())
++            {
++                continue;
++            }
++            phi_op.set_bgrid(biggrid);
++            const int phi_len = phi_op.get_rows() * phi_op.get_cols();
++            phi.resize(phi_len);
++            dphi_x.resize(phi_len);
++            dphi_y.resize(phi_len);
++            dphi_z.resize(phi_len);
++            phi_dm.resize(phi_len);
++            dphi_dm.resize(phi_len);
++            phi_op.set_phi_dphi(phi.data(), dphi_x.data(), dphi_y.data(), dphi_z.data());
++            const double *dphi[3] = {dphi_x.data(), dphi_y.data(), dphi_z.data()};
++            for (int is = 1; is < 4; ++is)
++            {
++                phi_op.phi_mul_dm(phi.data(), dm_gint[is], false, phi_dm.data());
++                for (int mu = 0; mu < 3; ++mu)
++                {
++                    phi_op.phi_mul_dm(dphi[mu], dm_gint[is], false, dphi_dm.data());
++                    double *j_out = j_[(is - 1) * 3 + mu];
++                    phi_op.phi_dot_phi_scaled(dphi[mu], phi_dm.data(), 0.5, j_out);
++                    phi_op.phi_dot_phi_scaled(phi.data(), dphi_dm.data(), -0.5, j_out);
++                }
++            }
++        }
++    }
++}
++
++} // namespace ModuleGint
+diff --git b/source/source_hamilt/module_gint/gint_jspin.h b/source/source_hamilt/module_gint/gint_jspin.h
+new file mode 100644
+index 0000000..cff2803
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_jspin.h
+@@ -0,0 +1,31 @@
++#ifndef ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_JSPIN_H
++#define ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_JSPIN_H
++
++#include "gint.h"
++#include "gint_info.h"
++#include "source_hamilt/module_hcontainer/hcontainer.h"
++#include <vector>
++
++namespace ModuleGint
++{
++
++class Gint_jspin : public Gint
++{
++  public:
++    Gint_jspin(const std::vector<hamilt::HContainer<double> *> &dm_im_vec, double **j)
++        : dm_im_vec_(dm_im_vec), j_(j)
++    {
++    }
++
++    void cal_gint();
++
++  private:
++    void cal_jspin_(const std::vector<hamilt::HContainer<double>> &dm_gint) const;
++
++    const std::vector<hamilt::HContainer<double> *> &dm_im_vec_;
++    double **j_ = nullptr;
++};
++
++} // namespace ModuleGint
++
++#endif // ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_JSPIN_H
+diff --git b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.cpp b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.cpp
+new file mode 100644
+index 0000000..a8e5d10
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.cpp
+@@ -0,0 +1,207 @@
++#include "gint_vl_jspin_nspin4.h"
++#include "gint_common.h"
++#include "gint_helper.h"
++#include "phi_operator.h"
++#include "source_base/global_function.h"
++#include "source_base/tool_quit.h"
++#include "source_basis/module_ao/parallel_orbitals.h"
++#include "source_cell/unitcell.h"
++#include "source_hamilt/module_hcontainer/hcontainer_funcs.h"
++
++namespace ModuleGint
++{
++
++void Gint_vl_jspin_nspin4::cal_gint()
++{
++    ModuleBase::TITLE("Gint", "cal_gint_vl_jspin_nspin4");
++    ModuleBase::timer::start("Gint", "cal_gint_vl_jspin_nspin4");
++    if (vj_.size() != 9)
++    {
++        ModuleBase::WARNING_QUIT("Gint_vl_jspin_nspin4", "JSCAN potential vector must contain 9 components.");
++    }
++    std::vector<HContainer<double>> mspin;
++    cal_mspin_(mspin);
++    add_to_hR_(mspin);
++    ModuleBase::timer::end("Gint", "cal_gint_vl_jspin_nspin4");
++}
++
++void Gint_vl_jspin_nspin4::cal_mspin_(std::vector<HContainer<double>> &mspin) const
++{
++    mspin.resize(3);
++    for (int a = 0; a < 3; ++a)
++    {
++        mspin[a] = gint_info_->get_hr<double>();
++    }
++#pragma omp parallel
++    {
++        PhiOperator phi_op;
++        std::vector<double> phi;
++        std::vector<double> dphi_x;
++        std::vector<double> dphi_y;
++        std::vector<double> dphi_z;
++        std::vector<double> weighted_phi;
++        std::vector<double> weighted_dphi;
++#pragma omp for schedule(dynamic)
++        for (int i = 0; i < gint_info_->get_bgrids_num(); i++)
++        {
++            const std::shared_ptr<BigGrid> &biggrid = gint_info_->get_biggrids()[i];
++            if (biggrid->get_atoms().empty())
++            {
++                continue;
++            }
++            phi_op.set_bgrid(biggrid);
++            const int phi_len = phi_op.get_rows() * phi_op.get_cols();
++            phi.resize(phi_len);
++            dphi_x.resize(phi_len);
++            dphi_y.resize(phi_len);
++            dphi_z.resize(phi_len);
++            weighted_phi.resize(phi_len);
++            weighted_dphi.resize(phi_len);
++            phi_op.set_phi_dphi(phi.data(), dphi_x.data(), dphi_y.data(), dphi_z.data());
++            const double *dphi[3] = {dphi_x.data(), dphi_y.data(), dphi_z.data()};
++            for (int a = 0; a < 3; ++a)
++            {
++                for (int mu = 0; mu < 3; ++mu)
++                {
++                    const double *field = vj_[a * 3 + mu];
++                    phi_op.phi_mul_vldr3(field, dr3_, dphi[mu], weighted_dphi.data());
++                    for (int idx = 0; idx < phi_len; ++idx)
++                    {
++                        weighted_dphi[idx] *= 0.5;
++                    }
++                    phi_op.phi_mul_phi(
++                        weighted_dphi.data(), phi.data(), mspin[a], PhiOperator::TriPart::Full);
++
++                    phi_op.phi_mul_vldr3(field, dr3_, phi.data(), weighted_phi.data());
++                    for (int idx = 0; idx < phi_len; ++idx)
++                    {
++                        weighted_phi[idx] *= -0.5;
++                    }
++                    phi_op.phi_mul_phi(
++                        weighted_phi.data(), dphi[mu], mspin[a], PhiOperator::TriPart::Full);
++                }
++            }
++        }
++    }
++}
++
++void Gint_vl_jspin_nspin4::add_to_hR_(const std::vector<HContainer<double>> &mspin) const
++{
++    const UnitCell *ucell = gint_info_->get_ucell();
++    const std::vector<int> ijr_info = hR_->get_ijr_info();
++    const int row_set[4] = {0, 0, 1, 1};
++    const int col_set[4] = {0, 1, 0, 1};
++
++#ifdef __MPI
++    const int mg = hR_->get_paraV()->para_2d().nrglb() / 2;
++    const int ng = hR_->get_paraV()->para_2d().ncglb() / 2;
++    const int nb = hR_->get_paraV()->para_2d().nb() / 2;
++    const int blacs_ctxt = hR_->get_paraV()->para_2d().ictxt();
++    std::vector<int> iat2iwt(ucell->nat);
++    for (int iat = 0; iat < ucell->nat; ++iat)
++    {
++        iat2iwt[iat] = ucell->get_iat2iwt()[iat] / 2;
++    }
++    Parallel_Orbitals pv_scalar;
++    pv_scalar.para_2d().set(mg, ng, nb, blacs_ctxt);
++    pv_scalar.set_atomic_trace(iat2iwt.data(), ucell->nat, mg);
++    HContainer<std::complex<double>> hR_tmp(&pv_scalar, nullptr, &ijr_info);
++#endif
++
++    for (int is = 0; is < 4; ++is)
++    {
++        HContainer<std::complex<double>> hblk = gint_info_->get_hr<std::complex<double>>();
++        for (int iap = 0; iap < mspin[0].size_atom_pairs(); ++iap)
++        {
++            const hamilt::AtomPair<double> &ap0 = mspin[0].get_atom_pair(iap);
++            const int iat1 = ap0.get_atom_i();
++            const int iat2 = ap0.get_atom_j();
++            const hamilt::AtomPair<double> *x_ap = mspin[0].find_pair(iat1, iat2);
++            const hamilt::AtomPair<double> *y_ap = mspin[1].find_pair(iat1, iat2);
++            const hamilt::AtomPair<double> *z_ap = mspin[2].find_pair(iat1, iat2);
++            hamilt::AtomPair<std::complex<double>> *h_ap = hblk.find_pair(iat1, iat2);
++            if (x_ap == nullptr || y_ap == nullptr || z_ap == nullptr || h_ap == nullptr)
++            {
++                continue;
++            }
++            for (int ir = 0; ir < ap0.get_R_size(); ++ir)
++            {
++                const ModuleBase::Vector3<int> R_index = ap0.get_R_index(ir);
++                const hamilt::BaseMatrix<double> *xmat = x_ap->find_matrix(R_index);
++                const hamilt::BaseMatrix<double> *ymat = y_ap->find_matrix(R_index);
++                const hamilt::BaseMatrix<double> *zmat = z_ap->find_matrix(R_index);
++                hamilt::BaseMatrix<std::complex<double>> *hmat = h_ap->find_matrix(R_index);
++                if (xmat == nullptr || ymat == nullptr || zmat == nullptr || hmat == nullptr)
++                {
++                    continue;
++                }
++                for (int irow = 0; irow < xmat->get_row_size(); ++irow)
++                {
++                    for (int icol = 0; icol < xmat->get_col_size(); ++icol)
++                    {
++                        const double mx = xmat->get_value(irow, icol);
++                        const double my = ymat->get_value(irow, icol);
++                        const double mz = zmat->get_value(irow, icol);
++                        std::complex<double> value;
++                        if (is == 0)
++                        {
++                            value = std::complex<double>(0.0, mz);
++                        }
++                        else if (is == 1)
++                        {
++                            value = std::complex<double>(my, mx);
++                        }
++                        else if (is == 2)
++                        {
++                            value = std::complex<double>(-my, mx);
++                        }
++                        else
++                        {
++                            value = std::complex<double>(0.0, -mz);
++                        }
++                        hmat->get_value(irow, icol) = value;
++                    }
++                }
++            }
++        }
++
++#ifdef __MPI
++        hR_tmp.set_zero();
++        transferSerials2Parallels(hblk, &hR_tmp);
++        const HContainer<std::complex<double>> *src_container = &hR_tmp;
++#else
++        const HContainer<std::complex<double>> *src_container = &hblk;
++#endif
++        for (int iap = 0; iap < hR_->size_atom_pairs(); ++iap)
++        {
++            hamilt::AtomPair<std::complex<double>> *dst_ap = &hR_->get_atom_pair(iap);
++            const int iat1 = dst_ap->get_atom_i();
++            const int iat2 = dst_ap->get_atom_j();
++            const hamilt::AtomPair<std::complex<double>> *src_ap = src_container->find_pair(iat1, iat2);
++            if (src_ap == nullptr)
++            {
++                continue;
++            }
++            for (int ir = 0; ir < dst_ap->get_R_size(); ++ir)
++            {
++                const ModuleBase::Vector3<int> R_index = dst_ap->get_R_index(ir);
++                const hamilt::BaseMatrix<std::complex<double>> *src_mat = src_ap->find_matrix(R_index);
++                hamilt::BaseMatrix<std::complex<double>> *dst_mat = dst_ap->find_matrix(R_index);
++                if (src_mat == nullptr || dst_mat == nullptr)
++                {
++                    continue;
++                }
++                for (int irow = 0; irow < src_mat->get_row_size(); ++irow)
++                {
++                    for (int icol = 0; icol < src_mat->get_col_size(); ++icol)
++                    {
++                        dst_mat->get_value(2 * irow + row_set[is], 2 * icol + col_set[is])
++                            += src_mat->get_value(irow, icol);
++                    }
++                }
++            }
++        }
++    }
++}
++
++} // namespace ModuleGint
+diff --git b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.h b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.h
+new file mode 100644
+index 0000000..768c505
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_vl_jspin_nspin4.h
+@@ -0,0 +1,33 @@
++#ifndef ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_VL_JSPIN_NSPIN4_H
++#define ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_VL_JSPIN_NSPIN4_H
++
++#include "gint.h"
++#include "gint_info.h"
++#include "source_hamilt/module_hcontainer/hcontainer.h"
++#include <vector>
++
++namespace ModuleGint
++{
++
++class Gint_vl_jspin_nspin4 : public Gint
++{
++  public:
++    Gint_vl_jspin_nspin4(std::vector<const double *> vj, HContainer<std::complex<double>> *hR)
++        : vj_(vj), hR_(hR), dr3_(gint_info_->get_mgrid_volume())
++    {
++    }
++
++    void cal_gint();
++
++  private:
++    void cal_mspin_(std::vector<HContainer<double>> &mspin) const;
++    void add_to_hR_(const std::vector<HContainer<double>> &mspin) const;
++
++    std::vector<const double *> vj_;
++    HContainer<std::complex<double>> *hR_ = nullptr;
++    const double dr3_;
++};
++
++} // namespace ModuleGint
++
++#endif // ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_VL_JSPIN_NSPIN4_H
+diff --git a/source/source_hamilt/module_gint/phi_operator.cpp b/source/source_hamilt/module_gint/phi_operator.cpp
+index 4518488..6c26b93 100644
+--- a/source/source_hamilt/module_gint/phi_operator.cpp
++++ b/source/source_hamilt/module_gint/phi_operator.cpp
+@@ -480,6 +480,17 @@ void PhiOperator::phi_dot_phi(const Tin *const phi_i, const double *const phi_j,
+     }
+ }
+ 
++template <typename Tin>
++void PhiOperator::phi_dot_phi_scaled(
++    const Tin *const phi_i, const double *const phi_j, const double factor, double *const rho) const
++{
++    std::vector<double> buf;
++    for (int i = 0; i < biggrid_->get_mgrids_num(); ++i)
++    {
++        rho[mgrid_lidx_[i]] += factor * dotc_mixed(cols_, phi_j + i * cols_, phi_i + i * cols_, buf);
++    }
++}
++
+ //============================================================
+ // Explicit template instantiation
+ //============================================================
+@@ -525,4 +536,9 @@ template void PhiOperator::phi_dot_phi<double>(
+ template void PhiOperator::phi_dot_phi<float>(
+     const float *const phi_i, const double *const phi_j, double *const rho) const;
+ 
++template void PhiOperator::phi_dot_phi_scaled<double>(
++    const double *const phi_i, const double *const phi_j, const double factor, double *const rho) const;
++template void PhiOperator::phi_dot_phi_scaled<float>(
++    const float *const phi_i, const double *const phi_j, const double factor, double *const rho) const;
++
+ } // namespace ModuleGint
+diff --git a/source/source_hamilt/module_gint/phi_operator.h b/source/source_hamilt/module_gint/phi_operator.h
+index 3c7252c..b690b0c 100644
+--- a/source/source_hamilt/module_gint/phi_operator.h
++++ b/source/source_hamilt/module_gint/phi_operator.h
+@@ -103,6 +103,13 @@ class PhiOperator
+         const double *const phi_j, // phi_j(ir,iwt)
+         double *const rho) const;  // rho(ir)
+ 
++    template <typename Tin>
++    void phi_dot_phi_scaled(
++        const Tin *const phi_i,    // phi_i(ir,iwt)
++        const double *const phi_j, // phi_j(ir,iwt)
++        const double factor,
++        double *const rho) const;  // rho(ir)
++
+     void phi_dot_dphi(
+         const double *phi,
+         const double *dphi_x,
+diff --git a/source/source_lcao/lcao_set.cpp b/source/source_lcao/lcao_set.cpp
+index ccc8897..864ce43 100644
+--- a/source/source_lcao/lcao_set.cpp
++++ b/source/source_lcao/lcao_set.cpp
+@@ -248,6 +248,7 @@ void LCAO_domain::init_chg_dm(
+     // Convert density matrix to charge density. The loaded DM is already
+     // normalized, so omega is unused when skip_normalize is true.
+     LCAO_domain::dm2rho(dmat.dm->get_dmr_vec(), nspin, chr, PARAM.inp.nelec, ucell.omega, true);
++    LCAO_domain::dm2jspin(*dmat.dm, chr);
+ 
+     return;
+ }
+@@ -343,6 +344,7 @@ void LCAO_domain::init_chg_hr(
+                                               input.lcao_sk_cut);
+     hamilt::HamiltHSMatrix<TK> hs(p_hamilt);
+     hsolver_lcao_obj.solve(hs, psi, pelec, dm, chr, nspin, ucell.omega, false, &LCAO_domain::dm2rho);
++    LCAO_domain::dm2jspin(dm, &chr);
+ }
+ 
+ 
+diff --git a/source/source_lcao/module_operator_lcao/veff_lcao.cpp b/source/source_lcao/module_operator_lcao/veff_lcao.cpp
+index be1f75d..50c2a87 100644
+--- a/source/source_lcao/module_operator_lcao/veff_lcao.cpp
++++ b/source/source_lcao/module_operator_lcao/veff_lcao.cpp
+@@ -204,6 +204,15 @@ void Veff<OperatorLCAO<std::complex<double>, std::complex<double>>>::contributeH
+         {
+             ModuleGint::cal_gint_vl(vr_eff, this->hR);
+         }
++        if (XC_Functional::get_jscan_flag())
++        {
++            std::vector<const double*> vj_eff(9, nullptr);
++            for (int ip = 0; ip < 9; ++ip)
++            {
++                vj_eff[ip] = this->pot->get_eff_vj(ip);
++            }
++            ModuleGint::cal_gint_vl_jspin(vj_eff, this->hR);
++        }
+     }
+ 
+     ModuleBase::timer::end("Veff", "contributeHR");
+diff --git a/source/source_lcao/rho_tau_lcao.cpp b/source/source_lcao/rho_tau_lcao.cpp
+index a448165..fe24262 100644
+--- a/source/source_lcao/rho_tau_lcao.cpp
++++ b/source/source_lcao/rho_tau_lcao.cpp
+@@ -1,4 +1,5 @@
+ #include "rho_tau_lcao.h"
++#include "source_base/tool_quit.h"
+ #include "source_hamilt/module_xc/xc_functional.h"
+ #include "source_hamilt/module_gint/gint_interface.h"
+ 
+@@ -52,3 +53,76 @@ void LCAO_domain::dm2tau(std::vector<hamilt::HContainer<double>*> &dmr,
+ 
+     ModuleBase::timer::end("LCAO_domain", "dm2tau");
+ }
++
++template <typename TK>
++void LCAO_domain::dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charge* chr)
++{
++    ModuleBase::TITLE("LCAO_domain", "dm2jspin");
++    ModuleBase::timer::start("LCAO_domain", "dm2jspin");
++    if (!XC_Functional::get_jscan_flag())
++    {
++        ModuleBase::timer::end("LCAO_domain", "dm2jspin");
++        return;
++    }
++    if (chr == nullptr || chr->j_r == nullptr)
++    {
++        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "JSCAN spin-current density buffer is not allocated.");
++    }
++    const std::vector<hamilt::HContainer<double>*>& dmr_vec = dm.get_dmr_vec();
++    if (dmr_vec.empty() || dmr_vec[0] == nullptr)
++    {
++        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "LCAO density matrix is not initialized.");
++    }
++    const hamilt::HContainer<double>* dmr0 = dmr_vec[0];
++    const std::vector<int> ijr_info = dmr0->get_ijr_info();
++    hamilt::HContainer<std::complex<double>> dmr_full(dmr0->get_paraV(), nullptr, &ijr_info);
++    dm.cal_dmr_full(&dmr_full, -1);
++    hamilt::HContainer<double> dmr_im(*dmr0);
++    dmr_im.set_zero();
++    for (int iap = 0; iap < dmr_full.size_atom_pairs(); ++iap)
++    {
++        const hamilt::AtomPair<std::complex<double>>& fap = dmr_full.get_atom_pair(iap);
++        const int iat1 = fap.get_atom_i();
++        const int iat2 = fap.get_atom_j();
++        hamilt::AtomPair<double>* im_ap = dmr_im.find_pair(iat1, iat2);
++        if (im_ap == nullptr)
++        {
++            continue;
++        }
++        for (int ir = 0; ir < fap.get_R_size(); ++ir)
++        {
++            const ModuleBase::Vector3<int> R_index = fap.get_R_index(ir);
++            const hamilt::BaseMatrix<std::complex<double>>* fmat = fap.find_matrix(R_index);
++            hamilt::BaseMatrix<double>* imat = im_ap->find_matrix(R_index);
++            if (fmat == nullptr || imat == nullptr)
++            {
++                continue;
++            }
++            for (int i = 0; i < fmat->get_row_size() / 2; ++i)
++            {
++                for (int j = 0; j < fmat->get_col_size() / 2; ++j)
++                {
++                    const std::complex<double> d00 = fmat->get_value(2 * i, 2 * j);
++                    const std::complex<double> d01 = fmat->get_value(2 * i, 2 * j + 1);
++                    const std::complex<double> d10 = fmat->get_value(2 * i + 1, 2 * j);
++                    const std::complex<double> d11 = fmat->get_value(2 * i + 1, 2 * j + 1);
++                    imat->get_value(2 * i, 2 * j) = (d00 + d11).imag();
++                    imat->get_value(2 * i, 2 * j + 1) = (d01 + d10).imag();
++                    imat->get_value(2 * i + 1, 2 * j) = (d10 - d01).real();
++                    imat->get_value(2 * i + 1, 2 * j + 1) = (d00 - d11).imag();
++                }
++            }
++        }
++    }
++    for (int ip = 0; ip < 9; ++ip)
++    {
++        ModuleBase::GlobalFunc::ZEROS(chr->j_r[ip], chr->nrxx);
++    }
++    std::vector<hamilt::HContainer<double>*> dm_im_vec = {&dmr_im};
++    ModuleGint::cal_gint_jspin(dm_im_vec, chr->j_r);
++    ModuleBase::timer::end("LCAO_domain", "dm2jspin");
++}
++
++template void LCAO_domain::dm2jspin<double>(const module_dm::DensityMatrix<double, double>&, Charge*);
++template void LCAO_domain::dm2jspin<std::complex<double>>(
++    const module_dm::DensityMatrix<std::complex<double>, double>&, Charge*);
+diff --git a/source/source_lcao/rho_tau_lcao.h b/source/source_lcao/rho_tau_lcao.h
+index 174e8ed..5ff1c5d 100644
+--- a/source/source_lcao/rho_tau_lcao.h
++++ b/source/source_lcao/rho_tau_lcao.h
+@@ -3,6 +3,7 @@
+ 
+ #include "source_hamilt/module_hcontainer/hcontainer.h"
+ #include "source_estate/module_charge/charge.h"
++#include "source_estate/module_dm/density_matrix.h"
+ 
+ // generate charge density from different basis or methods
+ namespace LCAO_domain
+@@ -17,6 +18,9 @@ namespace LCAO_domain
+     void dm2tau(std::vector<hamilt::HContainer<double>*> &dmr,
+             const int nspin,
+             Charge* chr);
++
++    template <typename TK>
++    void dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charge* chr);
+ }
+ 
+ #endif

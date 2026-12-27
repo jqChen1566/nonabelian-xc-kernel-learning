@@ -1,0 +1,44 @@
+{
+  "model": "4-site ring, local SU(2) spin-frame gauge covariance of exact Kramers kernel and response",
+  "trials": [
+    {
+      "trial": 0,
+      "mapping_orth": 7.294446044843699e-13,
+      "mapping_parity_comm": 5.428563989381499e-13,
+      "kernel_covariance_rel": 1.0631603453019677e-09,
+      "response_covariance_rel": 3.011157444649095e-10,
+      "kernel_norm_orig": 871.3037802787953,
+      "kernel_norm_gauge": 871.3037805948632,
+      "rank_exact_orig": 62,
+      "rank_exact_gauge": 62,
+      "support_leakage_orig": 0.0,
+      "support_leakage_gauge": 0.0
+    },
+    {
+      "trial": 1,
+      "mapping_orth": 2.9212837999430637e-13,
+      "mapping_parity_comm": 5.109678925616883e-13,
+      "kernel_covariance_rel": 7.21865960103641e-10,
+      "response_covariance_rel": 3.095172929165326e-10,
+      "kernel_norm_orig": 871.3037802787953,
+      "kernel_norm_gauge": 871.3037801428856,
+      "rank_exact_orig": 62,
+      "rank_exact_gauge": 62,
+      "support_leakage_orig": 0.0,
+      "support_leakage_gauge": 0.0
+    },
+    {
+      "trial": 2,
+      "mapping_orth": 9.603447330493923e-13,
+      "mapping_parity_comm": 7.19683104398676e-13,
+      "kernel_covariance_rel": 7.902869760025787e-10,
+      "response_covariance_rel": 2.6860969782252394e-10,
+      "kernel_norm_orig": 871.3037802787953,
+      "kernel_norm_gauge": 871.3037805605442,
+      "rank_exact_orig": 62,
+      "rank_exact_gauge": 62,
+      "support_leakage_orig": 0.0,
+      "support_leakage_gauge": 0.0
+    }
+  ]
+}

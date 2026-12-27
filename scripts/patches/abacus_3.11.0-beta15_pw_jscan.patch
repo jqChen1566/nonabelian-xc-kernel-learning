@@ -1,0 +1,1028 @@
+diff --git a/source/source_esolver/esolver_fp.cpp b/source/source_esolver/esolver_fp.cpp
+index ae39b24..73d64f3 100644
+--- a/source/source_esolver/esolver_fp.cpp
++++ b/source/source_esolver/esolver_fp.cpp
+@@ -76,6 +76,16 @@ void ESolver_FP::before_all_runners(BaseCell &basecell, const Input_para &inp)
+     elecstate::ParamUpdater::update_from_atoms_info(atoms_info);
+ 
+     XC_Functional::set_xc_type(ucell.atoms[0].ncpp.xc_func);
++    if (XC_Functional::get_jscan_flag())
++    {
++        if (inp.basis_type != "pw" || inp.nspin != 4 || inp.device != "cpu" || inp.precision != "double"
++            || PARAM.globalv.double_grid || atoms_info.use_uspp || inp.mixing_tau)
++        {
++            ModuleBase::WARNING_QUIT(
++                "ESolver_FP::before_all_runners",
++                "JSCAN requires PW basis, nspin = 4, CPU double precision, no double grid or USPP, and mixing_tau = 0.");
++        }
++    }
+     pw::validate_uspp_support(
+         atoms_info.use_uspp, inp.basis_type, inp.esolver_type, inp.nspin, XC_Functional::get_func_type(),
+         inp.berry_phase, inp.towannier90, inp.cal_cond);
+diff --git a/source/source_estate/elecstate_energy.cpp b/source/source_estate/elecstate_energy.cpp
+index 8d511fc..3e90e61 100644
+--- a/source/source_estate/elecstate_energy.cpp
++++ b/source/source_estate/elecstate_energy.cpp
+@@ -165,6 +165,21 @@ double ElecState::cal_delta_eband(const UnitCell& ucell) const
+             deband_aux -= this->charge->kin_r[0][ir] * v_ofk[ir];
+         }
+     }
++    if (XC_Functional::get_jscan_flag())
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            const double* vj = this->pot->get_eff_vj(ip);
++            if (vj == nullptr && this->charge->rhopw->nrxx > 0)
++            {
++                ModuleBase::WARNING_QUIT("ElecState::cal_delta_eband", "vj is nullptr");
++            }
++            for (int ir = 0; ir < this->charge->rhopw->nrxx; ir++)
++            {
++                deband_aux -= this->charge->j_r[ip][ir] * vj[ir];
++            }
++        }
++    }
+ 
+     if (this->charge->nspin == 2)
+     {
+@@ -244,6 +259,18 @@ double ElecState::cal_delta_escf() const
+             descf -= (this->charge->kin_r[0][ir] - this->charge->kin_r_save[0][ir]) * v_ofk[ir];
+         }
+     }
++    if (XC_Functional::get_jscan_flag())
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            const double* vj = this->pot->get_eff_vj(ip);
++            assert(vj != nullptr);
++            for (int ir = 0; ir < this->charge->rhopw->nrxx; ir++)
++            {
++                descf -= (this->charge->j_r[ip][ir] - this->charge->j_r_save[ip][ir]) * vj[ir];
++            }
++        }
++    }
+ 
+     if (this->charge->nspin == 2)
+     {
+diff --git a/source/source_estate/elecstate_pw.cpp b/source/source_estate/elecstate_pw.cpp
+index 43898da..75d3675 100644
+--- a/source/source_estate/elecstate_pw.cpp
++++ b/source/source_estate/elecstate_pw.cpp
+@@ -78,6 +78,14 @@ ElecStatePW<T, Device>::~ElecStatePW()
+     }
+     delmem_complex_op()(this->wfcr);
+     delmem_complex_op()(this->wfcr_another_spin);
++    if (this->wfcr_j0 != nullptr)
++    {
++        delmem_complex_op()(this->wfcr_j0);
++    }
++    if (this->wfcr_j1 != nullptr)
++    {
++        delmem_complex_op()(this->wfcr_j1);
++    }
+ }
+ 
+ template <typename T, typename Device>
+@@ -133,6 +141,11 @@ void ElecStatePW<T, Device>::init_rho_data()
+     int spin_grid_size = this->basis->nrxx;
+     resmem_complex_op()(this->wfcr, grid_size, "ElecSPW::wfcr");
+     resmem_complex_op()(this->wfcr_another_spin, spin_grid_size, "ElecSPW::wfcr_a");
++    if (XC_Functional::get_jscan_flag())
++    {
++        resmem_complex_op()(this->wfcr_j0, grid_size, "ElecSPW::wfcr_j0");
++        resmem_complex_op()(this->wfcr_j1, grid_size, "ElecSPW::wfcr_j1");
++    }
+     this->init_rho = true;
+ }
+ 
+@@ -160,6 +173,13 @@ void ElecStatePW<T, Device>::psiToRho(const psi::Psi<T, Device>& psi)
+             std::fill(this->charge->rhog[is], this->charge->rhog[is] + this->charge->rhopw->npw, std::complex<double>(0, 0));
+         }
+     }
++    if (XC_Functional::get_jscan_flag())
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            std::fill(this->charge->j_r[ip], this->charge->j_r[ip] + this->charge->nrxx, 0.0);
++        }
++    }
+ 
+     // Keep the FFTs in single precision, but sum k-point densities in double.
+     const bool sum_k_in_double = std::is_same<Real, float>::value
+@@ -248,7 +268,8 @@ void ElecStatePW<T, Device>::rhoBandK(const psi::Psi<T, Device>& psi)
+     //  here we compute the band energy: the sum of the eigenvalues
+     if (PARAM.inp.nspin == 4)
+     {
+-        int npwx = npw / 2;
++        const int npwx = npw / 2;
++        const int ngk = psi.get_ngk(ik);
+         for (int ibnd = 0; ibnd < nbands; ibnd++)
+         {
+             const Real w1 = static_cast<Real>(this->wg(ik, ibnd) / ucell->omega);
+@@ -273,6 +294,54 @@ void ElecStatePW<T, Device>::rhoBandK(const psi::Psi<T, Device>& psi)
+                               this->wfcr,
+                               this->wfcr_another_spin);
+ 
++            // spin-current density J^a_mu = Im(psi^dagger sigma^a D_mu psi)
++            if (XC_Functional::get_jscan_flag())
++            {
++                for (int mu = 0; mu < 3; ++mu)
++                {
++                    meta_op()(this->ctx,
++                              ik,
++                              mu,
++                              ngk,
++                              this->basis->npwk_max,
++                              static_cast<Real>(ucell->tpiba),
++                              this->basis->template get_gcar_data<Real>(),
++                              this->basis->template get_kvec_c_data<Real>(),
++                              &psi(ibnd, 0),
++                              this->wfcr_j0);
++                    this->basis->recip_to_real(this->ctx, this->wfcr_j0, this->wfcr_j0, ik);
++                    meta_op()(this->ctx,
++                              ik,
++                              mu,
++                              ngk,
++                              this->basis->npwk_max,
++                              static_cast<Real>(ucell->tpiba),
++                              this->basis->template get_gcar_data<Real>(),
++                              this->basis->template get_kvec_c_data<Real>(),
++                              &psi(ibnd, npwx),
++                              this->wfcr_j1);
++                    this->basis->recip_to_real(this->ctx, this->wfcr_j1, this->wfcr_j1, ik);
++                    const double w = static_cast<double>(w1);
++                    for (int ir = 0; ir < this->basis->nrxx; ++ir)
++                    {
++                        const double p0r = static_cast<double>(std::real(this->wfcr[ir]));
++                        const double p0i = static_cast<double>(std::imag(this->wfcr[ir]));
++                        const double p1r = static_cast<double>(std::real(this->wfcr_another_spin[ir]));
++                        const double p1i = static_cast<double>(std::imag(this->wfcr_another_spin[ir]));
++                        const double v0r = static_cast<double>(std::real(this->wfcr_j0[ir]));
++                        const double v0i = static_cast<double>(std::imag(this->wfcr_j0[ir]));
++                        const double v1r = static_cast<double>(std::real(this->wfcr_j1[ir]));
++                        const double v1i = static_cast<double>(std::imag(this->wfcr_j1[ir]));
++                        const double jx = p0r * v1i - p0i * v1r + p1r * v0i - p1i * v0r;
++                        const double jy = p1r * v0r + p1i * v0i - p0r * v1r - p0i * v1i;
++                        const double jz = p0r * v0i - p0i * v0r - p1r * v1i + p1i * v1r;
++                        this->charge->j_r[0 * 3 + mu][ir] += w * jx;
++                        this->charge->j_r[1 * 3 + mu][ir] += w * jy;
++                        this->charge->j_r[2 * 3 + mu][ir] += w * jz;
++                    }
++                }
++            }
++
+             // kinetic energy density: sum both spinor components
+             if (XC_Functional::get_ked_flag())
+             {
+@@ -285,7 +354,7 @@ void ElecStatePW<T, Device>::rhoBandK(const psi::Psi<T, Device>& psi)
+                         meta_op()(this->ctx,
+                                   ik,
+                                   j,
+-                                  npwx,
++                                  ngk,
+                                   this->basis->npwk_max,
+                                   static_cast<Real>(ucell->tpiba),
+                                   this->basis->template get_gcar_data<Real>(),
+diff --git a/source/source_estate/elecstate_pw.h b/source/source_estate/elecstate_pw.h
+index 637d376..e9cd950 100644
+--- a/source/source_estate/elecstate_pw.h
++++ b/source/source_estate/elecstate_pw.h
+@@ -98,6 +98,8 @@ class ElecStatePW : public ElecState
+     Real* kin_r_data = nullptr;
+     T* wfcr = nullptr; 
+     T* wfcr_another_spin = nullptr;
++    T* wfcr_j0 = nullptr;
++    T* wfcr_j1 = nullptr;
+ 
+   private:
+     std::vector<double> becsum_;
+diff --git a/source/source_estate/elecstate_pw_cal_tau.cpp b/source/source_estate/elecstate_pw_cal_tau.cpp
+index 5e94fcb..637a1ed 100644
+--- a/source/source_estate/elecstate_pw_cal_tau.cpp
++++ b/source/source_estate/elecstate_pw_cal_tau.cpp
+@@ -17,7 +17,8 @@ void ElecStatePW<T, Device>::cal_tau(const psi::Psi<T, Device>& psi)
+     {
+         psi.fix_k(ik);
+         const int npol = psi.get_npol();
+-        const int npw = psi.get_current_ngk() / npol;
++        const int npwx = this->basis->npwk_max;
++        const int npw = (npol == 1) ? psi.get_current_ngk() : psi.get_ngk(ik);
+         int current_spin = 0;
+         if (PARAM.inp.nspin == 2)
+         {
+@@ -31,7 +32,7 @@ void ElecStatePW<T, Device>::cal_tau(const psi::Psi<T, Device>& psi)
+             // kinetic energy density: sum both spinor components for npol=2
+             for (int ipol = 0; ipol < npol; ++ipol)
+             {
+-                const T* wfc_ptr = &psi(ibnd, ipol * npw);
++                const T* wfc_ptr = &psi(ibnd, ipol * npwx);
+                 for (int j = 0; j < 3; j++)
+                 {
+                     // Taoni fix 20261205: Clear wfcr using its allocated size.
+diff --git a/source/source_estate/module_charge/charge.cpp b/source/source_estate/module_charge/charge.cpp
+index e687f60..60f56a3 100644
+--- a/source/source_estate/module_charge/charge.cpp
++++ b/source/source_estate/module_charge/charge.cpp
+@@ -29,6 +29,7 @@
+ #include "source_base/tool_threading.h"
+ #include "source_cell/unitcell.h"
+ #include "source_cell/magnetism.h"
++#include "source_hamilt/module_xc/xc_functional.h"
+ 
+ #include <algorithm>
+ #include <vector>
+@@ -60,6 +61,8 @@ void Charge::destroy()
+         _ptrs_rhog_save.clear();
+         _ptrs_kin_r.clear();
+         _ptrs_kin_r_save.clear();
++        _ptrs_j_r.clear();
++        _ptrs_j_r_save.clear();
+         _space_rho_core.clear();
+         _space_rhog_core.clear();
+         rho = nullptr;
+@@ -70,6 +73,8 @@ void Charge::destroy()
+         rhog_core = nullptr;
+         kin_r = nullptr;
+         kin_r_save = nullptr;
++        j_r = nullptr;
++        j_r_save = nullptr;
+     }
+ }
+ 
+@@ -117,6 +122,12 @@ void Charge::allocate(const int& nspin_in, const bool kin_den, const bool meta_g
+         _space_kin_r.resize(nspin * nrxx);
+         _space_kin_r_save.resize(nspin * nrxx);
+     }
++    const bool j_den = kin_den && XC_Functional::get_jscan_flag();
++    if (j_den)
++    {
++        _space_j_r.resize(9 * nrxx);
++        _space_j_r_save.resize(9 * nrxx);
++    }
+     _ptrs_rho.resize(nspin);
+     _ptrs_rhog.resize(nspin);
+     _ptrs_rho_save.resize(nspin);
+@@ -132,6 +143,13 @@ void Charge::allocate(const int& nspin_in, const bool kin_den, const bool meta_g
+         kin_r = _ptrs_kin_r.data();
+         kin_r_save = _ptrs_kin_r_save.data();
+     }
++    if (j_den)
++    {
++        _ptrs_j_r.resize(9);
++        _ptrs_j_r_save.resize(9);
++        j_r = _ptrs_j_r.data();
++        j_r_save = _ptrs_j_r_save.data();
++    }
+     for (int is = 0; is < nspin; is++)
+     {
+         rho[is] = _space_rho.data() + is * nrxx;
+@@ -151,6 +169,19 @@ void Charge::allocate(const int& nspin_in, const bool kin_den, const bool meta_g
+         }
+     }
+ 
++    if (j_den)
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            j_r[ip] = _space_j_r.data() + ip * nrxx;
++            std::fill(j_r[ip], j_r[ip] + nrxx, 0.0);
++            j_r_save[ip] = _space_j_r_save.data() + ip * nrxx;
++            std::fill(j_r_save[ip], j_r_save[ip] + nrxx, 0.0);
++        }
++        ModuleBase::Memory::record("Chg::j_r", sizeof(double) * 9 * nrxx);
++        ModuleBase::Memory::record("Chg::j_r_save", sizeof(double) * 9 * nrxx);
++    }
++
+     ModuleBase::Memory::record("Chg::rho", sizeof(double) * nspin * nrxx);
+     ModuleBase::Memory::record("Chg::rho_save", sizeof(double) * nspin * nrxx);
+     ModuleBase::Memory::record("Chg::rhog", sizeof(double) * nspin * ngmc);
+@@ -222,5 +253,12 @@ void Charge::save_rho_before_sum_band()
+             ModuleBase::GlobalFunc::DCOPY(kin_r[is], kin_r_save[is], this->rhopw->nrxx);
+         }
+     }
++    if (j_r != nullptr)
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            ModuleBase::GlobalFunc::DCOPY(j_r[ip], j_r_save[ip], this->rhopw->nrxx);
++        }
++    }
+     return;
+ }
+diff --git a/source/source_estate/module_charge/charge.h b/source/source_estate/module_charge/charge.h
+index 8b2e859..2e1a420 100644
+--- a/source/source_estate/module_charge/charge.h
++++ b/source/source_estate/module_charge/charge.h
+@@ -54,6 +54,8 @@ class Charge
+ 
+     double **kin_r = nullptr; // kinetic energy density in real space, for meta-GGA
+     double **kin_r_save = nullptr; // same as kin_r, kept for mixing
++    double **j_r = nullptr; // spin-current density J^{a}_{mu} (9 rows), for JSCAN
++    double **j_r_save = nullptr; // same as j_r, kept for SCF energy correction
+     const Parallel_Grid* pgrid = nullptr;
+ 
+   private:
+@@ -67,6 +69,8 @@ class Charge
+     std::vector<std::complex<double>> _space_rhog_save;
+     std::vector<double> _space_kin_r;
+     std::vector<double> _space_kin_r_save;
++    std::vector<double> _space_j_r;
++    std::vector<double> _space_j_r_save;
+ 
+     // Pointer arrays backing the public double** views (rho, rhog, etc.)
+     std::vector<double*> _ptrs_rho;
+@@ -75,6 +79,8 @@ class Charge
+     std::vector<std::complex<double>*> _ptrs_rhog_save;
+     std::vector<double*> _ptrs_kin_r;
+     std::vector<double*> _ptrs_kin_r_save;
++    std::vector<double*> _ptrs_j_r;
++    std::vector<double*> _ptrs_j_r_save;
+ 
+     // Contiguous storage for rho_core and rhog_core
+     std::vector<double> _space_rho_core;
+diff --git a/source/source_estate/module_charge/chg_parallel.cpp b/source/source_estate/module_charge/chg_parallel.cpp
+index f8e9516..0b43d7e 100644
+--- a/source/source_estate/module_charge/chg_parallel.cpp
++++ b/source/source_estate/module_charge/chg_parallel.cpp
+@@ -60,6 +60,13 @@ void rho_mpi(Charge& chr, const int kpar, const bool all_ks_run,
+             reduce_diff_pools(chr.kin_r[is], chr, kpar, all_ks_run, bndpar);
+         }
+     }
++    if (chr.j_r != nullptr)
++    {
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            reduce_diff_pools(chr.j_r[ip], chr, kpar, all_ks_run, bndpar);
++        }
++    }
+ 
+     ModuleBase::timer::end("Charge", "rho_mpi");
+     return;
+diff --git a/source/source_estate/module_pot/pot_xc.cpp b/source/source_estate/module_pot/pot_xc.cpp
+index cccd20a..14b5bf1 100644
+--- a/source/source_estate/module_pot/pot_xc.cpp
++++ b/source/source_estate/module_pot/pot_xc.cpp
+@@ -33,7 +33,8 @@ void PotXC::cal_v_eff(const Charge*const chg, const UnitCell*const ucell, Module
+ #endif
+         const std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> etxc_vtxc_v
+             = XC_Functional_Libxc::v_xc_meta(XC_Functional::get_func_id(), nrxx_current, ucell->omega, ucell->tpiba, chg,
+-                                             nspin, hybrid_alpha, hse_omega);
++                                             nspin, hybrid_alpha, hse_omega,
++                                             XC_Functional::get_jscan_flag() ? this->vj : nullptr);
+         *(this->etxc_) = std::get<0>(etxc_vtxc_v);
+         *(this->vtxc_) = std::get<1>(etxc_vtxc_v);
+         const ModuleBase::matrix& v_xc = std::get<2>(etxc_vtxc_v);
+diff --git a/source/source_estate/module_pot/pot_xc.h b/source/source_estate/module_pot/pot_xc.h
+index 4377cfb..615753c 100644
+--- a/source/source_estate/module_pot/pot_xc.h
++++ b/source/source_estate/module_pot/pot_xc.h
+@@ -18,8 +18,9 @@ class PotXC : public PotBase
+           const ModulePW::PW_Basis* rho_basis_in,
+           double* etxc_in,
+           double* vtxc_in,
+-          ModuleBase::matrix* vofk_in = nullptr)
+-        : vofk(vofk_in), etxc_(etxc_in), vtxc_(vtxc_in),
++          ModuleBase::matrix* vofk_in = nullptr,
++          ModuleBase::matrix* vj_in = nullptr)
++        : vofk(vofk_in), vj(vj_in), etxc_(etxc_in), vtxc_(vtxc_in),
+           domag_(domag), domag_z_(domag_z), gga_grad_(gga_grad), xc_gpu_(xc_gpu)
+     {
+         this->rho_basis_ = rho_basis_in;
+@@ -30,6 +31,7 @@ class PotXC : public PotBase
+     void cal_v_eff(const Charge*const chg, const UnitCell*const ucell, ModuleBase::matrix& v_eff) override;
+ 
+     ModuleBase::matrix* vofk = nullptr;
++    ModuleBase::matrix* vj = nullptr;
+     double* etxc_ = nullptr;
+     double* vtxc_ = nullptr;
+   private:
+diff --git a/source/source_estate/module_pot/potential_new.cpp b/source/source_estate/module_pot/potential_new.cpp
+index 9449411..6d99ee4 100644
+--- a/source/source_estate/module_pot/potential_new.cpp
++++ b/source/source_estate/module_pot/potential_new.cpp
+@@ -136,6 +136,13 @@ void Potential::allocate()
+         this->vofk_smooth.create(nspin, nrxx_smooth);
+         ModuleBase::Memory::record("Pot::vofk_smooth", sizeof(double) * nspin * nrxx_smooth);
+     }
++    if (XC_Functional::get_jscan_flag())
++    {
++        this->vj_eff.create(9, nrxx);
++        ModuleBase::Memory::record("Pot::vj", sizeof(double) * 9 * nrxx);
++        this->vj_smooth.create(9, nrxx_smooth);
++        ModuleBase::Memory::record("Pot::vj_smooth", sizeof(double) * 9 * nrxx_smooth);
++    }
+     const int vofk_size = this->vofk_smooth.nr * this->vofk_smooth.nc;
+     if (use_gpu_)
+     {
+@@ -316,11 +323,24 @@ void Potential::interpolate_vrs(void)
+                 rho_basis_smooth_->recip2real(&vrs_ofk(is, 0), &vofk_smooth(is, 0));
+             }
+         }
++        if (XC_Functional::get_jscan_flag())
++        {
++            ModuleBase::ComplexMatrix vrs_j(9, rho_basis_->npw);
++            for (int ip = 0; ip < 9; ++ip)
++            {
++                rho_basis_->real2recip(&vj_eff(ip, 0), &vrs_j(ip, 0));
++                rho_basis_smooth_->recip2real(&vrs_j(ip, 0), &vj_smooth(ip, 0));
++            }
++        }
+     }
+     else
+     {
+         this->veff_smooth = this->v_eff;
+         this->vofk_smooth = this->vofk_eff;
++        if (XC_Functional::get_jscan_flag())
++        {
++            this->vj_smooth = this->vj_eff;
++        }
+     }
+ 
+     ModuleBase::timer::end("Potential", "interpolate_vrs");
+diff --git a/source/source_estate/module_pot/potential_new.h b/source/source_estate/module_pot/potential_new.h
+index 199b409..18677d3 100644
+--- a/source/source_estate/module_pot/potential_new.h
++++ b/source/source_estate/module_pot/potential_new.h
+@@ -191,6 +191,37 @@ class Potential : public PotBase
+         }
+     }
+ 
++    ModuleBase::matrix& get_eff_vj()
++    {
++        return this->vj_eff;
++    }
++    const ModuleBase::matrix& get_eff_vj() const
++    {
++        return this->vj_eff;
++    }
++    double* get_eff_vj(int ip)
++    {
++        if (this->vj_eff.nc > 0)
++        {
++            return &(this->vj_eff(ip, 0));
++        }
++        else
++        {
++            return nullptr;
++        }
++    }
++    const double* get_eff_vj(int ip) const
++    {
++        if (this->vj_eff.nc > 0)
++        {
++            return &(this->vj_eff(ip, 0));
++        }
++        else
++        {
++            return nullptr;
++        }
++    }
++
+     ModuleBase::matrix& get_veff_smooth()
+     {
+         return this->veff_smooth;
+@@ -209,6 +240,15 @@ class Potential : public PotBase
+         return this->vofk_smooth;
+     }
+ 
++    ModuleBase::matrix& get_vj_smooth()
++    {
++        return this->vj_smooth;
++    }
++    const ModuleBase::matrix& get_vj_smooth() const
++    {
++        return this->vj_smooth;
++    }
++
+     template <typename FPTYPE>
+     FPTYPE* get_veff_smooth_data();
+ 
+@@ -287,6 +327,8 @@ class Potential : public PotBase
+     double* d_vofk_smooth = nullptr;
+ 
+     ModuleBase::matrix vofk_eff;
++    ModuleBase::matrix vj_eff;
++    ModuleBase::matrix vj_smooth;
+ 
+     bool fixed_done = false;
+ 
+diff --git a/source/source_estate/module_pot/potential_types.cpp b/source/source_estate/module_pot/potential_types.cpp
+index 9014b02..615a459 100644
+--- a/source/source_estate/module_pot/potential_types.cpp
++++ b/source/source_estate/module_pot/potential_types.cpp
+@@ -58,7 +58,7 @@ PotBase* Potential::get_pot_type(const std::string& pot_type, const Input_para&
+     {
+         const bool xc_gpu = input.device_xc == "gpu";
+         return new PotXC(PARAM.globalv.domag, PARAM.globalv.domag_z, input.gga_grad, xc_gpu,
+-                         this->rho_basis_, this->etxc_, this->vtxc_, &(this->vofk_eff));
++                         this->rho_basis_, this->etxc_, this->vtxc_, &(this->vofk_eff), &(this->vj_eff));
+     }
+     else if (pot_type == "pcc" || pot_type == "pcc_2d")
+     {
+diff --git a/source/source_hamilt/module_xc/libxc_abacus.h b/source/source_hamilt/module_xc/libxc_abacus.h
+index ffb9096..57639fc 100644
+--- a/source/source_hamilt/module_xc/libxc_abacus.h
++++ b/source/source_hamilt/module_xc/libxc_abacus.h
+@@ -158,7 +158,8 @@ extern std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> v_xc_m
+     const Charge *const chr,
+     const int nspin,
+     const double hybrid_alpha,
+-    const double hse_omega);
++    const double hse_omega,
++    ModuleBase::matrix *vj_out = nullptr);
+ 
+ //-------------------
+ //  libxc_tools.cpp
+diff --git a/source/source_hamilt/module_xc/libxc_pot.cpp b/source/source_hamilt/module_xc/libxc_pot.cpp
+index 164e5d3..34743ca 100644
+--- a/source/source_hamilt/module_xc/libxc_pot.cpp
++++ b/source/source_hamilt/module_xc/libxc_pot.cpp
+@@ -2,10 +2,12 @@
+ 
+ #include "libxc_abacus.h"
+ #include "source_base/module_device/memory_op.h"
++#include "source_base/global_variable.h"
+ #include "source_base/parallel_reduce.h"
+ #include "source_base/timer.h"
+ #include "source_base/tool_title.h"
+ #include "source_estate/module_charge/charge.h"
++#include "source_io/module_parameter/parameter.h"
+ #include "xc_functional.h"
+ #ifdef __EXX
+ #include "source_hamilt/module_xc/exx_info.h"
+@@ -14,6 +16,7 @@
+ #include <xc.h>
+ 
+ #include <complex>
++#include <fstream>
+ #include <memory>
+ #include <vector>
+ 
+@@ -565,11 +568,18 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+     const Charge *const chr,
+     const int nspin_in,
+     const double hybrid_alpha,
+-    const double hse_omega)
++    const double hse_omega,
++    ModuleBase::matrix *vj_out)
+ {
+     ModuleBase::TITLE("XC_Functional_Libxc", "v_xc_meta");
+     ModuleBase::timer::start("XC_Functional_Libxc", "v_xc_meta");
+ 
++    const bool jscan = XC_Functional::get_jscan_flag();
++    if (jscan && nspin_in != 4)
++    {
++        ModuleBase::WARNING_QUIT("v_xc_meta", "JSCAN is implemented only for nspin = 4 spinor states.");
++    }
++
+     // nspin=4 nonmagnetic SOC spinors: evaluate unpolarized meta-GGA on total
+     // charge density and total kinetic energy density; output only row 0.
+     const int nspin = (nspin_in == 4) ? 1 : nspin_in;
+@@ -673,6 +683,53 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+         }
+     }
+ 
++    std::vector<double> j2(nrxx, 0.0);
++    double min_tau_eff = 1.0e300;
++    if (jscan)
++    {
++        if (vj_out == nullptr || chr->j_r == nullptr)
++        {
++            ModuleBase::WARNING_QUIT("v_xc_meta", "JSCAN spin-current density or output field is missing.");
++        }
++        if (vj_out->nr != 9 || vj_out->nc != nrxx)
++        {
++            vj_out->create(9, nrxx);
++        }
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            for (int ir = 0; ir < nrxx; ++ir)
++            {
++                (*vj_out)(ip, ir) = 0.0;
++            }
++        }
++        for (int ir = 0; ir < nrxx; ++ir)
++        {
++            if (sgn[ir] == 0.0)
++            {
++                continue;
++            }
++            double jj = 0.0;
++            for (int ip = 0; ip < 9; ++ip)
++            {
++                const double jv = chr->j_r[ip][ir];
++                jj += jv * jv;
++            }
++            j2[ir] = jj;
++            const double tau_eff = kin_r[ir] - jj / (2.0 * rho[ir]);
++            if (tau_eff < min_tau_eff)
++            {
++                min_tau_eff = tau_eff;
++            }
++            kin_r[ir] = tau_eff;
++        }
++        if (min_tau_eff < -1.0e-8)
++        {
++            ModuleBase::WARNING_QUIT("v_xc_meta",
++                                     "JSCAN effective kinetic energy density is negative: " +
++                                         std::to_string(min_tau_eff));
++        }
++    }
++
+     for (xc_func_type &func : funcs)
+     {
+         assert(func.info->family == XC_FAMILY_MGGA);
+@@ -729,6 +786,14 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+                 const double v_tmp = ModuleBase::e2 * vrho[ir * nspin + is] * sgn[ir * nspin + is];
+                 v(is, ir) += v_tmp;
+                 vtxc += v_tmp * chr->rho[is][ir];
++                if (jscan && sgn[ir * nspin + is] != 0.0)
++                {
++                    const double n_loc = rho[ir * nspin + is];
++                    const double vloc_j = ModuleBase::e2 * vtau[ir * nspin + is] * j2[ir] / (2.0 * n_loc * n_loc)
++                                          * sgn[ir * nspin + is];
++                    v(is, ir) += vloc_j;
++                    vtxc += vloc_j * chr->rho[is][ir];
++                }
+             }
+         }
+ 
+@@ -816,6 +881,15 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+ #endif
+                 vofk(is, ir) += vtau[ir * nspin + is] * sgn[ir * nspin + is];
+                 voflapl(is, ir) += vlapl[ir * nspin + is] * sgn[ir * nspin + is];
++                if (jscan && sgn[ir * nspin + is] != 0.0)
++                {
++                    const double vtau_masked = vtau[ir * nspin + is] * sgn[ir * nspin + is];
++                    for (int ip = 0; ip < 9; ++ip)
++                    {
++                        (*vj_out)(ip, ir) -=
++                            ModuleBase::e2 * vtau_masked * chr->j_r[ip][ir] / rho[ir * nspin + is];
++                    }
++                }
+             }
+         }
+     }
+@@ -864,6 +938,39 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+     etxc *= omega / chr->rhopw->nxyz;
+     vtxc *= omega / chr->rhopw->nxyz;
+ 
++    if (jscan)
++    {
++        double j2_sum = 0.0;
++        double j_int[9] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
++        for (int ir = 0; ir < nrxx; ++ir)
++        {
++            j2_sum += j2[ir];
++        }
++        for (int ip = 0; ip < 9; ++ip)
++        {
++            for (int ir = 0; ir < nrxx; ++ir)
++            {
++                j_int[ip] += chr->j_r[ip][ir];
++            }
++        }
++#ifdef __MPI
++        Parallel_Reduce::reduce_pool(j2_sum);
++        Parallel_Reduce::reduce_pool(j_int, 9);
++        Parallel_Reduce::reduce_min(min_tau_eff);
++#endif
++        const double grid_vol = omega / chr->rhopw->nxyz;
++        if (GlobalV::MY_RANK == 0)
++        {
++            std::ofstream ofs(PARAM.globalv.global_out_dir + "jscan_diagnostics.txt");
++            ofs << "j2_integral " << j2_sum * grid_vol << "\n";
++            ofs << "min_tau_eff " << min_tau_eff << "\n";
++            for (int ip = 0; ip < 9; ++ip)
++            {
++                ofs << "j_integral_" << ip << " " << j_int[ip] * grid_vol << "\n";
++            }
++        }
++    }
++
+     XC_Functional_Libxc::finish_func(funcs);
+ 
+     ModuleBase::timer::end("XC_Functional_Libxc", "v_xc_meta");
+diff --git a/source/source_hamilt/module_xc/xc_functional.cpp b/source/source_hamilt/module_xc/xc_functional.cpp
+index 5328d66..a5a8dba 100644
+--- a/source/source_hamilt/module_xc/xc_functional.cpp
++++ b/source/source_hamilt/module_xc/xc_functional.cpp
+@@ -15,6 +15,7 @@ XC_Functional::~XC_Functional() {}
+ std::vector<int> XC_Functional::func_id(1);
+ int XC_Functional::func_type = 0;
+ bool XC_Functional::ked_flag = false;
++bool XC_Functional::jscan_flag = false;
+ bool XC_Functional::need_laplacian = false;
+ bool XC_Functional::use_libxc = true;
+ double XC_Functional::hybrid_alpha = 0.25;
+@@ -24,7 +25,8 @@ std::map<int, double> XC_Functional::scaling_factor_xc = {{1, 1.0}}; // added by
+ 
+ XC_Functional::ScopedType::ScopedType(const std::string &functional)
+     : func_id_(XC_Functional::func_id), func_type_(XC_Functional::func_type), ked_flag_(XC_Functional::ked_flag),
+-      need_laplacian_(XC_Functional::need_laplacian), use_libxc_(XC_Functional::use_libxc),
++      jscan_flag_(XC_Functional::jscan_flag), need_laplacian_(XC_Functional::need_laplacian),
++      use_libxc_(XC_Functional::use_libxc),
+       hybrid_alpha_(XC_Functional::hybrid_alpha), hse_omega_(XC_Functional::hse_omega),
+       runtime_parameters_(XC_Functional::runtime_parameters), scaling_factor_xc_(XC_Functional::scaling_factor_xc)
+ {
+@@ -46,6 +48,7 @@ void XC_Functional::ScopedType::restore() noexcept
+     XC_Functional::func_id.swap(func_id_);
+     XC_Functional::func_type = func_type_;
+     XC_Functional::ked_flag = ked_flag_;
++    XC_Functional::jscan_flag = jscan_flag_;
+     XC_Functional::need_laplacian = need_laplacian_;
+     XC_Functional::use_libxc = use_libxc_;
+     XC_Functional::hybrid_alpha = hybrid_alpha_;
+@@ -114,6 +117,7 @@ void XC_Functional::set_xc_type(const std::string xc_func_in)
+ 
+     func_id.clear();
+     scaling_factor_xc.clear(); // added by jghan, 2024-07-07
++    jscan_flag = false;
+     std::string xc_func = xc_func_in;
+     std::transform(xc_func.begin(), xc_func.end(), xc_func.begin(), (::toupper));
+     if (xc_func == "LDA" || xc_func == "PZ" || xc_func == "SLAPZNOGXNOGC") // SLA+PZ
+@@ -208,6 +212,15 @@ void XC_Functional::set_xc_type(const std::string xc_func_in)
+         func_type = 5;
+         use_libxc = true;
+     }
++    else if (xc_func == "JSCAN")
++    {
++        const std::pair<int, std::vector<int>> type_id =
++            XC_Functional_Libxc::set_xc_type_libxc("MGGA_X_R2SCAN+MGGA_C_R2SCAN");
++        func_type = std::get<0>(type_id);
++        func_id = std::get<1>(type_id);
++        use_libxc = true;
++        jscan_flag = true;
++    }
+     else if (xc_func == "SCANL")
+     {
+         func_id.push_back(XC_MGGA_X_SCANL);
+diff --git a/source/source_hamilt/module_xc/xc_functional.h b/source/source_hamilt/module_xc/xc_functional.h
+index 0e609ae..730f6c4 100644
+--- a/source/source_hamilt/module_xc/xc_functional.h
++++ b/source/source_hamilt/module_xc/xc_functional.h
+@@ -124,6 +124,7 @@ class XC_Functional
+         std::vector<int> func_id_;
+         int func_type_;
+         bool ked_flag_;
++        bool jscan_flag_;
+         bool need_laplacian_;
+         bool use_libxc_;
+         double hybrid_alpha_;
+@@ -150,6 +151,11 @@ class XC_Functional
+     /// @brief Set whether the functional needs the kinetic energy density.
+     static void set_ked_flag(const bool ked_flag_in) { ked_flag = ked_flag_in; };
+ 
++    /// @brief Whether the selected functional is JSCAN (R2SCAN with the spin-current correction).
++    static bool get_jscan_flag() { return jscan_flag; };
++
++    static void set_jscan_flag(const bool jscan_flag_in) { jscan_flag = jscan_flag_in; };
++
+     static bool get_need_laplacian() { return need_laplacian; };
+ 
+     /// Usually in exx caculation, the first SCF loop should be converged with PBE
+@@ -161,6 +167,7 @@ class XC_Functional
+     static std::vector<int> func_id; // libxc id of functional
+     static int func_type;            // 0:none, 1:lda, 2:gga, 3:mgga, 4:hybrid lda/gga, 5:hybrid mgga
+     static bool ked_flag;            // whether the functional has kinetic energy density
++    static bool jscan_flag;          // whether JSCAN spin-current terms are active
+     static bool need_laplacian;      // whether any functional needs Laplacian of density
+     static bool use_libxc;
+     // exx_hybrid_alpha for mixing exx in hybrid functional:
+diff --git a/source/source_pw/module_pwdft/hamilt_pw.cpp b/source/source_pw/module_pwdft/hamilt_pw.cpp
+index 67d507c..ee9befb 100644
+--- a/source/source_pw/module_pwdft/hamilt_pw.cpp
++++ b/source/source_pw/module_pwdft/hamilt_pw.cpp
+@@ -11,6 +11,7 @@
+ #include "source_base/parallel_reduce.h"
+ #include "source_estate/module_pot/pot_pcc.h"
+ #include "source_hamilt/module_xc/general_exx_info.h" // for General_Exx_Info type
++#include "source_hamilt/module_xc/xc_functional.h"
+ #include "source_io/module_parameter/parameter.h"
+ #include "source_pw/module_rt/op_pw_ekin_td.h"
+ #include "source_pw/module_rt/op_pw_nl_td.h"
+@@ -140,9 +141,16 @@ HamiltPW<T, Device>::HamiltPW(
+             {
+                 this->ops->add(veff);
+             }
++            const Real *vj_ptr = nullptr;
++            int vj_col = 0;
++            if (XC_Functional::get_jscan_flag())
++            {
++                vj_ptr = reinterpret_cast<const Real *>(pot_in->get_vj_smooth().c);
++                vj_col = pot_in->get_vj_smooth().nc;
++            }
+             Operator<T, Device> *meta = new Meta<OperatorPW<T, Device>>(
+                 tpiba, isk, pot_in->get_vofk_smooth_data<Real>(), pot_in->get_vofk_smooth().nr,
+-                pot_in->get_vofk_smooth().nc, wfc_basis);
++                pot_in->get_vofk_smooth().nc, wfc_basis, vj_ptr, vj_col);
+             this->ops->add(meta);
+         }
+     }
+diff --git a/source/source_pw/module_pwdft/op_pw_meta.cpp b/source/source_pw/module_pwdft/op_pw_meta.cpp
+index ca6d5af..8f3a9c4 100644
+--- a/source/source_pw/module_pwdft/op_pw_meta.cpp
++++ b/source/source_pw/module_pwdft/op_pw_meta.cpp
+@@ -14,7 +14,9 @@ Meta<OperatorPW<T, Device>>::Meta(
+     const Real *vk_in,
+     const int vk_row,
+     const int vk_col,
+-    const ModulePW::PW_Basis_K *wfcpw_in)
++    const ModulePW::PW_Basis_K *wfcpw_in,
++    const Real *vj_in,
++    const int vj_col_in)
+ {
+     if (isk_in == nullptr || tpiba_in < 1e-10 || wfcpw_in == nullptr)
+     {
+@@ -28,13 +30,21 @@ Meta<OperatorPW<T, Device>>::Meta(
+     this->vk_row = vk_row;
+     this->vk_col = vk_col;
+     this->wfcpw = wfcpw_in;
+-
++    this->vj = vj_in;
++    this->vj_col = vj_col_in;
+ }
+ 
+ template <typename T, typename Device>
+ Meta<OperatorPW<T, Device>>::~Meta()
+ {
+     delmem_complex_op()(this->porter);
++    for (int ibuf = 0; ibuf < 8; ++ibuf)
++    {
++        if (this->jbuf[ibuf] != nullptr)
++        {
++            delmem_complex_op()(this->jbuf[ibuf]);
++        }
++    }
+ }
+ 
+ template <typename T, typename Device>
+@@ -65,7 +75,9 @@ void Meta<OperatorPW<T, Device>>::act(
+ 
+     const int current_spin = this->isk[this->ik];
+     int max_npw = nbasis / npol;
+-    // npol == 2 case has not been considered
++
++    const T *const psi_base = tmpsi_in;
++    T *const hpsi_base = tmhpsi;
+ 
+     for (int ib = 0; ib < nbands; ++ib)
+     {
+@@ -91,6 +103,108 @@ void Meta<OperatorPW<T, Device>>::act(
+         tmhpsi += max_npw;
+         tmpsi_in += max_npw;
+     }
++
++    if (this->vj != nullptr && npol == 2)
++    {
++        if (this->vj_col != this->wfcpw->nrxx)
++        {
++            ModuleBase::WARNING_QUIT("MetaPW", "JSCAN spin-current potential has an unexpected real-space grid size.");
++        }
++        for (int ibuf = 0; ibuf < 8; ++ibuf)
++        {
++            if (this->jbuf[ibuf] == nullptr)
++            {
++                resmem_complex_op()(this->jbuf[ibuf], this->wfcpw->nmaxgr, "Meta<PW>::jbuf");
++            }
++        }
++        T *const b0 = this->jbuf[0];
++        T *const b1 = this->jbuf[1];
++        T *const b2 = this->jbuf[2];
++        T *const b3 = this->jbuf[3];
++        T *const b4 = this->jbuf[4];
++        T *const b5 = this->jbuf[5];
++        T *const b6 = this->jbuf[6];
++        T *const b7 = this->jbuf[7];
++
++        const int nrxx = this->wfcpw->nrxx;
++        const int nband = nbands / npol;
++        const Real *const gcar = this->wfcpw->get_gcar_data<Real>();
++        const Real *const kvec = this->wfcpw->get_kvec_c_data<Real>();
++        const T minus_i(0.0, -1.0);
++        const T half_inv_i(0.0, -0.5);
++
++        for (int ib = 0; ib < nband; ++ib)
++        {
++            const std::size_t band_offset = static_cast<std::size_t>(ib) * npol * max_npw;
++            const T *const psi0 = psi_base + band_offset;
++            const T *const psi1 = psi0 + max_npw;
++            T *const h0 = hpsi_base + band_offset;
++            T *const h1 = h0 + max_npw;
++
++            this->wfcpw->recip_to_real(this->ctx, psi0, b0, this->ik);
++            this->wfcpw->recip_to_real(this->ctx, psi1, b1, this->ik);
++            setmem_complex_op()(b4, 0, nrxx);
++            setmem_complex_op()(b5, 0, nrxx);
++
++            // (1/i) sum_{a,mu} f_J^{a,mu} sigma^a D_mu psi
++            for (int mu = 0; mu < 3; ++mu)
++            {
++                meta_op()(this->ctx, this->ik, mu, ngk_ik, this->wfcpw->npwk_max, this->tpiba, gcar, kvec, psi0, b6);
++                this->wfcpw->recip_to_real(this->ctx, b6, b2, this->ik);
++                meta_op()(this->ctx, this->ik, mu, ngk_ik, this->wfcpw->npwk_max, this->tpiba, gcar, kvec, psi1, b6);
++                this->wfcpw->recip_to_real(this->ctx, b6, b3, this->ik);
++                for (int ir = 0; ir < nrxx; ++ir)
++                {
++                    const Real fx = this->vj[(0 * 3 + mu) * this->vj_col + ir];
++                    const Real fy = this->vj[(1 * 3 + mu) * this->vj_col + ir];
++                    const Real fz = this->vj[(2 * 3 + mu) * this->vj_col + ir];
++                    const T z0 = T(fz, 0.0) * b2[ir] + T(fx, -fy) * b3[ir];
++                    const T z1 = T(fx, fy) * b2[ir] - T(fz, 0.0) * b3[ir];
++                    b4[ir] += minus_i * z0;
++                    b5[ir] += minus_i * z1;
++                }
++            }
++
++            // (1/(2i)) sum_{a,mu} D_mu (f_J^{a,mu} sigma^a psi)
++            for (int mu = 0; mu < 3; ++mu)
++            {
++                for (int ir = 0; ir < nrxx; ++ir)
++                {
++                    const Real fx = this->vj[(0 * 3 + mu) * this->vj_col + ir];
++                    const Real fy = this->vj[(1 * 3 + mu) * this->vj_col + ir];
++                    const Real fz = this->vj[(2 * 3 + mu) * this->vj_col + ir];
++                    b2[ir] = T(fz, 0.0) * b0[ir] + T(fx, -fy) * b1[ir];
++                    b3[ir] = T(fx, fy) * b0[ir] - T(fz, 0.0) * b1[ir];
++                }
++                this->wfcpw->real_to_recip(this->ctx, b2, b6, this->ik);
++                meta_op()(this->ctx, this->ik, mu, ngk_ik, this->wfcpw->npwk_max, this->tpiba, gcar, kvec, b6, b7);
++                this->wfcpw->recip_to_real(this->ctx, b7, b6, this->ik);
++                for (int ir = 0; ir < nrxx; ++ir)
++                {
++                    b4[ir] += half_inv_i * b6[ir];
++                }
++
++                this->wfcpw->real_to_recip(this->ctx, b3, b6, this->ik);
++                meta_op()(this->ctx, this->ik, mu, ngk_ik, this->wfcpw->npwk_max, this->tpiba, gcar, kvec, b6, b7);
++                this->wfcpw->recip_to_real(this->ctx, b7, b6, this->ik);
++                for (int ir = 0; ir < nrxx; ++ir)
++                {
++                    b5[ir] += half_inv_i * b6[ir];
++                }
++            }
++
++            this->wfcpw->real_to_recip(this->ctx, b4, b6, this->ik);
++            for (int ig = 0; ig < ngk_ik; ++ig)
++            {
++                h0[ig] += b6[ig];
++            }
++            this->wfcpw->real_to_recip(this->ctx, b5, b6, this->ik);
++            for (int ig = 0; ig < ngk_ik; ++ig)
++            {
++                h1[ig] += b6[ig];
++            }
++        }
++    }
+     ModuleBase::timer::end("Operator", "MetaPW");
+ }
+ 
+@@ -106,6 +220,8 @@ Meta<OperatorPW<T, Device>>::Meta(const Meta<OperatorPW<T_in, Device_in>> *meta)
+     this->vk = meta->get_vk();
+     this->vk_row = meta->get_vk_row();
+     this->vk_col = meta->get_vk_col();
++    this->vj = meta->get_vj();
++    this->vj_col = meta->get_vj_col();
+     this->wfcpw = meta->get_wfcpw();
+     if (this->isk == nullptr || this->tpiba < 1e-10 || this->vk == nullptr || this->wfcpw == nullptr)
+     {
+diff --git a/source/source_pw/module_pwdft/op_pw_meta.h b/source/source_pw/module_pwdft/op_pw_meta.h
+index 965a883..4747cb5 100644
+--- a/source/source_pw/module_pwdft/op_pw_meta.h
++++ b/source/source_pw/module_pwdft/op_pw_meta.h
+@@ -37,7 +37,9 @@ class Meta<OperatorPW<T, Device>> : public OperatorPW<T, Device>
+         const Real *vk_in,
+         const int vk_row,
+         const int vk_col,
+-        const ModulePW::PW_Basis_K *wfcpw);
++        const ModulePW::PW_Basis_K *wfcpw,
++        const Real *vj_in = nullptr,
++        const int vj_col_in = 0);
+ 
+     template <typename T_in, typename Device_in = Device>
+     explicit Meta(const Meta<OperatorPW<T_in, Device_in>> *meta);
+@@ -59,6 +61,8 @@ class Meta<OperatorPW<T, Device>> : public OperatorPW<T, Device>
+     const Real *get_vk() const { return this->vk; }
+     int get_vk_row() const { return this->vk_row; }
+     int get_vk_col() const { return this->vk_col; }
++    const Real *get_vj() const { return this->vj; }
++    int get_vj_col() const { return this->vj_col; }
+     const ModulePW::PW_Basis_K *get_wfcpw() const { return this->wfcpw; }
+ 
+   private:
+@@ -75,11 +79,15 @@ class Meta<OperatorPW<T, Device>> : public OperatorPW<T, Device>
+ 
+     const Real *vk = nullptr;
+ 
++    const Real *vj = nullptr;
++    int vj_col = 0;
++
+     const ModulePW::PW_Basis_K *wfcpw = nullptr;
+ 
+     Device *ctx = {};
+     base_device::DEVICE_CPU *cpu_ctx = {};
+     mutable T *porter = nullptr;
++    mutable T *jbuf[8] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
+     using meta_op = meta_pw_op<Real, Device>;
+     using vector_mul_vector_op = ModuleBase::vector_mul_vector_op<T, Device, Real>;
+     using resmem_complex_op = base_device::memory::resize_memory_op<T, Device>;

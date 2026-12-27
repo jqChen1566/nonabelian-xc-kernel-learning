@@ -1,0 +1,276 @@
+diff --git a/source/source_hamilt/module_xc/libxc_pot.cpp b/source/source_hamilt/module_xc/libxc_pot.cpp
+index 34743ca..d26ff50 100644
+--- a/source/source_hamilt/module_xc/libxc_pot.cpp
++++ b/source/source_hamilt/module_xc/libxc_pot.cpp
+@@ -684,7 +684,9 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+     }
+ 
+     std::vector<double> j2(nrxx, 0.0);
++    std::vector<double> jmask(nrxx, 0.0);
+     double min_tau_eff = 1.0e300;
++    double j_skip_count = 0.0;
+     if (jscan)
+     {
+         if (vj_out == nullptr || chr->j_r == nullptr)
+@@ -714,20 +716,25 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+                 const double jv = chr->j_r[ip][ir];
+                 jj += jv * jv;
+             }
+-            j2[ir] = jj;
+             const double tau_eff = kin_r[ir] - jj / (2.0 * rho[ir]);
++            if (tau_eff <= 0.0)
++            {
++                // Near-vacuum points with noisy J can yield J^2/(2 n) > tau by
++                // discretization error (in particular for random starting
++                // wavefunctions).  Drop the spin-current correction at such
++                // points instead of passing a non-positive kinetic energy
++                // density to Libxc.
++                j_skip_count += 1.0;
++                continue;
++            }
++            j2[ir] = jj;
++            jmask[ir] = 1.0;
+             if (tau_eff < min_tau_eff)
+             {
+                 min_tau_eff = tau_eff;
+             }
+             kin_r[ir] = tau_eff;
+         }
+-        if (min_tau_eff < -1.0e-8)
+-        {
+-            ModuleBase::WARNING_QUIT("v_xc_meta",
+-                                     "JSCAN effective kinetic energy density is negative: " +
+-                                         std::to_string(min_tau_eff));
+-        }
+     }
+ 
+     for (xc_func_type &func : funcs)
+@@ -786,11 +793,10 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+                 const double v_tmp = ModuleBase::e2 * vrho[ir * nspin + is] * sgn[ir * nspin + is];
+                 v(is, ir) += v_tmp;
+                 vtxc += v_tmp * chr->rho[is][ir];
+-                if (jscan && sgn[ir * nspin + is] != 0.0)
++                if (jscan && jmask[ir * nspin + is] != 0.0)
+                 {
+                     const double n_loc = rho[ir * nspin + is];
+-                    const double vloc_j = ModuleBase::e2 * vtau[ir * nspin + is] * j2[ir] / (2.0 * n_loc * n_loc)
+-                                          * sgn[ir * nspin + is];
++                    const double vloc_j = ModuleBase::e2 * vtau[ir * nspin + is] * j2[ir] / (2.0 * n_loc * n_loc);
+                     v(is, ir) += vloc_j;
+                     vtxc += vloc_j * chr->rho[is][ir];
+                 }
+@@ -881,9 +887,9 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+ #endif
+                 vofk(is, ir) += vtau[ir * nspin + is] * sgn[ir * nspin + is];
+                 voflapl(is, ir) += vlapl[ir * nspin + is] * sgn[ir * nspin + is];
+-                if (jscan && sgn[ir * nspin + is] != 0.0)
++                if (jscan && jmask[ir * nspin + is] != 0.0)
+                 {
+-                    const double vtau_masked = vtau[ir * nspin + is] * sgn[ir * nspin + is];
++                    const double vtau_masked = vtau[ir * nspin + is];
+                     for (int ip = 0; ip < 9; ++ip)
+                     {
+                         (*vj_out)(ip, ir) -=
+@@ -956,6 +962,7 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+ #ifdef __MPI
+         Parallel_Reduce::reduce_pool(j2_sum);
+         Parallel_Reduce::reduce_pool(j_int, 9);
++        Parallel_Reduce::reduce_pool(j_skip_count);
+         Parallel_Reduce::reduce_min(min_tau_eff);
+ #endif
+         const double grid_vol = omega / chr->rhopw->nxyz;
+@@ -964,6 +971,7 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+             std::ofstream ofs(PARAM.globalv.global_out_dir + "jscan_diagnostics.txt");
+             ofs << "j2_integral " << j2_sum * grid_vol << "\n";
+             ofs << "min_tau_eff " << min_tau_eff << "\n";
++            ofs << "j_skip_count " << j_skip_count << "\n";
+             for (int ip = 0; ip < 9; ++ip)
+             {
+                 ofs << "j_integral_" << ip << " " << j_int[ip] * grid_vol << "\n";
+diff --git a/source/source_pw/module_pwdft/op_pw_meta.cpp b/source/source_pw/module_pwdft/op_pw_meta.cpp
+index 8f3a9c4..6bfd2e3 100644
+--- a/source/source_pw/module_pwdft/op_pw_meta.cpp
++++ b/source/source_pw/module_pwdft/op_pw_meta.cpp
+@@ -130,7 +130,6 @@ void Meta<OperatorPW<T, Device>>::act(
+         const int nband = nbands / npol;
+         const Real *const gcar = this->wfcpw->get_gcar_data<Real>();
+         const Real *const kvec = this->wfcpw->get_kvec_c_data<Real>();
+-        const T minus_i(0.0, -1.0);
+         const T half_inv_i(0.0, -0.5);
+ 
+         for (int ib = 0; ib < nband; ++ib)
+@@ -146,7 +145,7 @@ void Meta<OperatorPW<T, Device>>::act(
+             setmem_complex_op()(b4, 0, nrxx);
+             setmem_complex_op()(b5, 0, nrxx);
+ 
+-            // (1/i) sum_{a,mu} f_J^{a,mu} sigma^a D_mu psi
++            // (1/(2i)) sum_{a,mu} f_J^{a,mu} sigma^a D_mu psi
+             for (int mu = 0; mu < 3; ++mu)
+             {
+                 meta_op()(this->ctx, this->ik, mu, ngk_ik, this->wfcpw->npwk_max, this->tpiba, gcar, kvec, psi0, b6);
+@@ -160,8 +159,8 @@ void Meta<OperatorPW<T, Device>>::act(
+                     const Real fz = this->vj[(2 * 3 + mu) * this->vj_col + ir];
+                     const T z0 = T(fz, 0.0) * b2[ir] + T(fx, -fy) * b3[ir];
+                     const T z1 = T(fx, fy) * b2[ir] - T(fz, 0.0) * b3[ir];
+-                    b4[ir] += minus_i * z0;
+-                    b5[ir] += minus_i * z1;
++                    b4[ir] += half_inv_i * z0;
++                    b5[ir] += half_inv_i * z1;
+                 }
+             }
+ 
+diff --git a/source/source_pw/module_pwdft/stress_func.h b/source/source_pw/module_pwdft/stress_func.h
+index 4f6cabd..0e61560 100644
+--- a/source/source_pw/module_pwdft/stress_func.h
++++ b/source/source_pw/module_pwdft/stress_func.h
+@@ -165,10 +165,11 @@ class Stress_Func
+         ModuleBase::matrix &sigma,
+         const ModuleBase::matrix &wg,
+         const ModuleBase::matrix &v_ofk,
++        const ModuleBase::matrix &vj,
+         const Charge *const chr,
+         K_Vectors *p_kv,
+         ModulePW::PW_Basis_K *wfc_basis,
+-        const psi::Psi<std::complex<FPTYPE>, Device> *psi_in); // gga part in PW basis
++        const psi::Psi<std::complex<FPTYPE>, Device> *psi_in); // mGGA kinetic and spin-current stress in PW basis
+ 
+     /**
+      * @brief Compute the plane-wave-basis stress terms shared by PW and LCAO:
+diff --git a/source/source_pw/module_pwdft/stress_mgga.cpp b/source/source_pw/module_pwdft/stress_mgga.cpp
+index bccc2dc..882c8e7 100644
+--- a/source/source_pw/module_pwdft/stress_mgga.cpp
++++ b/source/source_pw/module_pwdft/stress_mgga.cpp
+@@ -17,22 +17,21 @@ void Stress_Func<FPTYPE, Device>::stress_mgga(
+     ModuleBase::matrix &sigma,
+     const ModuleBase::matrix &wg,
+     const ModuleBase::matrix &v_ofk,
++    const ModuleBase::matrix &vj,
+     const Charge *const chr,
+     K_Vectors *p_kv,
+     ModulePW::PW_Basis_K *wfc_basis,
+     const psi::Psi<std::complex<FPTYPE>, Device> *psi_in)
+ {
+-    if (PARAM.inp.nspin == 4)
+-    {
+-        ModuleBase::WARNING_QUIT("stress_mgga", "noncollinear stress + mGGA not implemented");
+-    }
+-
+     ModuleBase::timer::start("Stress", "stress_mgga");
+ 
++    const int nspin = PARAM.inp.nspin;
++    const int nspin_mgga = (nspin == 4) ? 1 : nspin;
++    const int npol = (nspin == 4) ? 2 : 1;
++    const int nbands = psi_in[0].get_nbands();
+     int current_spin = 0;
+     const int nrxx = wfc_basis->nrxx;
+ 
+-    std::complex<FPTYPE> *psi;
+     int ipol2xy[3][3] = {{0, 1, 3}, {1, 2, 4}, {3, 4, 5}};
+     double sigma_mgga[3][3];
+ 
+@@ -65,36 +64,35 @@ void Stress_Func<FPTYPE, Device>::stress_mgga(
+         ct::Tensor(ct::DataTypeToEnum<std::complex<FPTYPE>>::value, ct::DeviceTypeToEnum<ct_Device>::value, {nrxx * 3});
+ 
+     ct::Tensor crosstaus = ct::Tensor(
+-        ct::DataTypeToEnum<FPTYPE>::value, ct::DeviceTypeToEnum<ct_Device>::value, {PARAM.inp.nspin, nrxx * 6});
++        ct::DataTypeToEnum<FPTYPE>::value, ct::DeviceTypeToEnum<ct_Device>::value, {nspin_mgga, nrxx * 6});
+     crosstaus.zero(); // Must be zeroed out
+ 
+     hamilt::cal_stress_mgga_op<std::complex<FPTYPE>, Device> cal_stress_mgga_solver =
+         hamilt::cal_stress_mgga_op<std::complex<FPTYPE>, Device>();
+     for (int ik = 0; ik < p_kv->get_nks(); ik++)
+     {
+-        if (PARAM.inp.nspin == 2)
++        if (nspin == 2)
+         {
+             current_spin = p_kv->isk[ik];
+         }
+-        const int npw = p_kv->ngk[ik];
+-
+-        for (int ibnd = 0; ibnd < PARAM.inp.nbands; ibnd++)
++        for (int ibnd = 0; ibnd < nbands; ibnd++)
+         {
+             const FPTYPE w1 = wg(ik, ibnd) / ucell.omega;
+-            const std::complex<FPTYPE> *psi = &psi_in[0](ik, ibnd, 0);
+-            XC_Functional::grad_wfc<std::complex<FPTYPE>, Device>(
+-                ik, ucell.tpiba, wfc_basis, gcar_device.template data<FPTYPE>(), kvec_device.template data<FPTYPE>(),
+-                psi, gradwfc.data<std::complex<FPTYPE>>());
+-
+-            cal_stress_mgga_solver(
+-                current_spin, nrxx, w1, gradwfc.data<std::complex<FPTYPE>>(), crosstaus.data<FPTYPE>());
++            for (int ipol = 0; ipol < npol; ++ipol)
++            {
++                const std::complex<FPTYPE> *psi = &psi_in[0](ik, ibnd, ipol * wfc_basis->npwk_max);
++                XC_Functional::grad_wfc<std::complex<FPTYPE>, Device>(
++                    ik, ucell.tpiba, wfc_basis, gcar_device.template data<FPTYPE>(),
++                    kvec_device.template data<FPTYPE>(), psi, gradwfc.data<std::complex<FPTYPE>>());
++                cal_stress_mgga_solver(
++                    current_spin, nrxx, w1, gradwfc.data<std::complex<FPTYPE>>(), crosstaus.data<FPTYPE>());
++            }
+         } // band loop
+-        // delete[] psi;
+     } // k loop
+     container::Tensor crosstaus_host = crosstaus.to_device<ct::DEVICE_CPU>();
+     container::TensorAccessor<FPTYPE, 2> crosstaus_pack = crosstaus_host.accessor<FPTYPE, 2>();
+ #ifdef __MPI
+-    for (int is = 0; is < PARAM.inp.nspin; ++is)
++    for (int is = 0; is < nspin_mgga; ++is)
+     {
+         for (int ipol = 0; ipol < 6; ++ipol)
+         {
+@@ -112,7 +110,7 @@ void Stress_Func<FPTYPE, Device>::stress_mgga(
+         }
+     }
+ 
+-    for (int is = 0; is < PARAM.inp.nspin; is++)
++    for (int is = 0; is < nspin_mgga; is++)
+     {
+         for (int ix = 0; ix < 3; ix++)
+         {
+@@ -133,6 +131,31 @@ void Stress_Func<FPTYPE, Device>::stress_mgga(
+         }
+     }
+ 
++    if (XC_Functional::get_jscan_flag())
++    {
++        for (int ir = 0; ir < nrxx; ++ir)
++        {
++            FPTYPE vj_dot_j = 0.0;
++            for (int ip = 0; ip < 9; ++ip)
++            {
++                vj_dot_j += vj(ip, ir) * chr->j_r[ip][ir];
++            }
++            for (int ix = 0; ix < 3; ix++)
++            {
++                for (int iy = 0; iy < 3; iy++)
++                {
++                    FPTYPE sym = 0.0;
++                    for (int a = 0; a < 3; ++a)
++                    {
++                        sym += vj(a * 3 + ix, ir) * chr->j_r[a * 3 + iy][ir]
++                               + vj(a * 3 + iy, ir) * chr->j_r[a * 3 + ix][ir];
++                    }
++                    sigma_mgga[ix][iy] += (ix == iy ? vj_dot_j : 0.0) + 0.5 * sym;
++                }
++            }
++        }
++    }
++
+ #ifdef __MPI
+     for (int l = 0; l < 3; l++)
+     {
+diff --git a/source/source_pw/module_pwdft/stress_pw.cpp b/source/source_pw/module_pwdft/stress_pw.cpp
+index b13313d..5bc97df 100644
+--- a/source/source_pw/module_pwdft/stress_pw.cpp
++++ b/source/source_pw/module_pwdft/stress_pw.cpp
+@@ -101,8 +101,8 @@ void Stress_PW<FPTYPE, Device>::cal_stress(
+     if (XC_Functional::get_ked_flag())
+     {
+         this->stress_mgga(
+-            ucell, sigmaxc, this->pelec->wg, this->pelec->pot->get_eff_vofk(), pelec->charge, p_kv, wfc_basis,
+-            d_psi_in);
++            ucell, sigmaxc, this->pelec->wg, this->pelec->pot->get_eff_vofk(), this->pelec->pot->get_eff_vj(),
++            pelec->charge, p_kv, wfc_basis, d_psi_in);
+     }
+ 
+     // local contribution

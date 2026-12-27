@@ -1,0 +1,30 @@
+INPUT_PARAMETERS
+
+suffix test_h2_r2scan_zp
+pseudo_dir work/abacus_dev/source/source_basis/module_ao/test/lcao_H2O
+orbital_dir work/abacus_dev/source/source_basis/module_ao/test/lcao_H2O
+basis_type lcao
+calculation scf
+ecutwfc 60
+nspin 1
+lspinorb 0
+noncolin 0
+symmetry -1
+dft_functional MGGA_X_R2SCAN+MGGA_C_R2SCAN
+
+scf_thr 1e-8
+scf_nmax 100
+smearing_method gaussian
+smearing_sigma 0.01
+mixing_type pulay
+mixing_beta 0.2
+mixing_ndim 8
+mixing_tau 0
+
+ks_solver scalapack_gvx
+gamma_only 0
+init_wfc atomic
+device cpu
+precision double
+cal_force 1
+cal_stress 0

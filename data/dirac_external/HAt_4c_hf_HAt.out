@@ -1,0 +1,1310 @@
+  ** interface to 32-bit integer MPI enabled **
+
+DIRAC master    (n101) starts by allocating      524000000 r*8 words (   3.904 GB) of memory
+DIRAC nodes 1 to 7 starts by allocating           524000000 r*8 words (   3.904 GB) of memory
+DIRAC master    (n101) to allocate at most      2147483648 r*8 words (  16.000 GB) of memory
+DIRAC nodes 1 to 7 to allocate at most           2147483648 r*8 words (  16.000 GB) of memory
+ 
+Note: maximum allocatable memory for master+nodes can be set by -aw (MW)/-ag (GB) flags in pam
+ 
+ *******************************************************************************
+ *                                                                             *
+ *                                O U T P U T                                  *
+ *                                   from                                      *
+ *                                                                             *
+ *                   @@@@@    @@   @@@@@     @@@@     @@@@@                    *
+ *                   @@  @@        @@  @@   @@  @@   @@                        *
+ *                   @@  @@   @@   @@@@@    @@@@@@   @@                        *
+ *                   @@  @@   @@   @@ @@    @@  @@   @@                        *
+ *                   @@@@@    @@   @@  @@   @@  @@    @@@@@                    *
+ *                                                                             *
+ *                                                                             *
+ %}ZS)S?$=$)]S?$%%>SS$%S$ZZ6cHHMHHHHHHHHMHHM&MHbHH6$L/:<S///</:|/:|:/::!:.::--:%
+ $?S$$%$$$$?%?$(SSS$SSSHMMMMMMMMMMMMMMMMMM6H&6S&SH&&k?6$r~::://///::::::.:::-::$
+ (%?)Z??$$$(S%$>$)S6HMMMMMMMMMMMMMMMMMMMMMMR6M]&&$6HR$&6(i::::::|i|:::::::-:-::(
+ $S?$$)$?$%?))?S/]#MMMMMMMMMMMMMMMMMMMMMMMMMMHM1HRH9R&$$$|):?:/://|:/::/:/.::.:$
+ SS$%%?$%((S)?Z[6MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&HF$$&/)S?<~::!!:::::::/:-:|.S
+ SS%%%%S$%%%$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHHHHHHM>?/S/:/:::`:/://:/::-::S
+ ?$SSSS?%SS$)MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM/4?:S:/:::/:::/:/:::.::?
+ S$(S?S$%(?$HMMMMMMMMMMMMMMMMM#&7RH99MMMMMMMMMMMMMMMMMMHHHd$/:::::/::::::-//.:.S
+ (?SS(%)S&HMMMMMMMMMMMMMMMMM#S|///???$9HHMMMMMMMMMDSZ&1S/?</>?~:///::|/!:/-:-:.(
+ $S?%?<H(MMMMMMMMMMMMMMMMR?`. :.:`::<>:``?/*?##*)$:/>       `((%://::/:::::/::/$
+ S$($$)HdMMMMMMMMMMMMMMMP: . `   `  `    `      `-            `Z<:>?::/:::::|:iS
+ c%%%&HMMMMMMMMMMMMMMMM6:                                      `$%)>%%</>!:::::c
+ S?%/MMMMMMMMMMMMMMMMMMH-                                        /ZSS>?:?~:;/::S
+ $SZ?MMMMMMMMMMMMMMMMMH?.                                        \"&((/?//?|:::$
+ $%$%&MMMMMMMMMMMMMMMMM:.                                          ?%/S:</::/::$
+ ($?}&HMMMMMMMMMMMMMMMM>:                                          $%%<?/i:|i::(
+ Z$($&MMMMMMMMMMMMMMMMHk(:.  . -                                   .S/\?\?/!:/:Z
+ (??$<HMMMMMMMMMMMMMMMFk|:   -.-.                                  :%/%/(:/:ii|(
+ SZ(S?]MMMMMMMMMMMMMMHS?:- -  ::.:                                  |/S:</::?||S
+ $%)$$(MMMMMMMMMMMMMMR):`:. :.:::`,,/bcokb/_                       :S?%?|~:/:/:$
+ %$$%$)[[?$?MMMMMMMMMM: :.:-.::::$7?<&7&MMMMMMM#/           _ .. ..:</?:(:/::::%
+ $$$?Z?HHH~|/MMMMMMMMM/`.-.:.:/:%%%%?dHMMMMMMMMMMH?,-   .,bMMMM6//./i~/~:<:::/:$
+ $($S$M//::S?ZHMMMMMH/:.`:::.:/%S/&MMHMMMMMMMMRM&><   ,HMMMMMMMF  :::?:///:|:::$
+ )[$S$S($|_i:#>::*H&?/::.::/:\"://:?>>`:&HMHSMMMM$:`-   MMHMMMMHHT .)i/?////::/)
+ $$[$$>$}:dHH&$$--?S::-:.:::--/-:``./::>%Zi?)&/?`:.`   `H?$T*\" `  /%?>%:)://ii$
+ $&=&/ZS}$RF<:?/-.|%r/:::/:/:`.-.-..|::S//!`\"``          >??:    `SS<S:)!/////$
+ Z&]>b[Z(Z?&%:::../S$$:>:::i`.`. `-.`  `                         ,>%%%:>/>/!|:/Z
+ $$&/F&1$c$?>:>?/,>?$$ZS/::/:-: ...                              |S?S)S?<~:::::$
+ &$&$&$k&>>|?<:<?((/$[/?)i~/:/. - -                              S?:%%%?/:::/::&
+ =[/Z[[Fp[MMH$>?Z&S$$$/$S///||..-           -.-                  /((S$:%<:///:/=
+ $&>1MHHMMMM6M9MMMM$Z$}$S%/:::.`.            .:/,,,dcb>/:.       ((SSSS%:)!//i|$
+ MMMMMMMMMMMR&&RRRHR&&($(?:|i::-             .:%&S&$[&H&``     ../>%;/?>??:<::>M
+ MMMMMMMMMMMMS/}S$&&H&[$SS//:::.:.   . . .v</Jq1&&D]&M&<,      :/::/?%%)S>?://:M
+ MMMMMMMMMMMM?}$/$$kMM&&$(%/?//:..`.  .|//1d/`://?*/*/\"` `     .:/(SS$%(S%)):%M
+ MMMMMMMMMMMM(}$$>&&MMHR#$S%%:?::.:|-.`:;&&b/D/$p=qpv//b/~`   :/~~%%??$=$)Z$S+;M
+ MMMMMMMMMMMM[|S$$Z1]MMMMD[$?$:>)/::: :/?:``???bD&{b<<-`     .,:/)|SS(}Z/$$?/<SM
+ MMMMMMMMMMMM||$)&7k&MMMMH9]$$??Z%|!/:i::`  `` .             SS?SS?Z/]1$/&$c/$SM
+ MMMMMMMMMMMM| -?>[&]HMMMMMMMH1[/7SS(?:/..-` ::/Sc,/_,     _<$?SS%$S/&c&&$&>//<M
+ MMMMMMMMMMMMR  `$&&&HMM9MMMMMMM&&c$%%:/:/:.:.:/\?\?/\    _MMHk/7S/]dq&1S<&&></M
+ MMMMMMMMMMMMM?  :&96MHMMMMMMMMMMMHHk[S%(<<:// `         ,MMMMMMM&/Z6H]DkH]1$&&M
+ MMMMMMMMMMMMMD    99H9HMMMMMMMMMMMMMMMb&%$<:i.:....    .MMMMMMMMM6HHHRH&H&H1SFM
+ MMMMMMMMMMMMMM|   `?HMMMMMMMMMMMMMMMMMMMHk6k&>$&Z$/?_.bHMMMMMMMMMMM&6HRM9H6]ZkM
+ MMMMMMMMMMMMMMM/    `TMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHMH6RH&R6&M
+ MMMMMMMMMMMMMMMM    -|?HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMFHH6HMD&&M
+ MMMMMMMMMMMMMMMMk  ..:~?9MMMMMMMMMMMMM#`:MMMMMMMMMMMMMMMMMMMMMMMMMMMMM9MHkR6&FM
+ MMMMMMMMMMMMMMMMM/  .-!:%$ZHMMMMMMMMMR` dMMMMMMMMMMMMMMMMMMMMMMMMMMMMM9MRMHH9&M
+ MMMMMMMMMMMMMMMMMML,:.-|::/?&&MMMMMM` .MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHRMH&&6M
+ MMMMMMMMMMMMMMMMMMMc%>/:::i<:SMMMMMMHdMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHHM&969kM
+ MMMMMMMMMMMMMMMMMMMMSS/$$/(|HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHH&HH&M
+ MMMMMMMMMMMMMMMMMMMM6S/?/MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMR96H1DR1M
+ MMMMMMMMMMMMMMMMMMMMM&$MHMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHMH691&&M
+ MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&R&9ZM
+ MMMMMMMMMMMMMMMMMMMMMMMMMRHMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&96][6M
+ MMMMMMMMMMMMMMMMMMMMMMMMp?:MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM96HH1][FM
+ MMMMMMMMMMMMMMMMMMMMMMMM> -HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&1k&$&M
+ *******************************************************************************
+ *                                                                             *
+ *         =========================================================           *
+ *                     Program for Atomic and Molecular                        *
+ *          Direct Iterative Relativistic All-electron Calculations            *
+ *         =========================================================           *
+ *                                                                             *
+ *                                                                             *
+ *    Written by:                                                              *
+ *                                                                             *
+ *    Andre S. P. Gomes        CNRS/Universite de Lille          France        *
+ *    Trond Saue               Universite Toulouse III           France        *
+ *    Lucas Visscher           Vrije Universiteit Amsterdam      Netherlands   *
+ *    Hans Joergen Aa. Jensen  University of Southern Denmark    Denmark       *
+ *    Radovan Bast             UiT The Arctic University of      Norway        *
+ *                                                                             *
+ *    with contributions from:                                                 *
+ *                                                                             *
+ *    Minori Abe               Tokyo Uni. of Agriculture & Tech. Japan         *
+ *    Ignacio Agustin Aucar    CONICET/Northeastern University   Argentina     *
+ *    Juan Jose Aucar          CONICET/Northeastern University   Argentina     *
+ *    Vebjoern Bakken          University of Oslo                Norway        *
+ *    Jan Brandejs             Universite Toulouse III           France        *
+ *    Chima Chibueze           Vrije Universiteit Amsterdam      Netherlands   *
+ *    Joel Creutzberg          University of Southern Denmark    Denmark       *
+ *    Kenneth G. Dyall         Schrodinger, Inc., Portland       USA           *
+ *    Sebastien Dubillard      University of Strasbourg          France        *
+ *    Ulf Ekstroem             University of Oslo                Norway        *
+ *    Ephraim Eliav            University of Tel Aviv            Israel        *
+ *    Gabriele Fabbro          Universite Toulouse III           France        *
+ *    Thomas Enevoldsen        University of Southern Denmark    Denmark       *
+ *    Elke Fasshauer           University of Tubingen            Germany       *
+ *    Timo Fleig               Universite Toulouse III           France        *
+ *    Olav Fossgaard           UiT The Arctic University of      Norway        *
+ *    Konstantin J. Gaul       Helmholtz Institute Mainz         Germany       *
+ *    Loic Halbert             Universite de Lille               France        *
+ *    Erik D. Hedegaard        University of Southern Denmark    Denmark       *
+ *    Trygve Helgaker          University of Oslo                Norway        *
+ *    Benjamin Helmich-Paris   Max Planck Institute f. Coal Res. Germany       *
+ *    Johan Henriksson         Linkoeping University             Sweden        *
+ *    Martin van Horn          Universite Toulouse III           France        *
+ *    Miroslav Ilias           Matej Bel University              Slovakia      *
+ *    Sumika Iwamuro           NTT Data Group Corp.              Japan         *
+ *    Christoph R. Jacob       TU Braunschweig                   Germany       *
+ *    Stefan Knecht            Algorithmiq Ltd / ETH Zuerich     Finland/CH    *
+ *    Stanislav Komorovsky     Slovak Academy of Sciences        Slovakia      *
+ *    Ossama Kullie            University of Kassel              Germany       *
+ *    Jon K. Laerdahl          University of Oslo                Norway        *
+ *    Christoffer V. Larsen    University of Southern Denmark    Denmark       *
+ *    Ernst D. Larsson         University of Southern Denmark    Denmark       *
+ *    Maxime Le                Universite de Lille               France        *
+ *    Yoon Sup Lee             KAIST, Daejeon                    South Korea   *
+ *    Thomas Lejeune           Universite Paris Saclay           France        *
+ *    Nanna Holmgaard List     Stockholm Inst. of Technology     Sweden        *
+ *    Yasuto Masuda            Hiroshima University              Japan         *
+ *    Huliyar S. Nataraj       BME/Budapest Univ. Tech. & Econ.  Hungary       *
+ *    Malaya Kumar Nayak       Bhabha Atomic Research Centre     India         *
+ *    Kohei Noda               Saver Corp.                       Japan         *
+ *    Patrick Norman           Stockholm Inst. of Technology     Sweden        *
+ *    Andreas Nyvang           Aarhus University                 Denmark       *
+ *    Malgorzata Olejniczak    University of Warsaw              Poland        *
+ *    Jeppe Olsen              Aarhus University                 Denmark       *
+ *    Jogvan Magnus H. Olsen   University of Southern Denmark    Denmark       *
+ *    Anastasios Papadopoulos  Max Planck Institute f. Coal Res. Germany       *
+ *    Young Choon Park         KAIST, Daejeon                    South Korea   *
+ *    Jesper K. Pedersen       University of Southern Denmark    Denmark       *
+ *    Markus Pernpointner      University of Heidelberg          Germany       *
+ *    Johann V. Pototschnig    Technical University Graz         Austria       *
+ *    Roberto Di Remigio Eikas Algorithmiq Ltd                   Finland       *
+ *    Michal Repisky           UiT & Comenius University         Norway/SK     *
+ *    Carlos M. R. Rocha       Netherlands eScience Center       Netherlands   *
+ *    Kenneth Ruud             UiT The Arctic University of      Norway        *
+ *    Pawel Salek              Stockholm Inst. of Technology     Sweden        *
+ *    Bernd Schimmelpfennig    Karlsruhe Institute of Technology Germany       *
+ *    Bruno Senjean            CNRS/Universite de Montpellier    France        *
+ *    Avijit Shee              University of Berkeley            USA           *
+ *    Jetze Sikkema            Vrije Universiteit Amsterdam      Netherlands   *
+ *    Ayaki Sunaga             Kyoto University                  Japan         *
+ *    Andreas J. Thorvaldsen   UiT The Arctic University of      Norway        *
+ *    Joern Thyssen            University of Southern Denmark    Denmark       *
+ *    Joost N. P. van Stralen  Vrije Universiteit Amsterdam      Netherlands   *
+ *    Marta L. Vidal           Cardiff University                UK            *
+ *    Sebastien Villaume       Linkoeping University             Sweden        *
+ *    Olivier Visser           University of Groningen           Netherlands   *
+ *    Lasse K. Sorensen        University of Southern Denmark    Denmark       *
+ *    Toke Winther             University of Southern Denmark    Denmark       *
+ *    Shigeyoshi Yamamoto      Chukyo University                 Japan         *
+ *    Xiang Yuan               Universite de Lille               France        *
+ *                                                                             *
+ *    For more information about the DIRAC code see http://diracprogram.org    *
+ *                                                                             *
+ *    This is an experimental code. The authors accept no responsibility       *
+ *    for the performance of the code or for the correctness of the results.   *
+ *                                                                             *
+ *    This program is free software; you can redistribute it and/or            *
+ *    modify it under the terms of the GNU Lesser General Public               *
+ *    License version 2.1 as published by the Free Software Foundation.        *
+ *                                                                             *
+ *    If results obtained with this code are published, an                     *
+ *    appropriate citation would be:                                           *
+ *                                                                             *
+ *    DIRAC, a relativistic ab initio electronic structure program,            *
+ *    Release DIRAC26.1 (2026), written by                                     *
+ *    A. S. P. Gomes, T. Saue, L. Visscher, H. J. Aa. Jensen, and R. Bast      *
+ *    with contributions from M. Abe, I. A. Aucar, J. J. Aucar, V. Bakken,     *
+ *    J. Brandejs, C. Chibueze, J. Creutzberg, K. G. Dyall, S. Dubillard,      *
+ *    U. Ekstroem, E. Eliav, T. Enevoldsen, G. Fabbro, E. Fasshauer, T. Fleig, *
+ *    O. Fossgaard, K. J. Gaul, L. Halbert, E. D. Hedegaard, T. Helgaker,      *
+ *    B. Helmich-Paris, J. Henriksson, M. van Horn, M. Ilias, S. Iwamuro,      *
+ *    Ch. R. Jacob, S. Knecht, S. Komorovsky, O. Kullie, J. K. Laerdahl,       *
+ *    C. V. Larsen, E.D Laersson, M. Le, Y. S. Lee, T. Lejeune, N. H. List,    *
+ *    Y. Masuda, H. S. Nataraj, M. K. Nayak, K. Noda, P. Norman, A. Nyvang,    *
+ *    M. Olejniczak, J. Olsen, J. M. H. Olsen, A. Papadopoulos, Y. C. Park,    *
+ *    J. K. Pedersen, M. Pernpointner, J. V. Pototschnig, R. Di Remigio Eikas, *
+ *    M. Repisky, C. M. R. Rocha, K. Ruud, P. Salek, B. Schimmelpfennig,       *
+ *    B. Senjean, A. Shee, J. Sikkema, A. Sunaga, A. J. Thorvaldsen,           *
+ *    J. Thyssen, J. N. P. van Stralen, M. L. Vidal, S. Villaume,              *
+ *    O. Visser, L. K. Sorensen, T. Winther, S. Yamamoto and X. Yuan           *
+ *    (see http://diracprogram.org).                                           *
+ *                                                                             *
+ *    as well as our reference paper: J. Chem. Phys. 152 (2020) 204104         *
+ *                                    https://doi.org/10.1063/5.0004844        *
+ *                                                                             *
+ *******************************************************************************
+
+
+Version information
+-------------------
+
+Branch        | release-26
+Commit hash   | 354eeb2
+Commit author | Hans Jørgen Aagaard Jensen
+Commit date   | Thu Apr 16 20:11:24 2026 +0000
+
+
+Configuration and build information
+-----------------------------------
+
+Who compiled             | user
+Compiled on server       | n101
+Operating system         | Linux-7.0.0-44-generic
+CMake version            | 4.5.1
+CMake generator          | Unix Makefiles
+CMake build type         | release
+Configuration time       | 2026-11-30 18:01:41.871203+00:00
+Fortran compiler         | opt/dirac/dirac-env/bin/mpif90
+Fortran compiler version | 16.2.0
+Fortran compiler flags   |  -g -fcray-pointer -fbacktrace -fno-range-check -ffree-line-length-none -DVAR_GFORTRAN -DVAR_MFDS -fallow-argument-mismatch  -fopenmp -fno-lto
+C compiler               | opt/dirac/dirac-env/bin/mpicc
+C compiler version       | 16.2.0
+C compiler flags         | -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem opt/dirac/dirac-env/include -g  -fopenmp -fno-lto
+C++ compiler             | opt/dirac/dirac-env/bin/mpicxx
+C++ compiler version     | 16.2.0
+C++ compiler flags       | -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem opt/dirac/dirac-env/include -g -Wall -Wno-unknown-pragmas -Wno-sign-compare -Woverloaded-virtual -Wwrite-strings -Wno-unused  -fopenmp -fno-lto
+Static linking           | False
+64-bit integers          | False
+MPI parallelization      | True
+MPI launcher             | opt/dirac/dirac-env/bin/mpiexec
+Math libraries           | opt/dirac/dirac-env/lib/libopenblas.so;opt/dirac/dirac-env/lib/libopenblas.so
+Builtin BLAS library     | OFF
+Builtin LAPACK library   | OFF
+Explicit libraries       | unknown
+Compile definitions      | HAVE_OPENBLAS_BLAS;HAVE_OPENBLAS_LAPACK;HAVE_MPI;HAVE_OPENMP;VAR_MPI;VAR_MPI2;USE_MPI_MOD_F90;SYS_LINUX;PRG_DIRAC;INSTALL_WRKMEM=64000000;BUILD_GEN1INT;HAS_PELIB;MOD_LAO_REARRANGED;MOD_MCSCF_spinfree;MOD_XAMFI;MOD_ESR;MOD_KRCC;MOD_SRDFT
+
+EXACORR dependencies
+--------------------
+Exatensor source repo    | unknown
+Exatensor git hash       | unknown
+Exatensor configuration  | unknown
+
+
+ LAPACK integer*4/8 selftest passed
+ Selftest of ISO_C_BINDING Fortran - C/C++ interoperability PASSED
+ MPI selftest passed with MPI_INTEGER of the size 4 bytes
+
+Execution time and host
+-----------------------
+
+ 
+     Date and time (Linux)  : Sat Dec 26 11:17:33 2026
+     Host name              : n101                                    
+
+ * Opening checkpoint file 
+    - New checkpoint file created
+
+
+Contents of the input file
+--------------------------
+
+**DIRAC                                                                                             
+.TITLE                                                                                              
+HAt 4c Dirac-HF                                                                                     
+.WAVE FUNCTION                                                                                      
+**MOLECULE                                                                                          
+.SYMMETRY                                                                                           
+CINFV                                                                                               
+**WAVE FUNCTION                                                                                     
+.SCF                                                                                                
+*SCF                                                                                                
+.CLOSED SHELL                                                                                       
+ 86                                                                                                 
+.MAXITR                                                                                             
+ 80                                                                                                 
+**END OF                                                                                            
+
+
+Contents of the molecule file
+-----------------------------
+
+INTGRL                                                                                              
+HAt 4c r=3.2 bohr                                                                                   
+                                                                                                    
+C   2              A                                                                                
+        1.    1                                                                                     
+H      0.0000000000        0.0000000000        0.0000000000                                         
+LARGE BASIS dyall.ae2z                                                                              
+       85.    1                                                                                     
+At     0.0000000000        0.0000000000        1.6930200000                                         
+LARGE BASIS dyall.ae2z                                                                              
+FINISH                                                                                              
+
+
+    *************************************************************************
+    **************************** HAt 4c Dirac-HF ****************************
+    *************************************************************************
+
+ Jobs in this run:
+   * Wave function
+
+
+    **************************************************************************
+    ************************** General DIRAC set-up **************************
+    **************************************************************************
+
+   CODATA Recommended Values of the Fundamental Physical Constants: 2022  
+     Peter J. Mohr, Eite Tiesinga, David B. Newell and Barry N. Taylor    
+         Reviews of Modern Physics, Vol. 97, 025002 (2025)                
+ * The speed of light :        137.035999177
+ * Running in four-component mode
+ * Parallel run with 7 slaves.
+ * Direct evaluation of the following two-electron integrals:
+   - LL-integrals
+   - SL-integrals
+   - SS-integrals
+   - GT-integrals
+ * Spherical transformation embedded in MO-transformation
+   for large components
+ * Transformation to scalar RKB basis embedded in
+   MO-transformation for small components
+ * Thresholds for linear dependence:
+   Large components:   1.00D-06
+   Small components:   1.00D-08
+ * General print level   :   0
+
+
+    *************************************************************************
+    ****************** Output from HERMIT input processing ******************
+    *************************************************************************
+
+
+
+   ***************************************************************************
+   ****************** Output from MOLECULE input processing ******************
+   ***************************************************************************
+
+
+
+  Title Cards
+  -----------
+
+  HAt 4c r=3.2 bohr                                                       
+                                                                          
+
+  Coordinates are entered in Angstroms and converted to atomic units.
+          - Conversion factor : 1 bohr = 0.52917721 A
+
+  Nuclear Gaussian exponent for atom of charge    1.000 :     2.1248236082D+09   (using mass    1.0)
+  Nuclear Gaussian exponent for atom of charge   85.000 :     1.3690275010D+08   (using mass  210.0)
+
+
+                     SYMADD: Detection of molecular symmetry
+                     ---------------------------------------
+
+ Symmetry test threshold:  5.00E-06
+
+    The molecule has been centered at center of mass.
+
+ Symmetry point group found: C(oo,v)        
+
+ The following symmetry elements were found: X  Y     
+
+ The molecule is linear.
+
+
+  Symmetry Operations
+  -------------------
+
+  Symmetry operations: 2
+
+
+
+                          SYMGRP:Point group information
+                          ------------------------------
+
+Full group is:  C(oo,v)        
+Represented as: C2v
+
+   * The point group was generated by:
+
+      Reflection in the yz-plane
+      Reflection in the xz-plane
+
+   * Group multiplication table
+
+        |  E   C2z  Oxz  Oyz
+   -----+--------------------
+     E  |  E   C2z  Oxz  Oyz
+    C2z | C2z   E   Oyz  Oxz
+    Oxz | Oxz  Oyz   E   C2z
+    Oyz | Oyz  Oxz  C2z   E 
+
+   * Character table
+
+        |  E   C2z  Oxz  Oyz
+   -----+--------------------
+    A1  |   1    1    1    1
+    B1  |   1   -1    1   -1
+    B2  |   1   -1   -1    1
+    A2  |   1    1   -1   -1
+
+   * Direct product table
+
+        | A1   B1   B2   A2 
+   -----+--------------------
+    A1  | A1   B1   B2   A2 
+    B1  | B1   A1   A2   B2 
+    B2  | B2   A2   A1   B1 
+    A2  | A2   B2   B1   A1 
+
+
+                            **************************
+                            *** Output from DBLGRP ***
+                            **************************
+
+   * One fermion irrep:   E1 
+   * Real group. NZ = 1
+   * Direct product decomposition:
+          E1  x E1  : A1  + A2  + B1  + B2 
+
+
+                                 Spinor structure
+                                 ----------------
+
+
+   * Fermion irrep no.: 1
+      La  |  A1 (1)  A2 (2)  |
+      Sa  |  A2 (1)  A1 (2)  |
+      Lb  |  B1 (3)  B2 (4)  |
+      Sb  |  B2 (3)  B1 (4)  |
+
+
+                              Quaternion symmetries
+                              ---------------------
+
+    Rep  T(+)
+    -----------------------------
+    A1   1
+    B1   j
+    B2   k
+    A2   i
+
+  Nuclear repulsion energy                       :     26.567945385311 Hartree
+
+  Nuclear contribution to electric dipole moment :    0.000000000000    0.000000000000   -1.885110812878 a.u.;  origin (0,0,0)
+
+
+  Atoms and basis sets
+  --------------------
+
+  Number of atom types :    2
+  Total number of atoms:    2
+
+  label    atoms   charge   prim    cont     basis   
+  ----------------------------------------------------------------------
+  H           1       1       9       9      L  - [6s1p|6s1p]                                                    
+                             25      25      S  - [1s6p1d|1s6p1d]                                                
+  At          1      85     273     273      L  - [24s20p14d9f1g|24s20p14d9f1g]                                  
+                            614     614      S  - [20s38p29d15f9g1h|20s38p29d15f9g1h]                            
+  ----------------------------------------------------------------------
+                            282     282      L  - large components
+                            639     639      S  - small components
+  ----------------------------------------------------------------------
+  total:      2      86     921     921
+
+  Cartesian basis used.
+  Threshold for integrals (to be written to file):  1.00D-15
+
+
+  References for the basis sets
+  -----------------------------
+
+  Atom type   1   2
+   1s-3s: K.G. Dyall, Theor. Chem. Acc. (2016) 135:128                            
+   4s-5s: K.G. Dyall, J. Phys. Chem. A. (2009) 113:12638                          
+   6s-7s: K.G. Dyall, J. Phys. Chem. A. (2009) 113:12638;                         
+          K.G. Dyall, Theor. Chem. Acc. (2012) 131:1217.                          
+   2p-3p: K.G. Dyall, Theor. Chem. Acc. (2016) 135:128                            
+      4p: K.G. Dyall, Theor. Chem. Acc. (1998) 99:366;                            
+          revision K.G. Dyall, Theor. Chem. Acc. (2006) 115:441                   
+   5p-6p: K.G. Dyall, Theor. Chem. Acc. (1998) 99:366;                            
+          revision K.G. Dyall, Theor. Chem. Acc. (2006) 115:441;                  
+          K.G. Dyall, Theor. Chem. Acc. (2012) 131:1217.                          
+
+
+  Cartesian Coordinates (bohr)
+  ----------------------------
+
+  Total number of coordinates:  6
+
+
+   1   H        x      0.0000000000
+   2            y      0.0000000000
+   3            z     -3.1840623430
+
+   4   At       x      0.0000000000
+   5            y      0.0000000000
+   6            z      0.0152817827
+
+
+
+  Cartesian coordinates in XYZ format (Angstrom)
+  ----------------------------------------------
+
+    2
+
+H      0.0000000000   0.0000000000  -1.6849332289
+At     0.0000000000   0.0000000000   0.0080867711
+
+
+  Symmetry Coordinates
+  --------------------
+
+  Number of coordinates in each symmetry:     2    2    2    0
+
+
+  Symmetry  A1 ( 1)
+
+    1   H     z    3
+    2   At    z    6
+
+
+  Symmetry  B1 ( 2)
+
+    3   H     x    1
+    4   At    x    4
+
+
+  Symmetry  B2 ( 3)
+
+    5   H     y    2
+    6   At    y    5
+
+
+   Interatomic separations (in Angstroms):
+   ---------------------------------------
+
+            H           At  
+
+   H       0.000000
+   At      1.693020    0.000000
+
+
+
+
+  Bond distances (angstroms):
+  ---------------------------
+
+                  atom 1     atom 2                           distance
+                  ------     ------                           --------
+  bond distance:    At         H                              1.693020
+
+
+
+   Nuclear repulsion energy                          :   26.567945385311 Hartree
+
+                       * Total mass:   210.994951 amu
+                       * Natural abundance:  99.985 %
+
+
+* Center-of-mass coordinates (a.u.):       0.000000000000000   0.000000000000000   0.000000000000000
+* Center-of-mass coordinates (A)   :       0.000000000000000   0.000000000000000   0.000000000000000
+
+
+                                GETLAB: AO-labels
+                                -----------------
+
+   * Large components:   39
+     1  L H   1 s        2  L H   1 px       3  L H   1 py       4  L H   1 pz       5  L At  1 s        6  L At  1 px  
+     7  L At  1 py       8  L At  1 pz       9  L At  1 dxx     10  L At  1 dxy     11  L At  1 dxz     12  L At  1 dyy 
+    13  L At  1 dyz     14  L At  1 dzz     15  L At  1 fxxx    16  L At  1 fxxy    17  L At  1 fxxz    18  L At  1 fxyy
+    19  L At  1 fxyz    20  L At  1 fxzz    21  L At  1 fyyy    22  L At  1 fyyz    23  L At  1 fyzz    24  L At  1 fzzz
+    25  L At  1 g400    26  L At  1 g310    27  L At  1 g301    28  L At  1 g220    29  L At  1 g211    30  L At  1 g202
+    31  L At  1 g130    32  L At  1 g121    33  L At  1 g112    34  L At  1 g103    35  L At  1 g040    36  L At  1 g031
+    37  L At  1 g022    38  L At  1 g013    39  L At  1 g004
+   * Small components:   66
+    40  S H   1 s       41  S H   1 px      42  S H   1 py      43  S H   1 pz      44  S H   1 dxx     45  S H   1 dxy 
+    46  S H   1 dxz     47  S H   1 dyy     48  S H   1 dyz     49  S H   1 dzz     50  S At  1 s       51  S At  1 px  
+    52  S At  1 py      53  S At  1 pz      54  S At  1 dxx     55  S At  1 dxy     56  S At  1 dxz     57  S At  1 dyy 
+    58  S At  1 dyz     59  S At  1 dzz     60  S At  1 fxxx    61  S At  1 fxxy    62  S At  1 fxxz    63  S At  1 fxyy
+    64  S At  1 fxyz    65  S At  1 fxzz    66  S At  1 fyyy    67  S At  1 fyyz    68  S At  1 fyzz    69  S At  1 fzzz
+    70  S At  1 g400    71  S At  1 g310    72  S At  1 g301    73  S At  1 g220    74  S At  1 g211    75  S At  1 g202
+    76  S At  1 g130    77  S At  1 g121    78  S At  1 g112    79  S At  1 g103    80  S At  1 g040    81  S At  1 g031
+    82  S At  1 g022    83  S At  1 g013    84  S At  1 g004    85  S At  1 h500    86  S At  1 h410    87  S At  1 h401
+    88  S At  1 h320    89  S At  1 h311    90  S At  1 h302    91  S At  1 h230    92  S At  1 h221    93  S At  1 h212
+    94  S At  1 h203    95  S At  1 h140    96  S At  1 h131    97  S At  1 h122    98  S At  1 h113    99  S At  1 h104
+   100  S At  1 h050   101  S At  1 h041   102  S At  1 h032   103  S At  1 h023   104  S At  1 h014   105  S At  1 h005
+
+
+                                GETLAB: SO-labels
+                                -----------------
+
+   * Large components:   39
+     1  L A1 H  s        2  L A1 H  pz       3  L A1 At s        4  L A1 At pz       5  L A1 At dxx      6  L A1 At dyy 
+     7  L A1 At dzz      8  L A1 At fxxz     9  L A1 At fyyz    10  L A1 At fzzz    11  L A1 At g400    12  L A1 At g220
+    13  L A1 At g202    14  L A1 At g040    15  L A1 At g022    16  L A1 At g004    17  L B1 H  px      18  L B1 At px  
+    19  L B1 At dxz     20  L B1 At fxxx    21  L B1 At fxyy    22  L B1 At fxzz    23  L B1 At g301    24  L B1 At g121
+    25  L B1 At g103    26  L B2 H  py      27  L B2 At py      28  L B2 At dyz     29  L B2 At fxxy    30  L B2 At fyyy
+    31  L B2 At fyzz    32  L B2 At g211    33  L B2 At g031    34  L B2 At g013    35  L A2 At dxy     36  L A2 At fxyz
+    37  L A2 At g310    38  L A2 At g130    39  L A2 At g112
+   * Small components:   66
+    40  S A1 H  s       41  S A1 H  pz      42  S A1 H  dxx     43  S A1 H  dyy     44  S A1 H  dzz     45  S A1 At s   
+    46  S A1 At pz      47  S A1 At dxx     48  S A1 At dyy     49  S A1 At dzz     50  S A1 At fxxz    51  S A1 At fyyz
+    52  S A1 At fzzz    53  S A1 At g400    54  S A1 At g220    55  S A1 At g202    56  S A1 At g040    57  S A1 At g022
+    58  S A1 At g004    59  S A1 At h401    60  S A1 At h221    61  S A1 At h203    62  S A1 At h041    63  S A1 At h023
+    64  S A1 At h005    65  S B1 H  px      66  S B1 H  dxz     67  S B1 At px      68  S B1 At dxz     69  S B1 At fxxx
+    70  S B1 At fxyy    71  S B1 At fxzz    72  S B1 At g301    73  S B1 At g121    74  S B1 At g103    75  S B1 At h500
+    76  S B1 At h320    77  S B1 At h302    78  S B1 At h140    79  S B1 At h122    80  S B1 At h104    81  S B2 H  py  
+    82  S B2 H  dyz     83  S B2 At py      84  S B2 At dyz     85  S B2 At fxxy    86  S B2 At fyyy    87  S B2 At fyzz
+    88  S B2 At g211    89  S B2 At g031    90  S B2 At g013    91  S B2 At h410    92  S B2 At h230    93  S B2 At h212
+    94  S B2 At h050    95  S B2 At h032    96  S B2 At h014    97  S A2 H  dxy     98  S A2 At dxy     99  S A2 At fxyz
+   100  S A2 At g310   101  S A2 At g130   102  S A2 At g112   103  S A2 At h311   104  S A2 At h131   105  S A2 At h113
+
+
+  Symmetry Orbitals
+  -----------------
+
+  Number of orbitals in each symmetry:          386   217   217   101
+  Number of large orbitals in each symmetry:    126    65    65    26
+  Number of small orbitals in each symmetry:    260   152   152    75
+
+* Large component functions
+
+  Symmetry  A1 ( 1)
+
+        6 functions:    H  s   
+        1 functions:    H  pz  
+       24 functions:    At s   
+       20 functions:    At pz  
+       14 functions:    At dxx 
+       14 functions:    At dyy 
+       14 functions:    At dzz 
+        9 functions:    At fxxz
+        9 functions:    At fyyz
+        9 functions:    At fzzz
+        1 functions:    At g400
+        1 functions:    At g220
+        1 functions:    At g202
+        1 functions:    At g040
+        1 functions:    At g022
+        1 functions:    At g004
+
+  Symmetry  B1 ( 2)
+
+        1 functions:    H  px  
+       20 functions:    At px  
+       14 functions:    At dxz 
+        9 functions:    At fxxx
+        9 functions:    At fxyy
+        9 functions:    At fxzz
+        1 functions:    At g301
+        1 functions:    At g121
+        1 functions:    At g103
+
+  Symmetry  B2 ( 3)
+
+        1 functions:    H  py  
+       20 functions:    At py  
+       14 functions:    At dyz 
+        9 functions:    At fxxy
+        9 functions:    At fyyy
+        9 functions:    At fyzz
+        1 functions:    At g211
+        1 functions:    At g031
+        1 functions:    At g013
+
+  Symmetry  A2 ( 4)
+
+       14 functions:    At dxy 
+        9 functions:    At fxyz
+        1 functions:    At g310
+        1 functions:    At g130
+        1 functions:    At g112
+
+* Small component functions
+
+  Symmetry  A1 ( 1)
+
+        1 functions:    H  s   
+        6 functions:    H  pz  
+        1 functions:    H  dxx 
+        1 functions:    H  dyy 
+        1 functions:    H  dzz 
+       20 functions:    At s   
+       38 functions:    At pz  
+       29 functions:    At dxx 
+       29 functions:    At dyy 
+       29 functions:    At dzz 
+       15 functions:    At fxxz
+       15 functions:    At fyyz
+       15 functions:    At fzzz
+        9 functions:    At g400
+        9 functions:    At g220
+        9 functions:    At g202
+        9 functions:    At g040
+        9 functions:    At g022
+        9 functions:    At g004
+        1 functions:    At h401
+        1 functions:    At h221
+        1 functions:    At h203
+        1 functions:    At h041
+        1 functions:    At h023
+        1 functions:    At h005
+
+  Symmetry  B1 ( 2)
+
+        6 functions:    H  px  
+        1 functions:    H  dxz 
+       38 functions:    At px  
+       29 functions:    At dxz 
+       15 functions:    At fxxx
+       15 functions:    At fxyy
+       15 functions:    At fxzz
+        9 functions:    At g301
+        9 functions:    At g121
+        9 functions:    At g103
+        1 functions:    At h500
+        1 functions:    At h320
+        1 functions:    At h302
+        1 functions:    At h140
+        1 functions:    At h122
+        1 functions:    At h104
+
+  Symmetry  B2 ( 3)
+
+        6 functions:    H  py  
+        1 functions:    H  dyz 
+       38 functions:    At py  
+       29 functions:    At dyz 
+       15 functions:    At fxxy
+       15 functions:    At fyyy
+       15 functions:    At fyzz
+        9 functions:    At g211
+        9 functions:    At g031
+        9 functions:    At g013
+        1 functions:    At h410
+        1 functions:    At h230
+        1 functions:    At h212
+        1 functions:    At h050
+        1 functions:    At h032
+        1 functions:    At h014
+
+  Symmetry  A2 ( 4)
+
+        1 functions:    H  dxy 
+       29 functions:    At dxy 
+       15 functions:    At fxyz
+        9 functions:    At g310
+        9 functions:    At g130
+        9 functions:    At g112
+        1 functions:    At h311
+        1 functions:    At h131
+        1 functions:    At h113
+
+
+   ***************************************************************************
+   *************************** Hamiltonian defined ***************************
+   ***************************************************************************
+
+
+ One-electron operator origins:
+ - General operator origin (a.u.)       :   0.000000000000000   0.000000000000000   0.000000000000000
+ - Magnetic gauge origin (a.u.)         :   0.000000000000000   0.000000000000000   0.000000000000000
+ - Dipole (and multipole) origin (a.u.) :   0.000000000000000   0.000000000000000   0.000000000000000
+ * Print level:    0
+ * Dirac-Coulomb Hamiltonian
+ * SS integrals neglected:
+   Interatomic Coulombic SS-contributions modelled by
+   classical repulsion of small component atomic charges
+   using tabulated charges.
+ * Default integral flags passed to all modules
+   - LL-integrals:     1
+   - LS-integrals:     1
+   - SS-integrals:     0
+   - GT-integrals:     0
+
+
+ Information about the restricted kinetic balance scheme:
+ * Default RKB projection:
+   1: Pre-projection in scalar basis
+   2: Removal of unphysical solutions (via diagonalization of free particle Hamiltonian)
+
+
+    **************************************************************************
+    ************************** Wave function module **************************
+    **************************************************************************
+
+ Wave function types requested (in input order):
+     HF        
+
+ Wave function jobs in execution order (expanded):
+ * Hartree-Fock calculation
+===========================================================================
+ *SCF: Set-up for Hartree-Fock calculation:
+===========================================================================
+ * Number of fermion irreps: 1
+ * Closed shell SCF calculation with    86 electrons in   43 orbitals.
+ * Charge of molecule : 0
+ * Sum of atomic potentials used for start guess
+ * General print level   :   0
+
+ ***** INITIAL TRIAL SCF FUNCTION *****
+ * Trial vectors read from CHECKPOINT
+ * Scaling of active-active block correction to open shell Fock operator    0.500000
+   to improve convergence (default value).
+
+ ***** SCF CONVERGENCE CRITERIA *****
+ * Convergence on norm of error vector (gradient).
+   Desired convergence:1.000D-07
+   Allowed convergence:1.000D-06
+
+ ***** CONVERGENCE CONTROL *****
+ * Fock matrix constructed using differential density matrix
+    with optimal parameter.
+ * DIIS (in MO basis)
+ * DIIS will be activated when convergence reaches : 1.00D+20
+   - Maximum size of B-matrix:   10
+ * Damping of Fock matrix when DIIS is not activated. 
+   Weight of old matrix    : 0.250
+ * Maximum number of SCF iterations  :   80
+ * No quadratic convergent Hartree-Fock
+ * Contributions from 2-electron integrals to Fock matrix:
+   LL-integrals.
+   SL-integrals from iteration    1
+    ---> this is default setting from Hamiltonian input
+ ***** OUTPUT CONTROL *****
+ * Only electron eigenvalues written out.
+
+
+ ********************************************************************************
+ *************************** Input consistency checks ***************************
+ ********************************************************************************
+
+
+
+    *************************************************************************
+    ************************ End of input processing ************************
+    *************************************************************************
+
+
+
+                      Nuclear contribution to dipole moments
+                      --------------------------------------
+
+                               au             Debye
+
+                    z     -1.88511081     -4.79147376
+
+                        1 a.u. =   2.54174647 Debye
+
+
+                       Generating Lowdin canonical matrix:
+                       -----------------------------------
+
+   L   A1    * Deleted:         26(Proj:         26, Lindep:          0) Smin: 0.16E-03
+   L   B1    * Deleted:         10(Proj:         10, Lindep:          0) Smin: 0.16E-02
+   L   B2    * Deleted:         10(Proj:         10, Lindep:          0) Smin: 0.16E-02
+   L   A2    * Deleted:          1(Proj:          1, Lindep:          0) Smin: 0.35E-02
+   S   A1    * Deleted:         75(Proj:         75, Lindep:          0) Smin: 0.33E-07
+   S   B1    * Deleted:         27(Proj:         27, Lindep:          0) Smin: 0.33E-07
+   S   B2    * Deleted:         27(Proj:         27, Lindep:          0) Smin: 0.33E-07
+   S   A2    * Deleted:         10(Proj:         10, Lindep:          0) Smin: 0.38E-06
+
+
+                                Output from MODHAM
+                                ------------------
+
+ * Applied strict kinetic balance !
+
+
+                                Output from LINSYM
+                                ------------------
+
+
+ Parity   MJ  Functions(total) Functions(LC) Functions(SC)
+     1    1/2        240          120          120
+     1   -3/2        138           69           69
+     1    5/2         68           34           34
+     1   -7/2         22           11           11
+     1    9/2          2            1            1
+
+
+      **********************************************************************
+      ************************* Orbital dimensions *************************
+      **********************************************************************
+
+No. of positive energy orbitals (NESH):   235
+No. of negative energy orbitals (NPSH):   235
+Total no. of orbitals           (NORB):   470
+ >>> CPU  time used in PAMSET is   0.41 seconds
+ >>> WALL time used in PAMSET is   0.52 seconds
+
+
+   ****************************************************************************
+   ************************* Hartree-Fock calculation *************************
+   ****************************************************************************
+
+
+*** INFO *** No trial vectors found.
+ Using sum of fitted atomic potentials as start potential.
+
+ Reference: S. Lehtola, L. Visscher, E. Engel,  J. Chem. Phys. 152 (2020) 144105. (small GRASP fit)
+
+
+########## START ITERATION NO.   1 ##########   Sat Dec 26 11:17:34 2026
+
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.23674  279  -0.10627
+
+=> Calculating sum of orbital energies
+It.    1    -14284.45537772      0.00D+00  0.00D+00  0.00D+00               0.45677292s   Atom. scrpot   Sat Dec 26
+
+########## START ITERATION NO.   2 ##########   Sat Dec 26 11:17:35 2026
+
+
+* GETGAB: label "GABAO1XX" not found; calling GABGEN.
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.11%   18.59%    0.02%    0.03%   0.38100000s
+SOfock:SL  1.00D-12    0.37%   26.05%    0.03%    0.15%   2.63900000s
+ >>> CPU  time used in SO Fock is   4.21 seconds
+ >>> WALL time used in SO Fock is   4.21 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.31890  279   0.10714
+>>> Total wall time:  4.41500000s, and total CPU time :  4.28800297s
+
+########## END ITERATION NO.   2 ##########   Sat Dec 26 11:17:39 2026
+
+It.    2    -22913.73006741      8.63D+03  7.19D+01  3.35D+01               4.41500000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   3 ##########   Sat Dec 26 11:17:39 2026
+
+    3 *** Differential density matrix. DCOVLP     = 0.9836
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.18%   21.92%    0.01%    0.02%   0.34500000s
+SOfock:SL  1.00D-12    0.55%   29.86%    0.01%    0.12%   2.54700000s
+ >>> CPU  time used in SO Fock is   2.91 seconds
+ >>> WALL time used in SO Fock is   2.91 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.31843  279   0.07514
+>>> Total wall time:  2.99500000s, and total CPU time :  2.99352837s
+
+########## END ITERATION NO.   3 ##########   Sat Dec 26 11:17:42 2026
+
+It.    3    -22913.91388266      1.84D-01  3.15D-01  8.50D-01   DIIS   2    2.99500000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   4 ##########   Sat Dec 26 11:17:42 2026
+
+    4 *** Differential density matrix. DCOVLP     = 0.9923
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.21%   22.93%    0.02%    0.02%   0.34200000s
+SOfock:SL  1.00D-12    0.62%   31.04%    0.02%    0.13%   2.57700000s
+ >>> CPU  time used in SO Fock is   2.94 seconds
+ >>> WALL time used in SO Fock is   2.94 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32557  279   0.08257
+>>> Total wall time:  3.02800000s, and total CPU time :  3.02742863s
+
+########## END ITERATION NO.   4 ##########   Sat Dec 26 11:17:45 2026
+
+It.    4    -22913.92943518      1.56D-02 -3.19D-01  6.87D-01   DIIS   3    3.02800000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   5 ##########   Sat Dec 26 11:17:45 2026
+
+    5 *** Differential density matrix. DCOVLP     = 1.0009
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.26%   24.78%    0.02%    0.02%   0.34100000s
+SOfock:SL  1.00D-12    0.79%   33.17%    0.02%    0.15%   2.53800000s
+ >>> CPU  time used in SO Fock is   2.89 seconds
+ >>> WALL time used in SO Fock is   2.89 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32630  279   0.08375
+>>> Total wall time:  2.97800000s, and total CPU time :  2.97725773s
+
+########## END ITERATION NO.   5 ##########   Sat Dec 26 11:17:48 2026
+
+It.    5    -22913.94901383      1.96D-02  1.44D-01  1.70D-02   DIIS   4    2.97800000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   6 ##########   Sat Dec 26 11:17:48 2026
+
+    6 *** Differential density matrix. DCOVLP     = 0.9993
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.49%   29.39%    0.04%    0.03%   0.32800000s
+SOfock:SL  1.00D-12    1.41%   37.91%    0.03%    0.25%   2.39000000s
+ >>> CPU  time used in SO Fock is   2.73 seconds
+ >>> WALL time used in SO Fock is   2.73 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32646  279   0.08352
+>>> Total wall time:  2.81400000s, and total CPU time :  2.81393433s
+
+########## END ITERATION NO.   6 ##########   Sat Dec 26 11:17:51 2026
+
+It.    6    -22913.94907544      6.16D-05 -1.87D-03  8.39D-03   DIIS   5    2.81400000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   7 ##########   Sat Dec 26 11:17:51 2026
+
+    7 *** Differential density matrix. DCOVLP     = 0.9999
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.71%   31.78%    0.05%    0.04%   0.32700000s
+SOfock:SL  1.00D-12    1.85%   40.52%    0.03%    0.30%   2.40700000s
+ >>> CPU  time used in SO Fock is   2.75 seconds
+ >>> WALL time used in SO Fock is   2.75 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32643  279   0.08359
+>>> Total wall time:  2.83200000s, and total CPU time :  2.83099937s
+
+########## END ITERATION NO.   7 ##########   Sat Dec 26 11:17:54 2026
+
+It.    7    -22913.94908814      1.27D-05  1.06D-03  3.54D-03   DIIS   6    2.83200000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   8 ##########   Sat Dec 26 11:17:54 2026
+
+    8 *** Differential density matrix. DCOVLP     = 0.9999
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.98%   34.38%    0.05%    0.04%   0.32800000s
+SOfock:SL  1.00D-12    2.69%   43.07%    0.04%    0.39%   2.37700000s
+ >>> CPU  time used in SO Fock is   2.72 seconds
+ >>> WALL time used in SO Fock is   2.72 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32642  279   0.08359
+>>> Total wall time:  2.80700000s, and total CPU time :  2.80632210s
+
+########## END ITERATION NO.   8 ##########   Sat Dec 26 11:17:56 2026
+
+It.    8    -22913.94909049      2.35D-06 -1.08D-03  1.01D-03   DIIS   7    2.80700000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.   9 ##########   Sat Dec 26 11:17:56 2026
+
+    9 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    1.24%   35.11%    0.05%    0.04%   0.32900000s
+SOfock:SL  1.00D-12    3.01%   43.80%    0.03%    0.40%   2.36800000s
+ >>> CPU  time used in SO Fock is   2.72 seconds
+ >>> WALL time used in SO Fock is   2.72 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32641  279   0.08359
+>>> Total wall time:  2.83000000s, and total CPU time :  2.82935333s
+
+########## END ITERATION NO.   9 ##########   Sat Dec 26 11:17:59 2026
+
+It.    9    -22913.94909157      1.08D-06  8.63D-05  3.03D-04   DIIS   8    2.83000000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.  10 ##########   Sat Dec 26 11:17:59 2026
+
+   10 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    1.99%   39.06%    0.07%    0.07%   0.32200000s
+SOfock:SL  1.00D-12    4.85%   48.03%    0.04%    0.50%   2.25900000s
+ >>> CPU  time used in SO Fock is   2.59 seconds
+ >>> WALL time used in SO Fock is   2.59 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32640  279   0.08358
+>>> Total wall time:  2.68200000s, and total CPU time :  2.68226242s
+
+########## END ITERATION NO.  10 ##########   Sat Dec 26 11:18:02 2026
+
+It.   10    -22913.94909172      1.51D-07  3.64D-05  6.20D-05   DIIS   9    2.68200000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.  11 ##########   Sat Dec 26 11:18:02 2026
+
+   11 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    3.23%   43.46%    0.09%    0.09%   0.32000000s
+SOfock:SL  1.00D-12    7.28%   51.49%    0.04%    0.71%   2.18700000s
+ >>> CPU  time used in SO Fock is   2.52 seconds
+ >>> WALL time used in SO Fock is   2.52 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32640  279   0.08358
+>>> Total wall time:  2.60500000s, and total CPU time :  2.60448837s
+
+########## END ITERATION NO.  11 ##########   Sat Dec 26 11:18:05 2026
+
+It.   11    -22913.94909172      4.17D-09 -1.45D-05  9.29D-06   DIIS   9    2.60500000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.  12 ##########   Sat Dec 26 11:18:05 2026
+
+   12 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    4.99%   48.37%    0.11%    0.17%   0.30600000s
+SOfock:SL  1.00D-12    9.86%   54.94%    0.06%    1.17%   2.08900000s
+ >>> CPU  time used in SO Fock is   2.41 seconds
+ >>> WALL time used in SO Fock is   2.41 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32640  279   0.08358
+>>> Total wall time:  2.49400000s, and total CPU time :  2.49379730s
+
+########## END ITERATION NO.  12 ##########   Sat Dec 26 11:18:07 2026
+
+It.   12    -22913.94909172     -7.28D-12  3.82D-06  2.85D-06   DIIS   9    2.49400000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.  13 ##########   Sat Dec 26 11:18:07 2026
+
+   13 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    7.75%   51.61%    0.22%    0.33%   0.30500000s
+SOfock:SL  1.00D-12   13.14%   57.88%    0.12%    1.91%   2.12300000s
+ >>> CPU  time used in SO Fock is   2.44 seconds
+ >>> WALL time used in SO Fock is   2.44 seconds
+E_HOMO...E_LUMO, symmetry 1:                                278  -0.32640  279   0.08358
+>>> Total wall time:  2.53300000s, and total CPU time :  2.53247070s
+
+########## END ITERATION NO.  13 ##########   Sat Dec 26 11:18:10 2026
+
+It.   13    -22913.94909172      5.09D-11 -1.32D-06  4.34D-07   DIIS   9    2.53300000s   LL SL          Sat Dec 26
+
+########## START ITERATION NO.  14 ##########   Sat Dec 26 11:18:10 2026
+
+   14 *** Differential density matrix. DCOVLP     = 1.0000
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12   12.44%   55.49%    0.24%    0.36%   0.29100000s
+SOfock:SL  1.00D-12   18.83%   60.01%    0.12%    2.82%   1.96200000s
+ >>> CPU  time used in SO Fock is   2.27 seconds
+ >>> WALL time used in SO Fock is   2.27 seconds
+>>> Total wall time:  2.32000000s, and total CPU time :  2.31963730s
+
+########## END ITERATION NO.  14 ##########   Sat Dec 26 11:18:12 2026
+
+It.   14    -22913.94909172     -1.60D-10  1.22D-07  8.07D-08   DIIS   9    2.32000000s   LL SL          Sat Dec 26
+
+
+                                   SCF - CYCLE
+                                   -----------
+
+* Convergence on norm of error vector (gradient).
+  Desired convergence:1.000D-07
+  Allowed convergence:1.000D-06
+
+* ERGVAL - convergence in total energy
+* FCKVAL - convergence in maximum change in total Fock matrix
+* EVCVAL - convergence in error vector (gradient)
+--------------------------------------------------------------------------------------------------------------------------------
+           Energy               ERGVAL    FCKVAL    EVCVAL      Conv.acc    CPU          Integrals   Time stamp
+--------------------------------------------------------------------------------------------------------------------------------
+It.    1    -14284.45537772      0.00D+00  0.00D+00  0.00D+00               0.45677292s   Atom. scrpot   Sat Dec 26
+It.    2    -22913.73006741      8.63D+03  7.19D+01  3.35D+01               4.41500000s   LL SL          Sat Dec 26
+It.    3    -22913.91388266      1.84D-01  3.15D-01  8.50D-01   DIIS   2    2.99500000s   LL SL          Sat Dec 26
+It.    4    -22913.92943518      1.56D-02 -3.19D-01  6.87D-01   DIIS   3    3.02800000s   LL SL          Sat Dec 26
+It.    5    -22913.94901383      1.96D-02  1.44D-01  1.70D-02   DIIS   4    2.97800000s   LL SL          Sat Dec 26
+It.    6    -22913.94907544      6.16D-05 -1.87D-03  8.39D-03   DIIS   5    2.81400000s   LL SL          Sat Dec 26
+It.    7    -22913.94908814      1.27D-05  1.06D-03  3.54D-03   DIIS   6    2.83200000s   LL SL          Sat Dec 26
+It.    8    -22913.94909049      2.35D-06 -1.08D-03  1.01D-03   DIIS   7    2.80700000s   LL SL          Sat Dec 26
+It.    9    -22913.94909157      1.08D-06  8.63D-05  3.03D-04   DIIS   8    2.83000000s   LL SL          Sat Dec 26
+It.   10    -22913.94909172      1.51D-07  3.64D-05  6.20D-05   DIIS   9    2.68200000s   LL SL          Sat Dec 26
+It.   11    -22913.94909172      4.17D-09 -1.45D-05  9.29D-06   DIIS   9    2.60500000s   LL SL          Sat Dec 26
+It.   12    -22913.94909172     -7.28D-12  3.82D-06  2.85D-06   DIIS   9    2.49400000s   LL SL          Sat Dec 26
+It.   13    -22913.94909172      5.09D-11 -1.32D-06  4.34D-07   DIIS   9    2.53300000s   LL SL          Sat Dec 26
+It.   14    -22913.94909172     -1.60D-10  1.22D-07  8.07D-08   DIIS   9    2.32000000s   LL SL          Sat Dec 26
+--------------------------------------------------------------------------------------------------------------------------------
+* Convergence after   14 iterations.
+* Average elapsed time per iteration: 
+      No 2-ints    :    0.45700000s
+      LL SL        :    2.87176923s
+
+
+                                   TOTAL ENERGY
+                                   ------------
+
+   Charge of molecule : 0
+
+   Electronic energy                        :    -22940.517039583450
+
+   Other contributions to the total energy
+   Nuclear repulsion energy                 :        26.567945385311
+   SS Coulombic correction                  :         0.000002477414
+
+   Sum of all contributions to the energy
+   Total energy                             :    -22913.949091720726
+
+
+                                   Eigenvalues
+                                   -----------
+
+
+* Block   1 in E1 :  Omega =  1/2
+  * Closed shell, f = 1.0000
+   -3543.573613791  ( 2)       -648.106700224  ( 2)       -622.264287608  ( 2)       -526.327027805  ( 2)       -160.884168270  ( 2)
+    -149.215683350  ( 2)       -127.334021637  ( 2)       -108.516809984  ( 2)       -103.939562485  ( 2)        -39.399144225  ( 2)
+     -34.241457485  ( 2)        -28.706290750  ( 2)        -20.334154107  ( 2)        -19.288046518  ( 2)         -8.321139277  ( 2)
+      -8.073267021  ( 2)         -7.806677959  ( 2)         -5.883337316  ( 2)         -4.756818651  ( 2)         -1.908222616  ( 2)
+      -1.754768447  ( 2)         -0.960646754  ( 2)         -0.531847577  ( 2)         -0.397015522  ( 2)
+  * Virtual eigenvalues, f = 0.0000
+       0.083581227  ( 2)          0.246310707  ( 2)          0.445878200  ( 2)          0.516566594  ( 2)          0.523801154  ( 2)
+       0.625717367  ( 2)          0.746032443  ( 2)          1.064317224  ( 2)          1.169032567  ( 2)          1.515468891  ( 2)
+       1.537850334  ( 2)          2.000208646  ( 2)          2.705855632  ( 2)          2.857580844  ( 2)          3.811723781  ( 2)
+       4.639131711  ( 2)          4.821468371  ( 2)          4.938551731  ( 2)          5.232362871  ( 2)          6.057791992  ( 2)
+       9.658603262  ( 2)         10.016156963  ( 2)         14.857936657  ( 2)         15.113272432  ( 2)         20.708117810  ( 2)
+      24.503312706  ( 2)         25.857971324  ( 2)         26.543708665  ( 2)         30.221734254  ( 2)         31.150780788  ( 2)
+      32.006808674  ( 2)         32.109950160  ( 2)         40.262209669  ( 2)         40.644056566  ( 2)         83.455292189  ( 2)
+      86.268835941  ( 2)         88.652297613  ( 2)         96.108100045  ( 2)        102.451517046  ( 2)        103.395244165  ( 2)
+     108.191370650  ( 2)        156.680458701  ( 2)        227.447293738  ( 2)        233.413858031  ( 2)        257.104569751  ( 2)
+     259.866121611  ( 2)        274.482732361  ( 2)        310.624428439  ( 2)        357.927194676  ( 2)        567.410928449  ( 2)
+     582.795085367  ( 2)        667.920694246  ( 2)        677.199580359  ( 2)        787.256099990  ( 2)        881.344717190  ( 2)
+    1015.316890906  ( 2)       1376.553590502  ( 2)       1418.881399288  ( 2)       1958.360952453  ( 2)       2004.195773093  ( 2)
+    2038.497070492  ( 2)       2272.289745831  ( 2)       2562.733669862  ( 2)       3324.106013240  ( 2)       3449.873417160  ( 2)
+    4859.734939826  ( 2)       5427.655809856  ( 2)       5812.608324810  ( 2)       8166.910300960  ( 2)       8573.360932456  ( 2)
+   10796.929333633  ( 2)      11901.429908095  ( 2)      12129.022856754  ( 2)      21465.940978834  ( 2)      22395.633902258  ( 2)
+   22628.112079925  ( 2)      23034.450143946  ( 2)      25602.249768280  ( 2)      39638.608068430  ( 2)      45579.532135488  ( 2)
+   51951.772808966  ( 2)      67434.416150620  ( 2)      90391.556629192  ( 2)     103783.225921915  ( 2)     112260.188788179  ( 2)
+  181303.749581210  ( 2)     185545.504141651  ( 2)     209533.688678175  ( 2)     308255.982533425  ( 2)     380662.882453890  ( 2)
+  440585.810748172  ( 2)     521964.057626997  ( 2)     889800.834027900  ( 2)     918156.496139563  ( 2)    1014851.125459007  ( 2)
+ 1762912.104359737  ( 2)
+
+* Block   2 in E1 :  Omega =  3/2
+  * Closed shell, f = 1.0000
+    -526.326846379  ( 2)       -127.332885199  ( 2)       -108.515132806  ( 2)       -103.938782780  ( 2)        -28.703682107  ( 2)
+     -20.330182423  ( 2)        -19.286336317  ( 2)         -8.319284389  ( 2)         -8.072225746  ( 2)         -4.751348973  ( 2)
+      -1.896733828  ( 2)         -1.747521315  ( 2)         -0.326402893  ( 2)
+  * Virtual eigenvalues, f = 0.0000
+       0.520319063  ( 2)          0.552105563  ( 2)          0.566116207  ( 2)          1.065570667  ( 2)          1.410749883  ( 2)
+       1.519511600  ( 2)          2.678278118  ( 2)          2.791309204  ( 2)          4.609564839  ( 2)          4.879473429  ( 2)
+       4.965825474  ( 2)          9.624080941  ( 2)          9.950053473  ( 2)         14.798690230  ( 2)         14.956203430  ( 2)
+      24.413009685  ( 2)         30.190810351  ( 2)         31.104749209  ( 2)         32.007894056  ( 2)         32.110637137  ( 2)
+      40.204333710  ( 2)         40.550101865  ( 2)         86.245631296  ( 2)         88.620425172  ( 2)         96.035985431  ( 2)
+     102.404668021  ( 2)        103.335160099  ( 2)        227.428784500  ( 2)        233.389352817  ( 2)        257.070672228  ( 2)
+     259.825462886  ( 2)        310.565947528  ( 2)        567.396455246  ( 2)        582.776318955  ( 2)        667.898207386  ( 2)
+     677.173038653  ( 2)        881.298595566  ( 2)       1376.542668824  ( 2)       1418.867409412  ( 2)       1958.348927408  ( 2)
+    2004.181619645  ( 2)       2272.254625964  ( 2)       3324.098576816  ( 2)       3449.863917654  ( 2)       5427.630957934  ( 2)
+    8166.906253075  ( 2)       8573.355709258  ( 2)      12129.007134386  ( 2)      21465.939578684  ( 2)      23034.448324436  ( 2)
+   25602.241000997  ( 2)      51951.768464372  ( 2)     103783.223994924  ( 2)     209533.687919355  ( 2)     440585.810491445  ( 2)
+ 1014851.125391180  ( 2)
+
+* Block   3 in E1 :  Omega =  5/2
+  * Closed shell, f = 1.0000
+    -103.937368766  ( 2)        -19.282940056  ( 2)         -8.315610598  ( 2)         -8.070182975  ( 2)         -1.739165823  ( 2)
+  * Virtual eigenvalues, f = 0.0000
+       0.562316166  ( 2)          1.414610427  ( 2)          1.424359212  ( 2)          2.785707644  ( 2)          4.879980338  ( 2)
+       4.932271177  ( 2)          9.948674269  ( 2)         14.798470755  ( 2)         14.938330606  ( 2)         31.102331162  ( 2)
+      32.010051715  ( 2)         32.112011759  ( 2)         40.204085272  ( 2)         40.538943552  ( 2)         88.617672647  ( 2)
+     102.404184469  ( 2)        103.327353093  ( 2)        233.386683520  ( 2)        257.070212569  ( 2)        259.820021366  ( 2)
+     582.773909147  ( 2)        667.897961783  ( 2)        677.169514930  ( 2)       1418.865430596  ( 2)       1958.348890898  ( 2)
+    2004.179751945  ( 2)       3449.862591552  ( 2)       8573.355162392  ( 2)      23034.448277384  ( 2)
+
+* Block   4 in E1 :  Omega =  7/2
+  * Closed shell, f = 1.0000
+      -8.067121090  ( 2)
+  * Virtual eigenvalues, f = 0.0000
+       1.431400210  ( 2)          4.940005042  ( 2)         14.944407940  ( 2)         32.013242499  ( 2)         32.114048530  ( 2)
+      40.543180472  ( 2)        103.330061497  ( 2)        259.821830668  ( 2)        677.170777907  ( 2)       2004.180458962  ( 2)
+
+* Block   5 in E1 :  Omega =  9/2
+  * Virtual eigenvalues, f = 0.0000
+      32.116724986  ( 2)
+
+* Occupation in fermion symmetry E1 
+  * Inactive orbitals
+      1/2  1/2  1/2  1/2  3/2  1/2  1/2  1/2  3/2  1/2  3/2  1/2  3/2  5/2  1/2  1/2  1/2  3/2
+      1/2  3/2  1/2  3/2  5/2  1/2  3/2  5/2  1/2  3/2  5/2  7/2  1/2  1/2  1/2  3/2  1/2  3/2
+      1/2  3/2  5/2  1/2  1/2  1/2  3/2
+  * Virtual orbitals
+      1/2  1/2  1/2  1/2  3/2  1/2  3/2  5/2  3/2  1/2  1/2  1/2  3/2  1/2  3/2  5/2  5/2  7/2
+      1/2  3/2  1/2  1/2  3/2  1/2  5/2  3/2  1/2  1/2  3/2  1/2  1/2  3/2  5/2  5/2  1/2  7/2
+      3/2  1/2  1/2  3/2  1/2  5/2  3/2  1/2  5/2  3/2  1/2  5/2  7/2  3/2  1/2  1/2  3/2  1/2
+      1/2  1/2  3/2  1/2  5/2  3/2  1/2  1/2  3/2  5/2  7/2  1/2  3/2  5/2  7/2  9/2  5/2  3/2
+      1/2  5/2  7/2  3/2  1/2  1/2  3/2  1/2  5/2  3/2  1/2  3/2  1/2  5/2  3/2  1/2  5/2  7/2
+      3/2  1/2  1/2  1/2  3/2  1/2  5/2  3/2  1/2  5/2  3/2  1/2  5/2  7/2  3/2  1/2  1/2  3/2
+      1/2  1/2  3/2  1/2  5/2  3/2  1/2  5/2  3/2  1/2  5/2  7/2  3/2  1/2  1/2  3/2  1/2  1/2
+      3/2  1/2  5/2  3/2  1/2  5/2  3/2  1/2  5/2  7/2  3/2  1/2  1/2  3/2  1/2  1/2  3/2  1/2
+      5/2  3/2  1/2  1/2  3/2  1/2  1/2  3/2  1/2  5/2  3/2  1/2  1/2  1/2  3/2  1/2  3/2  1/2
+      1/2  1/2  5/2  3/2  1/2  3/2  1/2  1/2  1/2  3/2  1/2  1/2  1/2  3/2  1/2  1/2  1/2  1/2
+      3/2  1/2  1/2  1/2  3/2  1/2  1/2  1/2  1/2  3/2  1/2  1/2
+
+* Occupation of subblocks
+                       E1 :   1/2  3/2  5/2  7/2  9/2                                                       
+  closed shells (f=1.0000):   24   13    5    1    0
+ virtual shells (f=0.0000):   96   56   29   10    1
+tot.num. of pos.erg shells:  120   69   34   11    1
+
+
+* HOMO - LUMO gap:
+
+    E(LUMO) :     0.08358123 au (symmetry E1 )
+  - E(HOMO) :    -0.32640289 au (symmetry E1 )
+  ------------------------------------------
+    gap     :     0.40998412 au
+
+
+ * Closing HDF5 checkpoint file 
+    - Checkpoint file contains all required data, can be used for restarts
+    - Checkpoint file closed
+
+*****************************************************
+********** E N D   of   D I R A C  output  **********
+*****************************************************
+
+
+ 
+     Date and time (Linux)  : Sat Dec 26 11:18:12 2026
+     Host name              : n101                                    
+
+>>>> Node 0, utime: 37, stime: 1, minflt: 90081, majflt: 0, nvcsw: 674, nivcsw: 148, maxrss: 166396
+>>>> Total WALL time used in DIRAC: 39s
+  
+  Dynamical Memory Usage Summary for Master
+  
+  Mean allocation size (Mb) :      1111.11
+  
+  Largest          10  allocations
+  
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PSISCF                            
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PAMSET - 2                        
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in GMOTRA                            
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PAMSET - 1                        
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for test allocation of work array in DIRAC mai
+        6.47 Mb at subroutine __allocator_track_if_MOD_allocator_registe for buf in butobs                             
+        3.24 Mb at subroutine __allocator_track_if_MOD_allocator_registe for unnamed variable                          
+        0.76 Mb at subroutine __allocator_track_if_MOD_allocator_registe for PAMINP WORK array                         
+        0.02 Mb at subroutine __allocator_track_if_MOD_allocator_registe for INTADR in XPLDEF                          
+        0.02 Mb at subroutine __allocator_track_if_MOD_allocator_registe for INTREP in XPLDEF                          
+  
+  Peak memory usage:      4004.27 MB
+  Peak memory usage:        3.910 GB
+       reached at subroutine : __allocator_track_if_MOD_allocator_registe
+              for variable   : buf in butobs                             
+  
+ MEMGET high-water mark:    0.00 MB
+
+*****************************************************
+DIRAC pam run in work/dirac_hat

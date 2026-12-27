@@ -1,0 +1,438 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with PW/LCAO JSCAN and PW mGGA stress patches",
+  "system": "2H-MoSe2 monolayer, 2x2x1 k-mesh, SOC, 40/160 Ry, scf_thr=1e-10",
+  "volume_ang3": 187.25104285957917,
+  "strain_eps": 0.004,
+  "force_disp_direct": 5e-05,
+  "force_disp_ang": 0.0009999999999995926,
+  "cases": {
+    "r2scan_base": {
+      "energy_ev": -8462.270095617123,
+      "scf_iterations": 45,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          1.96946e-05,
+          8.8768e-06,
+          -0.0002054094
+        ],
+        "Se1": [
+          -9.2944e-06,
+          -9.3953e-06,
+          0.7448564025
+        ],
+        "Se2": [
+          -1.04002e-05,
+          5.185e-07,
+          -0.7446509931
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.310390087,
+          -9.8354e-06,
+          -1.6359e-06
+        ],
+        [
+          -9.8354e-06,
+          -3846.3103903906,
+          5.4105e-06
+        ],
+        [
+          -1.6359e-06,
+          5.4105e-06,
+          -3937.7257762296
+        ]
+      ]
+    },
+    "r2scan_zp": {
+      "energy_ev": -8462.270831655753,
+      "scf_iterations": 39,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          8.136e-07,
+          1.5116e-06,
+          0.0177000606
+        ],
+        "Se1": [
+          1.442e-06,
+          -1.8986e-06,
+          0.7281210368
+        ],
+        "Se2": [
+          -2.2556e-06,
+          3.869e-07,
+          -0.7458210974
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.4239062565,
+          -6.956e-07,
+          4.72e-08
+        ],
+        [
+          -6.956e-07,
+          -3846.4238994183,
+          1.364e-07
+        ],
+        [
+          4.72e-08,
+          1.364e-07,
+          -3937.9677158527
+        ]
+      ]
+    },
+    "r2scan_zm": {
+      "energy_ev": -8462.269342512267,
+      "scf_iterations": 42,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          -7.876e-07,
+          2.652e-07,
+          -0.0173615522
+        ],
+        "Se1": [
+          2.965e-07,
+          -5.344e-07,
+          0.7608771708
+        ],
+        "Se2": [
+          4.911e-07,
+          2.691e-07,
+          -0.7435156186
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.202959807,
+          1.6794e-06,
+          2.406e-07
+        ],
+        [
+          1.6794e-06,
+          -3846.2029554947,
+          -3.295e-07
+        ],
+        [
+          2.406e-07,
+          -3.295e-07,
+          -3937.4828879776
+        ]
+      ]
+    },
+    "r2scan_zzp": {
+      "energy_ev": -8462.210149280167,
+      "scf_iterations": 36,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          2.04753e-05,
+          1.7386e-05,
+          -8.99726e-05
+        ],
+        "Se1": [
+          -7.2431e-06,
+          -1.8831e-06,
+          0.6629804614
+        ],
+        "Se2": [
+          -1.32322e-05,
+          -1.55029e-05,
+          -0.6628904888
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3849.2843493489,
+          -4.0916e-06,
+          -1.8736e-06
+        ],
+        [
+          -4.0916e-06,
+          -3849.2843384969,
+          -8.247e-07
+        ],
+        [
+          -1.8736e-06,
+          -8.247e-07,
+          -3894.8353763812
+        ]
+      ]
+    },
+    "r2scan_zzm": {
+      "energy_ev": -8461.523478212679,
+      "scf_iterations": 38,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          1.9499e-06,
+          0.0,
+          -0.0001153421
+        ],
+        "Se1": [
+          -1.2753e-06,
+          -6.122e-07,
+          0.8289778714
+        ],
+        "Se2": [
+          -6.746e-07,
+          6.948e-07,
+          -0.8288625292
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3878.0605784659,
+          -1.7981e-06,
+          4.283e-07
+        ],
+        [
+          -1.7981e-06,
+          -3878.0605840918,
+          -1.0145e-06
+        ],
+        [
+          4.283e-07,
+          -1.0145e-06,
+          -3957.5021292655
+        ]
+      ]
+    },
+    "jscan_base": {
+      "energy_ev": -8462.272412505392,
+      "scf_iterations": 44,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          3.5179e-05,
+          1.15613e-05,
+          -5.43063e-05
+        ],
+        "Se1": [
+          -1.67355e-05,
+          -1.65388e-05,
+          0.7446182924
+        ],
+        "Se2": [
+          -1.84435e-05,
+          4.9774e-06,
+          -0.7445639861
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.2896803538,
+          -1.6225e-05,
+          -7.611e-07
+        ],
+        [
+          -1.6225e-05,
+          -3846.2896633128,
+          -6.3161e-06
+        ],
+        [
+          -7.611e-07,
+          -6.3161e-06,
+          -3937.7010677686
+        ]
+      ]
+    },
+    "jscan_zp": {
+      "energy_ev": -8462.273149202067,
+      "scf_iterations": 37,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          -4.929e-07,
+          -1.539e-06,
+          0.0174067009
+        ],
+        "Se1": [
+          -1.9834e-06,
+          1.7409e-06,
+          0.7288428413
+        ],
+        "Se2": [
+          2.4764e-06,
+          0.0,
+          -0.7462495421
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.400085697,
+          -1.4675e-06,
+          3.1121e-06
+        ],
+        [
+          -1.4675e-06,
+          -3846.4000871705,
+          1.2095e-06
+        ],
+        [
+          3.1121e-06,
+          1.2095e-06,
+          -3937.9457535447
+        ]
+      ]
+    },
+    "jscan_zm": {
+      "energy_ev": -8462.271658744763,
+      "scf_iterations": 42,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          -0.017630656
+        ],
+        "Se1": [
+          0.0,
+          0.0,
+          0.7612816004
+        ],
+        "Se2": [
+          0.0,
+          0.0,
+          -0.7436509444
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3846.1804205211,
+          3.105e-07,
+          -5.2e-09
+        ],
+        [
+          3.105e-07,
+          -3846.1804198686,
+          -6.331e-07
+        ],
+        [
+          -5.2e-09,
+          -6.331e-07,
+          -3937.461469675
+        ]
+      ]
+    },
+    "jscan_zzp": {
+      "energy_ev": -8462.212474523165,
+      "scf_iterations": 39,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          -6.54881e-05
+        ],
+        "Se1": [
+          -1.0511e-06,
+          1.0021e-06,
+          0.6624388883
+        ],
+        "Se2": [
+          1.1235e-06,
+          -1.1581e-06,
+          -0.6623734002
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3849.2624454549,
+          8.4919e-06,
+          -1.8288e-06
+        ],
+        [
+          8.4919e-06,
+          -3849.2624496618,
+          2.3203e-06
+        ],
+        [
+          -1.8288e-06,
+          2.3203e-06,
+          -3894.8143576984
+        ]
+      ]
+    },
+    "jscan_zzm": {
+      "energy_ev": -8461.525786370832,
+      "scf_iterations": 38,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          7.947e-07,
+          5.822e-07,
+          1.06776e-05
+        ],
+        "Se1": [
+          -5.753e-07,
+          -6.591e-07,
+          0.8298904522
+        ],
+        "Se2": [
+          0.0,
+          0.0,
+          -0.8299011298
+        ]
+      },
+      "stress_kbar": [
+        [
+          -3878.0406228891,
+          -2.6474e-06,
+          -5.29e-07
+        ],
+        [
+          -2.6474e-06,
+          -3878.0406238526,
+          -5.917e-07
+        ],
+        [
+          -5.29e-07,
+          -5.917e-07,
+          -3957.4817414198
+        ]
+      ]
+    }
+  },
+  "derived": {
+    "r2scan_force_fd_se1_z_ev_ang": 0.7445717428712064,
+    "r2scan_force_analytic_base_ev_ang": 0.7448564025,
+    "r2scan_force_analytic_fd_average_ev_ang": 0.7444991038,
+    "r2scan_force_residual_base_ev_ang": 0.0002846596287935377,
+    "r2scan_force_residual_fd_average_ev_ang": -7.263907120647062e-05,
+    "r2scan_stress_zz_fd_kbar": 734.4207025308335,
+    "r2scan_stress_zz_analytic_base_kbar": -3937.7257762296,
+    "r2scan_stress_zz_analytic_fd_average_kbar": -3926.16875282335,
+    "r2scan_stress_zz_residual_base_kbar": -4672.146478760434,
+    "r2scan_stress_zz_residual_fd_average_kbar": -4660.589455354184,
+    "jscan_force_fd_se1_z_ev_ang": 0.7452286517949086,
+    "jscan_force_analytic_base_ev_ang": 0.7446182924,
+    "jscan_force_analytic_fd_average_ev_ang": 0.74506222085,
+    "jscan_force_residual_base_ev_ang": -0.0006103593949086106,
+    "jscan_force_residual_fd_average_ev_ang": -0.00016643094490864652,
+    "jscan_stress_zz_fd_kbar": 734.4389754196121,
+    "jscan_stress_zz_analytic_base_kbar": -3937.7010677686,
+    "jscan_stress_zz_analytic_fd_average_kbar": -3926.1480495591,
+    "jscan_stress_zz_residual_base_kbar": -4672.140043188212,
+    "jscan_stress_zz_residual_fd_average_kbar": -4660.587024978712,
+    "jscan_minus_r2scan_energy_base_ev": -0.0023168882689788006,
+    "jscan_minus_r2scan_force_analytic_base_ev_ang": -0.00023811009999996635,
+    "jscan_minus_r2scan_force_analytic_fd_average_ev_ang": 0.000563117050000006,
+    "jscan_minus_r2scan_force_fd_ev_ang": 0.0006569089237021819,
+    "jscan_minus_r2scan_stress_analytic_base_kbar": 0.024708461000045645,
+    "jscan_minus_r2scan_stress_analytic_fd_average_kbar": 0.020703264250187203,
+    "jscan_minus_r2scan_stress_fd_kbar": 0.018272888778597007
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan_fs.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan_fs.patch"
+  ],
+  "notes": "2x2x1 k-mesh SOC force/stress finite-difference validation at 40/160 Ry with scf_thr=1e-10. The coarse k-mesh selects a finite JSCAN spin-current correction while keeping tight SCF convergence affordable; force displaces Se1 along direct z by +/-0.00005 and stress strains the c lattice vector by +/-0.004."
+}

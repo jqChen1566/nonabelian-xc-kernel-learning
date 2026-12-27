@@ -1,0 +1,122 @@
+{
+  "basis": "x2c-svpall",
+  "unit": "Bohr",
+  "molecules": {
+    "HI": {
+      "atom_bohr": "H 0 0 0; I 0 0 3.0",
+      "nao_spatial": 41,
+      "ngrid": 31768,
+      "methods": {
+        "scalar_full_r2scan": {
+          "energy_ha": -7115.603403163481,
+          "gap_ha": 0.21708098193303973,
+          "gap_eV": 5.907074446038287,
+          "cycles": 6,
+          "time_s": 3.4753975868225098,
+          "init": "sfx2c1e"
+        },
+        "soc_full_r2scan": {
+          "energy_ha": -7114.626385013379,
+          "gap_ha": 0.20677386707799772,
+          "gap_eV": 5.626603562635978,
+          "cycles": 6,
+          "time_s": 29.53367280960083,
+          "diagnostics": {
+            "j2_integral": 1.7426181224388984,
+            "min_taueff": 1.642088394203567e-08,
+            "hermiticity_before_sym": 1.3987798582522405e-15
+          }
+        },
+        "soc_full_jscan": {
+          "energy_ha": -7114.626443852931,
+          "gap_ha": 0.20691278958874948,
+          "gap_eV": 5.630383836734306,
+          "cycles": 6,
+          "time_s": 30.517335653305054,
+          "diagnostics": {
+            "j2_integral": 1.7530986854794308,
+            "min_taueff": 1.645333204344274e-08,
+            "hermiticity_before_sym": 2.1651363668357253e-15
+          }
+        },
+        "shift_full_r2scan_eV": -0.28047088340230886,
+        "shift_full_jscan_eV": -0.27669060930398093,
+        "shift_diff_full_eV": 0.0037802740983279293
+      },
+      "bond_bohr": 3.0
+    },
+    "HAt": {
+      "atom_bohr": "H 0 0 0; At 0 0 3.2",
+      "nao_spatial": 67,
+      "ngrid": 33816,
+      "methods": {
+        "scalar_full_r2scan": {
+          "energy_ha": -22878.39853599725,
+          "gap_ha": 0.18990882495659306,
+          "gap_eV": 5.167682387415579,
+          "cycles": 7,
+          "time_s": 7.648808240890503,
+          "init": "sfx2c1e"
+        },
+        "soc_full_r2scan": {
+          "energy_ha": -22861.270992268313,
+          "gap_ha": 0.1641564399586892,
+          "gap_eV": 4.46692429248223,
+          "cycles": 6,
+          "time_s": 52.882524490356445,
+          "diagnostics": {
+            "j2_integral": 1175.4498936659572,
+            "min_taueff": 1.7096189761317015e-08,
+            "hermiticity_before_sym": 4.549942861722225e-15
+          }
+        },
+        "soc_full_jscan": {
+          "energy_ha": -22861.27150441365,
+          "gap_ha": 0.16491584699688083,
+          "gap_eV": 4.487588810716384,
+          "cycles": 6,
+          "time_s": 88.50545716285706,
+          "diagnostics": {
+            "j2_integral": 1176.6332471155317,
+            "min_taueff": 1.72444961373417e-08,
+            "hermiticity_before_sym": 3.893870708227928e-15
+          }
+        },
+        "shift_full_r2scan_eV": -0.7007580949333487,
+        "shift_full_jscan_eV": -0.6800935766991945,
+        "shift_diff_full_eV": 0.020664518234154272,
+        "soc_ex_r2scan": {
+          "energy_ha": -22855.95645925785,
+          "gap_ha": 0.1706311421911758,
+          "gap_eV": 4.643109915758184,
+          "cycles": 8,
+          "time_s": 15.860423803329468
+        },
+        "scalar_ex_r2scan": {
+          "energy_ha": -22873.085408773703,
+          "gap_ha": 0.19629809101718454,
+          "gap_eV": 5.341543174018716,
+          "cycles": 7,
+          "time_s": 11.101659297943115,
+          "init": "sfx2c1e"
+        },
+        "soc_ex_jscan": {
+          "energy_ha": -22855.957067334446,
+          "gap_ha": 0.17167454058121998,
+          "gap_eV": 4.671502232358118,
+          "cycles": 4,
+          "time_s": 62.23222041130066,
+          "diagnostics": {
+            "j2_integral": 1172.5724121675144,
+            "min_taueff": 1.7918866982834782e-08,
+            "hermiticity_before_sym": 4.888038905809089e-15
+          }
+        },
+        "shift_ex_r2scan_eV": -0.6984332582605317,
+        "shift_ex_jscan_eV": -0.6700409416605977,
+        "shift_diff_ex_eV": 0.02839231659993402
+      },
+      "bond_bohr": 3.2
+    }
+  }
+}

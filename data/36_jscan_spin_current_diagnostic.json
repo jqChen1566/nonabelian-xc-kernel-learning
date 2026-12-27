@@ -1,0 +1,53 @@
+{
+  "purpose": "JSCAN spin-current ingredients from arXiv:2401.07581v2",
+  "molecules": {
+    "HI": {
+      "x2c_gks_lsda": {
+        "method": "x2c_gks_lsda",
+        "converged": true,
+        "energy_ha": -7108.097290241476,
+        "n_occ": 54,
+        "n_spin_orbitals": 82,
+        "ngrid": 31768,
+        "active_grid_points": 27328,
+        "integrals": {
+          "electron_number": 53.99999960892609,
+          "spin_current_sq_integral": 1.9143217570491926,
+          "alpha_weighted_mean": 171.70308254766408,
+          "alpha_tilde_weighted_mean": 169.79184780053717,
+          "delta_alpha_weighted_mean": 1.9112347471269122,
+          "alpha_n_weighted_mean": 0.9258379676856687,
+          "alpha_tilde_n_weighted_mean": 0.9256767212940126,
+          "delta_alpha_n_weighted_mean": 0.00016124639165609575,
+          "alpha_positive_grid_points": 27328,
+          "alpha_tilde_positive_grid_points": 27328,
+          "alpha_tilde_min": 0.003673315972982049
+        }
+      }
+    },
+    "HAt": {
+      "x2c_gks_lsda": {
+        "method": "x2c_gks_lsda",
+        "converged": true,
+        "energy_ha": -22847.907944844475,
+        "n_occ": 86,
+        "n_spin_orbitals": 134,
+        "ngrid": 33816,
+        "active_grid_points": 27362,
+        "integrals": {
+          "electron_number": 85.99999395301795,
+          "spin_current_sq_integral": 1238.8272496466564,
+          "alpha_weighted_mean": 188.5254643966364,
+          "alpha_tilde_weighted_mean": 179.21377476532328,
+          "delta_alpha_weighted_mean": 9.311689631313163,
+          "alpha_n_weighted_mean": 0.9452951849523741,
+          "alpha_tilde_n_weighted_mean": 0.9448247209961909,
+          "delta_alpha_n_weighted_mean": 0.0004704639561832405,
+          "alpha_positive_grid_points": 27362,
+          "alpha_tilde_positive_grid_points": 27362,
+          "alpha_tilde_min": 0.0012147931790763354
+        }
+      }
+    }
+  }
+}

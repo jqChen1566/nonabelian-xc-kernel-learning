@@ -1,0 +1,24 @@
+{
+  "HI": {
+    "standard_converged": true,
+    "standard_cycles": 6,
+    "standard_time_s": 1.677184820175171,
+    "standard_energy_ha": -7114.626385013225,
+    "standard_gap_ha": 0.2067763301112149,
+    "our_energy_ha": -7114.626385013386,
+    "our_gap_ha": 0.206773867077912,
+    "energy_diff_ha": 1.609805622138083e-10,
+    "gap_diff_ha": 2.4630333028963225e-06
+  },
+  "HAt": {
+    "standard_converged": true,
+    "standard_cycles": 8,
+    "standard_time_s": 16.211116075515747,
+    "standard_energy_ha": -22861.270992268917,
+    "standard_gap_ha": 0.1641598841656936,
+    "our_energy_ha": -22861.270992268328,
+    "our_gap_ha": 0.1641564399586376,
+    "energy_diff_ha": 5.893525667488575e-10,
+    "gap_diff_ha": 3.4442070560025684e-06
+  }
+}

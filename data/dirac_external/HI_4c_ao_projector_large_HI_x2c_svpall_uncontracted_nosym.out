@@ -1,0 +1,3000 @@
+  ** interface to 32-bit integer MPI enabled **
+
+DIRAC master    (n101) starts by allocating      524000000 r*8 words (   3.904 GB) of memory
+DIRAC nodes 1 to 3 starts by allocating           524000000 r*8 words (   3.904 GB) of memory
+DIRAC master    (n101) to allocate at most      2147483648 r*8 words (  16.000 GB) of memory
+ 
+Note: maximum allocatable memory for master+nodes can be set by -aw (MW)/-ag (GB) flags in pam
+ 
+DIRAC nodes 1 to 3 to allocate at most           2147483648 r*8 words (  16.000 GB) of memory
+ *******************************************************************************
+ *                                                                             *
+ *                                O U T P U T                                  *
+ *                                   from                                      *
+ *                                                                             *
+ *                   @@@@@    @@   @@@@@     @@@@     @@@@@                    *
+ *                   @@  @@        @@  @@   @@  @@   @@                        *
+ *                   @@  @@   @@   @@@@@    @@@@@@   @@                        *
+ *                   @@  @@   @@   @@ @@    @@  @@   @@                        *
+ *                   @@@@@    @@   @@  @@   @@  @@    @@@@@                    *
+ *                                                                             *
+ *                                                                             *
+ %}ZS)S?$=$)]S?$%%>SS$%S$ZZ6cHHMHHHHHHHHMHHM&MHbHH6$L/:<S///</:|/:|:/::!:.::--:%
+ $?S$$%$$$$?%?$(SSS$SSSHMMMMMMMMMMMMMMMMMM6H&6S&SH&&k?6$r~::://///::::::.:::-::$
+ (%?)Z??$$$(S%$>$)S6HMMMMMMMMMMMMMMMMMMMMMMR6M]&&$6HR$&6(i::::::|i|:::::::-:-::(
+ $S?$$)$?$%?))?S/]#MMMMMMMMMMMMMMMMMMMMMMMMMMHM1HRH9R&$$$|):?:/://|:/::/:/.::.:$
+ SS$%%?$%((S)?Z[6MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM&HF$$&/)S?<~::!!:::::::/:-:|.S
+ SS%%%%S$%%%$$MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHHHHHHM>?/S/:/:::`:/://:/::-::S
+ ?$SSSS?%SS$)MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM/4?:S:/:::/:::/:/:::.::?
+ S$(S?S$%(?$HMMMMMMMMMMMMMMMMM#&7RH99MMMMMMMMMMMMMMMMMMHHHd$/:::::/::::::-//.:.S
+ (?SS(%)S&HMMMMMMMMMMMMMMMMM#S|///???$9HHMMMMMMMMMDSZ&1S/?</>?~:///::|/!:/-:-:.(
+ $S?%?<H(MMMMMMMMMMMMMMMMR?`. :.:`::<>:``?/*?##*)$:/>       `((%://::/:::::/::/$
+ S$($$)HdMMMMMMMMMMMMMMMP: . `   `  `    `      `-            `Z<:>?::/:::::|:iS
+ c%%%&HMMMMMMMMMMMMMMMM6:                                      `$%)>%%</>!:::::c
+ S?%/MMMMMMMMMMMMMMMMMMH-                                        /ZSS>?:?~:;/::S
+ $SZ?MMMMMMMMMMMMMMMMMH?.                                        \"&((/?//?|:::$
+ $%$%&MMMMMMMMMMMMMMMMM:.                                          ?%/S:</::/::$
+ ($?}&HMMMMMMMMMMMMMMMM>:                                          $%%<?/i:|i::(
+ Z$($&MMMMMMMMMMMMMMMMHk(:.  . -                                   .S/\?\?/!:/:Z
+ (??$<HMMMMMMMMMMMMMMMFk|:   -.-.                                  :%/%/(:/:ii|(
+ SZ(S?]MMMMMMMMMMMMMMHS?:- -  ::.:                                  |/S:</::?||S
+ $%)$$(MMMMMMMMMMMMMMR):`:. :.:::`,,/bcokb/_                       :S?%?|~:/:/:$
+ %$$%$)[[?$?MMMMMMMMMM: :.:-.::::$7?<&7&MMMMMMM#/           _ .. ..:</?:(:/::::%
+ $$$?Z?HHH~|/MMMMMMMMM/`.-.:.:/:%%%%?dHMMMMMMMMMMH?,-   .,bMMMM6//./i~/~:<:::/:$
+ $($S$M//::S?ZHMMMMMH/:.`:::.:/%S/&MMHMMMMMMMMRM&><   ,HMMMMMMMF  :::?:///:|:::$
+ )[$S$S($|_i:#>::*H&?/::.::/:\"://:?>>`:&HMHSMMMM$:`-   MMHMMMMHHT .)i/?////::/)
+ $$[$$>$}:dHH&$$--?S::-:.:::--/-:``./::>%Zi?)&/?`:.`   `H?$T*\" `  /%?>%:)://ii$
+ $&=&/ZS}$RF<:?/-.|%r/:::/:/:`.-.-..|::S//!`\"``          >??:    `SS<S:)!/////$
+ Z&]>b[Z(Z?&%:::../S$$:>:::i`.`. `-.`  `                         ,>%%%:>/>/!|:/Z
+ $$&/F&1$c$?>:>?/,>?$$ZS/::/:-: ...                              |S?S)S?<~:::::$
+ &$&$&$k&>>|?<:<?((/$[/?)i~/:/. - -                              S?:%%%?/:::/::&
+ =[/Z[[Fp[MMH$>?Z&S$$$/$S///||..-           -.-                  /((S$:%<:///:/=
+ $&>1MHHMMMM6M9MMMM$Z$}$S%/:::.`.            .:/,,,dcb>/:.       ((SSSS%:)!//i|$
+ MMMMMMMMMMMR&&RRRHR&&($(?:|i::-             .:%&S&$[&H&``     ../>%;/?>??:<::>M
+ MMMMMMMMMMMMS/}S$&&H&[$SS//:::.:.   . . .v</Jq1&&D]&M&<,      :/::/?%%)S>?://:M
+ MMMMMMMMMMMM?}$/$$kMM&&$(%/?//:..`.  .|//1d/`://?*/*/\"` `     .:/(SS$%(S%)):%M
+ MMMMMMMMMMMM(}$$>&&MMHR#$S%%:?::.:|-.`:;&&b/D/$p=qpv//b/~`   :/~~%%??$=$)Z$S+;M
+ MMMMMMMMMMMM[|S$$Z1]MMMMD[$?$:>)/::: :/?:``???bD&{b<<-`     .,:/)|SS(}Z/$$?/<SM
+ MMMMMMMMMMMM||$)&7k&MMMMH9]$$??Z%|!/:i::`  `` .             SS?SS?Z/]1$/&$c/$SM
+ MMMMMMMMMMMM| -?>[&]HMMMMMMMH1[/7SS(?:/..-` ::/Sc,/_,     _<$?SS%$S/&c&&$&>//<M
+ MMMMMMMMMMMMR  `$&&&HMM9MMMMMMM&&c$%%:/:/:.:.:/\?\?/\    _MMHk/7S/]dq&1S<&&></M
+ MMMMMMMMMMMMM?  :&96MHMMMMMMMMMMMHHk[S%(<<:// `         ,MMMMMMM&/Z6H]DkH]1$&&M
+ MMMMMMMMMMMMMD    99H9HMMMMMMMMMMMMMMMb&%$<:i.:....    .MMMMMMMMM6HHHRH&H&H1SFM
+ MMMMMMMMMMMMMM|   `?HMMMMMMMMMMMMMMMMMMMHk6k&>$&Z$/?_.bHMMMMMMMMMMM&6HRM9H6]ZkM
+ MMMMMMMMMMMMMMM/    `TMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHMH6RH&R6&M
+ MMMMMMMMMMMMMMMM    -|?HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMFHH6HMD&&M
+ MMMMMMMMMMMMMMMMk  ..:~?9MMMMMMMMMMMMM#`:MMMMMMMMMMMMMMMMMMMMMMMMMMMMM9MHkR6&FM
+ MMMMMMMMMMMMMMMMM/  .-!:%$ZHMMMMMMMMMR` dMMMMMMMMMMMMMMMMMMMMMMMMMMMMM9MRMHH9&M
+ MMMMMMMMMMMMMMMMMML,:.-|::/?&&MMMMMM` .MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHRMH&&6M
+ MMMMMMMMMMMMMMMMMMMc%>/:::i<:SMMMMMMHdMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHHM&969kM
+ MMMMMMMMMMMMMMMMMMMMSS/$$/(|HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHH&HH&M
+ MMMMMMMMMMMMMMMMMMMM6S/?/MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMR96H1DR1M
+ MMMMMMMMMMMMMMMMMMMMM&$MHMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMHMH691&&M
+ MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&R&9ZM
+ MMMMMMMMMMMMMMMMMMMMMMMMMRHMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&96][6M
+ MMMMMMMMMMMMMMMMMMMMMMMMp?:MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM96HH1][FM
+ MMMMMMMMMMMMMMMMMMMMMMMM> -HMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMH&1k&$&M
+ *******************************************************************************
+ *                                                                             *
+ *         =========================================================           *
+ *                     Program for Atomic and Molecular                        *
+ *          Direct Iterative Relativistic All-electron Calculations            *
+ *         =========================================================           *
+ *                                                                             *
+ *                                                                             *
+ *    Written by:                                                              *
+ *                                                                             *
+ *    Andre S. P. Gomes        CNRS/Universite de Lille          France        *
+ *    Trond Saue               Universite Toulouse III           France        *
+ *    Lucas Visscher           Vrije Universiteit Amsterdam      Netherlands   *
+ *    Hans Joergen Aa. Jensen  University of Southern Denmark    Denmark       *
+ *    Radovan Bast             UiT The Arctic University of      Norway        *
+ *                                                                             *
+ *    with contributions from:                                                 *
+ *                                                                             *
+ *    Minori Abe               Tokyo Uni. of Agriculture & Tech. Japan         *
+ *    Ignacio Agustin Aucar    CONICET/Northeastern University   Argentina     *
+ *    Juan Jose Aucar          CONICET/Northeastern University   Argentina     *
+ *    Vebjoern Bakken          University of Oslo                Norway        *
+ *    Jan Brandejs             Universite Toulouse III           France        *
+ *    Chima Chibueze           Vrije Universiteit Amsterdam      Netherlands   *
+ *    Joel Creutzberg          University of Southern Denmark    Denmark       *
+ *    Kenneth G. Dyall         Schrodinger, Inc., Portland       USA           *
+ *    Sebastien Dubillard      University of Strasbourg          France        *
+ *    Ulf Ekstroem             University of Oslo                Norway        *
+ *    Ephraim Eliav            University of Tel Aviv            Israel        *
+ *    Gabriele Fabbro          Universite Toulouse III           France        *
+ *    Thomas Enevoldsen        University of Southern Denmark    Denmark       *
+ *    Elke Fasshauer           University of Tubingen            Germany       *
+ *    Timo Fleig               Universite Toulouse III           France        *
+ *    Olav Fossgaard           UiT The Arctic University of      Norway        *
+ *    Konstantin J. Gaul       Helmholtz Institute Mainz         Germany       *
+ *    Loic Halbert             Universite de Lille               France        *
+ *    Erik D. Hedegaard        University of Southern Denmark    Denmark       *
+ *    Trygve Helgaker          University of Oslo                Norway        *
+ *    Benjamin Helmich-Paris   Max Planck Institute f. Coal Res. Germany       *
+ *    Johan Henriksson         Linkoeping University             Sweden        *
+ *    Martin van Horn          Universite Toulouse III           France        *
+ *    Miroslav Ilias           Matej Bel University              Slovakia      *
+ *    Sumika Iwamuro           NTT Data Group Corp.              Japan         *
+ *    Christoph R. Jacob       TU Braunschweig                   Germany       *
+ *    Stefan Knecht            Algorithmiq Ltd / ETH Zuerich     Finland/CH    *
+ *    Stanislav Komorovsky     Slovak Academy of Sciences        Slovakia      *
+ *    Ossama Kullie            University of Kassel              Germany       *
+ *    Jon K. Laerdahl          University of Oslo                Norway        *
+ *    Christoffer V. Larsen    University of Southern Denmark    Denmark       *
+ *    Ernst D. Larsson         University of Southern Denmark    Denmark       *
+ *    Maxime Le                Universite de Lille               France        *
+ *    Yoon Sup Lee             KAIST, Daejeon                    South Korea   *
+ *    Thomas Lejeune           Universite Paris Saclay           France        *
+ *    Nanna Holmgaard List     Stockholm Inst. of Technology     Sweden        *
+ *    Yasuto Masuda            Hiroshima University              Japan         *
+ *    Huliyar S. Nataraj       BME/Budapest Univ. Tech. & Econ.  Hungary       *
+ *    Malaya Kumar Nayak       Bhabha Atomic Research Centre     India         *
+ *    Kohei Noda               Saver Corp.                       Japan         *
+ *    Patrick Norman           Stockholm Inst. of Technology     Sweden        *
+ *    Andreas Nyvang           Aarhus University                 Denmark       *
+ *    Malgorzata Olejniczak    University of Warsaw              Poland        *
+ *    Jeppe Olsen              Aarhus University                 Denmark       *
+ *    Jogvan Magnus H. Olsen   University of Southern Denmark    Denmark       *
+ *    Anastasios Papadopoulos  Max Planck Institute f. Coal Res. Germany       *
+ *    Young Choon Park         KAIST, Daejeon                    South Korea   *
+ *    Jesper K. Pedersen       University of Southern Denmark    Denmark       *
+ *    Markus Pernpointner      University of Heidelberg          Germany       *
+ *    Johann V. Pototschnig    Technical University Graz         Austria       *
+ *    Roberto Di Remigio Eikas Algorithmiq Ltd                   Finland       *
+ *    Michal Repisky           UiT & Comenius University         Norway/SK     *
+ *    Carlos M. R. Rocha       Netherlands eScience Center       Netherlands   *
+ *    Kenneth Ruud             UiT The Arctic University of      Norway        *
+ *    Pawel Salek              Stockholm Inst. of Technology     Sweden        *
+ *    Bernd Schimmelpfennig    Karlsruhe Institute of Technology Germany       *
+ *    Bruno Senjean            CNRS/Universite de Montpellier    France        *
+ *    Avijit Shee              University of Berkeley            USA           *
+ *    Jetze Sikkema            Vrije Universiteit Amsterdam      Netherlands   *
+ *    Ayaki Sunaga             Kyoto University                  Japan         *
+ *    Andreas J. Thorvaldsen   UiT The Arctic University of      Norway        *
+ *    Joern Thyssen            University of Southern Denmark    Denmark       *
+ *    Joost N. P. van Stralen  Vrije Universiteit Amsterdam      Netherlands   *
+ *    Marta L. Vidal           Cardiff University                UK            *
+ *    Sebastien Villaume       Linkoeping University             Sweden        *
+ *    Olivier Visser           University of Groningen           Netherlands   *
+ *    Lasse K. Sorensen        University of Southern Denmark    Denmark       *
+ *    Toke Winther             University of Southern Denmark    Denmark       *
+ *    Shigeyoshi Yamamoto      Chukyo University                 Japan         *
+ *    Xiang Yuan               Universite de Lille               France        *
+ *                                                                             *
+ *    For more information about the DIRAC code see http://diracprogram.org    *
+ *                                                                             *
+ *    This is an experimental code. The authors accept no responsibility       *
+ *    for the performance of the code or for the correctness of the results.   *
+ *                                                                             *
+ *    This program is free software; you can redistribute it and/or            *
+ *    modify it under the terms of the GNU Lesser General Public               *
+ *    License version 2.1 as published by the Free Software Foundation.        *
+ *                                                                             *
+ *    If results obtained with this code are published, an                     *
+ *    appropriate citation would be:                                           *
+ *                                                                             *
+ *    DIRAC, a relativistic ab initio electronic structure program,            *
+ *    Release DIRAC26.1 (2026), written by                                     *
+ *    A. S. P. Gomes, T. Saue, L. Visscher, H. J. Aa. Jensen, and R. Bast      *
+ *    with contributions from M. Abe, I. A. Aucar, J. J. Aucar, V. Bakken,     *
+ *    J. Brandejs, C. Chibueze, J. Creutzberg, K. G. Dyall, S. Dubillard,      *
+ *    U. Ekstroem, E. Eliav, T. Enevoldsen, G. Fabbro, E. Fasshauer, T. Fleig, *
+ *    O. Fossgaard, K. J. Gaul, L. Halbert, E. D. Hedegaard, T. Helgaker,      *
+ *    B. Helmich-Paris, J. Henriksson, M. van Horn, M. Ilias, S. Iwamuro,      *
+ *    Ch. R. Jacob, S. Knecht, S. Komorovsky, O. Kullie, J. K. Laerdahl,       *
+ *    C. V. Larsen, E.D Laersson, M. Le, Y. S. Lee, T. Lejeune, N. H. List,    *
+ *    Y. Masuda, H. S. Nataraj, M. K. Nayak, K. Noda, P. Norman, A. Nyvang,    *
+ *    M. Olejniczak, J. Olsen, J. M. H. Olsen, A. Papadopoulos, Y. C. Park,    *
+ *    J. K. Pedersen, M. Pernpointner, J. V. Pototschnig, R. Di Remigio Eikas, *
+ *    M. Repisky, C. M. R. Rocha, K. Ruud, P. Salek, B. Schimmelpfennig,       *
+ *    B. Senjean, A. Shee, J. Sikkema, A. Sunaga, A. J. Thorvaldsen,           *
+ *    J. Thyssen, J. N. P. van Stralen, M. L. Vidal, S. Villaume,              *
+ *    O. Visser, L. K. Sorensen, T. Winther, S. Yamamoto and X. Yuan           *
+ *    (see http://diracprogram.org).                                           *
+ *                                                                             *
+ *    as well as our reference paper: J. Chem. Phys. 152 (2020) 204104         *
+ *                                    https://doi.org/10.1063/5.0004844        *
+ *                                                                             *
+ *******************************************************************************
+
+
+Version information
+-------------------
+
+Branch        | state-average-a-m450
+Commit hash   | 6cc0d8f-dirty
+Commit author | Hans Jørgen Aagaard Jensen
+Commit date   | Thu Dec 3 06:46:15 2026 +0000
+
+
+Configuration and build information
+-----------------------------------
+
+Who compiled             | user
+Compiled on server       | n101
+Operating system         | Linux-7.0.0-44-generic
+CMake version            | 4.5.1
+CMake generator          | Unix Makefiles
+CMake build type         | release
+Configuration time       | 2026-12-10 18:45:13.707601+00:00
+Fortran compiler         | opt/dirac/dirac-env/bin/mpif90
+Fortran compiler version | 16.2.0
+Fortran compiler flags   |  -g -fcray-pointer -fbacktrace -fno-range-check -ffree-line-length-none -DVAR_GFORTRAN -DVAR_MFDS -fallow-argument-mismatch  -fopenmp -fno-lto -g -fcray-pointer -fbacktrace -fno-range-check -ffree-line-length-none -DVAR_GFORTRAN -DVAR_MFDS -fallow-argument-mismatch  -fopenmp -fno-lto
+C compiler               | opt/dirac/dirac-env/bin/mpicc
+C compiler version       | 16.2.0
+C compiler flags         |  -g  -fopenmp -fno-lto -g  -fopenmp -fno-lto
+C++ compiler             | opt/dirac/dirac-env/bin/mpicxx
+C++ compiler version     | 16.2.0
+C++ compiler flags       |  -g -Wall -Wno-unknown-pragmas -Wno-sign-compare -Woverloaded-virtual -Wwrite-strings -Wno-unused  -fopenmp -fno-lto -g -Wall -Wno-unknown-pragmas -Wno-sign-compare -Woverloaded-virtual -Wwrite-strings -Wno-unused  -fopenmp -fno-lto
+Static linking           | False
+64-bit integers          | False
+MPI parallelization      | True
+MPI launcher             | opt/dirac/dirac-env/bin/mpiexec
+Math libraries           | opt/dirac/dirac-env/lib/libopenblas.so;opt/dirac/dirac-env/lib/libopenblas.so
+Builtin BLAS library     | OFF
+Builtin LAPACK library   | OFF
+Explicit libraries       | unknown
+Compile definitions      | HAVE_MPI;HAVE_OPENMP;VAR_MPI;VAR_MPI2;USE_MPI_MOD_F90;SYS_LINUX;PRG_DIRAC;INSTALL_WRKMEM=64000000;BUILD_GEN1INT;HAS_PELIB;MOD_LAO_REARRANGED;MOD_MCSCF_spinfree;MOD_XAMFI;MOD_ESR;MOD_KRCC;MOD_SRDFT
+
+EXACORR dependencies
+--------------------
+Exatensor source repo    | unknown
+Exatensor git hash       | unknown
+Exatensor configuration  | unknown
+
+
+ LAPACK integer*4/8 selftest passed
+ Selftest of ISO_C_BINDING Fortran - C/C++ interoperability PASSED
+ MPI selftest passed with MPI_INTEGER of the size 4 bytes
+
+Execution time and host
+-----------------------
+
+ 
+     Date and time (Linux)  : Sat Dec 26 13:42:11 2026
+     Host name              : n101                                    
+
+ * Opening checkpoint file 
+    - Existing hdf5 checkpoint file: check contents
+    - Checkpoint file is valid, will be used for restart
+
+
+Contents of the input file
+--------------------------
+
+**DIRAC                                                                                             
+.TITLE                                                                                              
+HI 4c x2c-SVPall uncontracted AO projector P_A response                                             
+#.WAVE FUNCTION                                                                                     
+.PROPERTIES                                                                                         
+**MOLECULE                                                                                          
+*SYMMETRY                                                                                           
+.NOSYM                                                                                              
+**WAVE FUNCTION                                                                                     
+.SCF                                                                                                
+*SCF                                                                                                
+.CLOSED SHELL                                                                                       
+ 54                                                                                                 
+.MAXITR                                                                                             
+ 80                                                                                                 
+**PROPERTIES                                                                                        
+*LINEAR RESPONSE                                                                                    
+.THRESH                                                                                             
+ 1.0D-5                                                                                             
+.A OPERATOR                                                                                         
+ 'H_0'                                                                                              
+ FOCKMAT                                                                                            
+ 'CH0HI'                                                                                            
+.A OPERATOR                                                                                         
+ 'H_x'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHXHI'                                                                                            
+.A OPERATOR                                                                                         
+ 'H_y'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHYHI'                                                                                            
+.A OPERATOR                                                                                         
+ 'H_z'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHZHI'                                                                                            
+.A OPERATOR                                                                                         
+ 'I_0'                                                                                              
+ FOCKMAT                                                                                            
+ 'CI0HI'                                                                                            
+.A OPERATOR                                                                                         
+ 'I_x'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIXHI'                                                                                            
+.A OPERATOR                                                                                         
+ 'I_y'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIYHI'                                                                                            
+.A OPERATOR                                                                                         
+ 'I_z'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIZHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'H_0'                                                                                              
+ FOCKMAT                                                                                            
+ 'CH0HI'                                                                                            
+.B OPERATOR                                                                                         
+ 'H_x'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHXHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'H_y'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHYHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'H_z'                                                                                              
+ FOCKMAT                                                                                            
+ 'SHZHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'I_0'                                                                                              
+ FOCKMAT                                                                                            
+ 'CI0HI'                                                                                            
+.B OPERATOR                                                                                         
+ 'I_x'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIXHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'I_y'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIYHI'                                                                                            
+.B OPERATOR                                                                                         
+ 'I_z'                                                                                              
+ FOCKMAT                                                                                            
+ 'SIZHI'                                                                                            
+*END OF INPUT                                                                                       
+
+
+Contents of the molecule file
+-----------------------------
+
+INTGRL                                                                                              
+HI 4c x2c-SVPall uncontracted                                                                       
+                                                                                                    
+C   2   0          A                                                                                
+        1.    1                                                                                     
+H     0.0000000000        0.0000000000        0.0000000000                                          
+LARGE EXPLICIT    2    1    1                                                                       
+$ S-TYPE FUNCTIONS                                                                                  
+F   4    0    0                                                                                     
+       13.0107010000                                                                                
+        1.9622572000                                                                                
+        0.4445379600                                                                                
+        0.1219496200                                                                                
+$ P-TYPE FUNCTIONS                                                                                  
+F   1    0    0                                                                                     
+        0.8000000000                                                                                
+       53.    1                                                                                     
+I     0.0000000000        0.0000000000        1.5875316327                                          
+LARGE EXPLICIT    3    1    1    1                                                                  
+$ S-TYPE FUNCTIONS                                                                                  
+F  18    0    0                                                                                     
+  1987125.5948000001                                                                                
+   226062.9237700000                                                                                
+    41487.2733800000                                                                                
+     9887.3917678000                                                                                
+     2802.3808538000                                                                                
+      903.0550484700                                                                                
+      310.3973859300                                                                                
+      684.0847947800                                                                                
+       80.9586967110                                                                                
+       34.4286956240                                                                                
+       61.3508264300                                                                                
+       10.8684282080                                                                                
+        4.9180620978                                                                                
+        9.5280617752                                                                                
+        2.2764566556                                                                                
+        1.1628343099                                                                                
+        0.2689614963                                                                                
+        0.1069689839                                                                                
+$ P-TYPE FUNCTIONS                                                                                  
+F  14    0    0                                                                                     
+    15456.7079850000                                                                                
+     2879.8957928000                                                                                
+      814.2389495200                                                                                
+      282.0501231600                                                                                
+      107.4668156900                                                                                
+       42.1673291870                                                                                
+      183.0318908200                                                                                
+       22.0711983930                                                                                
+        8.7108086439                                                                                
+       13.8448000270                                                                                
+        3.6444103733                                                                                
+        1.4992446192                                                                                
+        0.3965831190                                                                                
+        0.1284757544                                                                                
+$ D-TYPE FUNCTIONS                                                                                  
+F   9    0    0                                                                                     
+      435.0700891300                                                                                
+      126.5388461000                                                                                
+       46.4340696840                                                                                
+       18.5609590750                                                                                
+        7.4925323592                                                                                
+        6.1692389144                                                                                
+        2.3545591868                                                                                
+        0.8434056658                                                                                
+        0.2660000000                                                                                
+FINISH                                                                                              
+
+
+    **************************************************************************
+    *********** HI 4c x2c-SVPall uncontracted AO projector P_A res ***********
+    **************************************************************************
+
+ Jobs in this run:
+   * Properties
+
+
+    **************************************************************************
+    ************************** General DIRAC set-up **************************
+    **************************************************************************
+
+   CODATA Recommended Values of the Fundamental Physical Constants: 2022  
+     Peter J. Mohr, Eite Tiesinga, David B. Newell and Barry N. Taylor    
+         Reviews of Modern Physics, Vol. 97, 025002 (2025)                
+ * The speed of light :        137.035999177
+ * Running in four-component mode
+ * Parallel run with 3 slaves.
+ * Direct evaluation of the following two-electron integrals:
+   - LL-integrals
+   - SL-integrals
+   - SS-integrals
+   - GT-integrals
+ * Spherical transformation embedded in MO-transformation
+   for large components
+ * Transformation to scalar RKB basis embedded in
+   MO-transformation for small components
+ * Thresholds for linear dependence:
+   Large components:   1.00D-06
+   Small components:   1.00D-08
+ * General print level   :   0
+
+
+    *************************************************************************
+    ****************** Output from HERMIT input processing ******************
+    *************************************************************************
+
+
+
+   ***************************************************************************
+   ****************** Output from MOLECULE input processing ******************
+   ***************************************************************************
+
+
+
+  Title Cards
+  -----------
+
+  HI 4c x2c-SVPall uncontracted                                           
+                                                                          
+
+  Coordinates are entered in Angstroms and converted to atomic units.
+          - Conversion factor : 1 bohr = 0.52917721 A
+
+  Nuclear Gaussian exponent for atom of charge    1.000 :     2.1248236082D+09   (using mass    1.0)
+  Nuclear Gaussian exponent for atom of charge   53.000 :     1.8444237858D+08   (using mass  127.0)
+
+
+                          SYMGRP:Point group information
+                          ------------------------------
+
+Point group: C1 
+
+   * Character table
+
+        |  E 
+   -----+-----
+    A   |   1
+
+   * Direct product table
+
+        | A  
+   -----+-----
+    A   | A  
+
+
+                            **************************
+                            *** Output from DBLGRP ***
+                            **************************
+
+   * One fermion irrep:   E1 
+   * Quaternionic group. NZ = 4
+   * Direct product decomposition:
+          E1  x E1  : A   + A   + A   + A  
+
+
+                                 Spinor structure
+                                 ----------------
+
+
+   * Fermion irrep no.: 1
+      La  |  A  (1)  A  (1)  |
+      Sa  |  A  (1)  A  (1)  |
+      Lb  |  A  (1)  A  (1)  |
+      Sb  |  A  (1)  A  (1)  |
+
+
+                              Quaternion symmetries
+                              ---------------------
+
+    Rep  T(+)
+    -----------------------------
+    A    1  i  j  k
+
+  Nuclear repulsion energy                       :     17.666666654782 Hartree
+
+  Nuclear contribution to electric dipole moment :    0.000000000000    0.000000000000  159.000000106966 a.u.;  origin (0,0,0)
+
+
+  Atoms and basis sets
+  --------------------
+
+  Number of atom types :    2
+  Total number of atoms:    2
+
+  label    atoms   charge   prim    cont     basis   
+  ----------------------------------------------------------------------
+  H           1       1       7       7      L  - [4s1p|4s1p]                                                    
+                             19      19      S  - [1s4p1d|1s4p1d]                                                
+  I           1      53     114     114      L  - [18s14p9d|18s14p9d]                                            
+                            269     269      S  - [14s27p14d9f|14s27p14d9f]                                      
+  ----------------------------------------------------------------------
+                            121     121      L  - large components
+                            288     288      S  - small components
+  ----------------------------------------------------------------------
+  total:      2      54     409     409
+
+  Cartesian basis used.
+  Threshold for integrals (to be written to file):  1.00D-15
+
+
+  References for the basis sets
+  -----------------------------
+
+  Atom type   1   2
+  Basis set typed explicitly in input file                                        
+
+
+  Cartesian Coordinates (bohr)
+  ----------------------------
+
+  Total number of coordinates:  6
+
+
+   H           0.0000000000   0.0000000000   0.0000000000
+   I           0.0000000000   0.0000000000   3.0000000020
+
+
+  Cartesian coordinates in XYZ format (Angstrom)
+  ----------------------------------------------
+
+    2
+
+H      0.0000000000   0.0000000000   0.0000000000
+I      0.0000000000   0.0000000000   1.5875316327
+
+
+   Interatomic separations (in Angstroms):
+   ---------------------------------------
+
+            H           I   
+
+   H       0.000000
+   I       1.587532    0.000000
+
+
+
+
+  Bond distances (angstroms):
+  ---------------------------
+
+                  atom 1     atom 2                           distance
+                  ------     ------                           --------
+  bond distance:    I          H                              1.587532
+
+
+
+   Nuclear repulsion energy                          :   17.666666654782 Hartree
+
+                       * Total mass:   127.912302 amu
+                       * Natural abundance:  99.985 %
+
+
+* Center-of-mass coordinates (a.u.):       0.000000000000000   0.000000000000000   2.976362908832038
+* Center-of-mass coordinates (A)   :       0.000000000000000   0.000000000000000   1.575023421662364
+
+
+                                GETLAB: AO-labels
+                                -----------------
+
+   * Large components:   14
+     1  L H   1 s        2  L H   1 px       3  L H   1 py       4  L H   1 pz       5  L I   1 s        6  L I   1 px  
+     7  L I   1 py       8  L I   1 pz       9  L I   1 dxx     10  L I   1 dxy     11  L I   1 dxz     12  L I   1 dyy 
+    13  L I   1 dyz     14  L I   1 dzz 
+   * Small components:   30
+    15  S H   1 s       16  S H   1 px      17  S H   1 py      18  S H   1 pz      19  S H   1 dxx     20  S H   1 dxy 
+    21  S H   1 dxz     22  S H   1 dyy     23  S H   1 dyz     24  S H   1 dzz     25  S I   1 s       26  S I   1 px  
+    27  S I   1 py      28  S I   1 pz      29  S I   1 dxx     30  S I   1 dxy     31  S I   1 dxz     32  S I   1 dyy 
+    33  S I   1 dyz     34  S I   1 dzz     35  S I   1 fxxx    36  S I   1 fxxy    37  S I   1 fxxz    38  S I   1 fxyy
+    39  S I   1 fxyz    40  S I   1 fxzz    41  S I   1 fyyy    42  S I   1 fyyz    43  S I   1 fyzz    44  S I   1 fzzz
+
+
+  Symmetry Orbitals
+  -----------------
+
+  Number of orbitals in each symmetry:          409
+  Number of large orbitals in each symmetry:    121
+  Number of small orbitals in each symmetry:    288
+
+* Large component functions
+
+  Symmetry  A  ( 1)
+
+        4 functions:    H  s   
+        1 functions:    H  px  
+        1 functions:    H  py  
+        1 functions:    H  pz  
+       18 functions:    I  s   
+       14 functions:    I  px  
+       14 functions:    I  py  
+       14 functions:    I  pz  
+        9 functions:    I  dxx 
+        9 functions:    I  dxy 
+        9 functions:    I  dxz 
+        9 functions:    I  dyy 
+        9 functions:    I  dyz 
+        9 functions:    I  dzz 
+
+* Small component functions
+
+  Symmetry  A  ( 1)
+
+        1 functions:    H  s   
+        4 functions:    H  px  
+        4 functions:    H  py  
+        4 functions:    H  pz  
+        1 functions:    H  dxx 
+        1 functions:    H  dxy 
+        1 functions:    H  dxz 
+        1 functions:    H  dyy 
+        1 functions:    H  dyz 
+        1 functions:    H  dzz 
+       14 functions:    I  s   
+       27 functions:    I  px  
+       27 functions:    I  py  
+       27 functions:    I  pz  
+       14 functions:    I  dxx 
+       14 functions:    I  dxy 
+       14 functions:    I  dxz 
+       14 functions:    I  dyy 
+       14 functions:    I  dyz 
+       14 functions:    I  dzz 
+        9 functions:    I  fxxx
+        9 functions:    I  fxxy
+        9 functions:    I  fxxz
+        9 functions:    I  fxyy
+        9 functions:    I  fxyz
+        9 functions:    I  fxzz
+        9 functions:    I  fyyy
+        9 functions:    I  fyyz
+        9 functions:    I  fyzz
+        9 functions:    I  fzzz
+
+
+   ***************************************************************************
+   *************************** Hamiltonian defined ***************************
+   ***************************************************************************
+
+
+ One-electron operator origins:
+ - General operator origin (a.u.)       :   0.000000000000000   0.000000000000000   0.000000000000000
+ - Magnetic gauge origin (a.u.)         :   0.000000000000000   0.000000000000000   0.000000000000000
+ - Dipole (and multipole) origin (a.u.) :   0.000000000000000   0.000000000000000   0.000000000000000
+ * Print level:    0
+ * Dirac-Coulomb Hamiltonian
+ * SS integrals neglected:
+   Interatomic Coulombic SS-contributions modelled by
+   classical repulsion of small component atomic charges
+   using tabulated charges.
+ * Default integral flags passed to all modules
+   - LL-integrals:     1
+   - LS-integrals:     1
+   - SS-integrals:     0
+   - GT-integrals:     0
+
+
+ Information about the restricted kinetic balance scheme:
+ * Default RKB projection:
+   1: Pre-projection in scalar basis
+   2: Removal of unphysical solutions (via diagonalization of free particle Hamiltonian)
+
+
+    **************************************************************************
+    ************************** Wave function module **************************
+    **************************************************************************
+
+ Wave function types requested (in input order):
+     HF        
+
+ Wave function jobs in execution order (expanded):
+ * Hartree-Fock calculation
+===========================================================================
+ *SCF: Set-up for Hartree-Fock calculation:
+===========================================================================
+ * Number of fermion irreps: 1
+ * Closed shell SCF calculation with    54 electrons in   27 orbitals.
+ * Charge of molecule : 0
+ * Sum of atomic potentials used for start guess
+ * General print level   :   0
+
+ ***** INITIAL TRIAL SCF FUNCTION *****
+ * Trial vectors read from CHECKPOINT
+ * Scaling of active-active block correction to open shell Fock operator    0.500000
+   to improve convergence (default value).
+
+ ***** SCF CONVERGENCE CRITERIA *****
+ * Convergence on norm of error vector (gradient).
+   Desired convergence:1.000D-07
+   Allowed convergence:1.000D-06
+
+ ***** CONVERGENCE CONTROL *****
+ * Fock matrix constructed using differential density matrix
+    with optimal parameter.
+ * DIIS (in MO basis)
+ * DIIS will be activated when convergence reaches : 1.00D+20
+   - Maximum size of B-matrix:   10
+ * Damping of Fock matrix when DIIS is not activated. 
+   Weight of old matrix    : 0.250
+ * Maximum number of SCF iterations  :   80
+ * No quadratic convergent Hartree-Fock
+ * Contributions from 2-electron integrals to Fock matrix:
+   LL-integrals.
+   SL-integrals from iteration    1
+    ---> this is default setting from Hamiltonian input
+ ***** OUTPUT CONTROL *****
+ * Only electron eigenvalues written out.
+
+
+   ***************************************************************************
+   ***************************** Property module *****************************
+   ***************************************************************************
+
+ * Print level:   0
+ * Input label: **PROPE
+ * Properties calculated for the following wave functions:
+     1: DHF 
+ These initial settings of center and origins might be changed later:
+ * Operator center (a.u.):      0.0000000000      0.0000000000      0.0000000000
+ * Gauge origin    (a.u.):      0.0000000000      0.0000000000      0.0000000000
+ * Dipole origin   (a.u.):      0.0000000000      0.0000000000      0.0000000000
+===========================================================================
+ XLRINP: Electronic linear reponse properties
+===========================================================================
+ * Print level                 :    0
+ * e-e rotations are allowed in the linear response function.
+ * e-p rotations are allowed in the linear response function.
+ * Maximum number of iterations:   50
+ * Threshold for convergence   :1.000000D-05
+ * Max. size of reduced matrix :  200
+ * Include contributions from the following two-electron integrals:
+   - LL-integrals
+   - SL-integrals from iteration    1
+    ---> these are default values from Hamiltonian input
+ * Initial trial vectors will be preconditioned.
+---------------------------------------------------------------------------
+ ** User specified A operators **
+---------------------------------------------------------------------------
+    1  H_0                  A       T+
+...........................................................................
+      Operator read from matrix CH0HI   
+      Factor     :      1.0000000000000
+...........................................................................
+    2  H_x                  A       T-
+...........................................................................
+      Operator read from matrix SHXHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    3  H_y                  A       T-
+...........................................................................
+      Operator read from matrix SHYHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    4  H_z                  A       T-
+...........................................................................
+      Operator read from matrix SHZHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    5  I_0                  A       T+
+...........................................................................
+      Operator read from matrix CI0HI   
+      Factor     :      1.0000000000000
+...........................................................................
+    6  I_x                  A       T-
+...........................................................................
+      Operator read from matrix SIXHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    7  I_y                  A       T-
+...........................................................................
+      Operator read from matrix SIYHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    8  I_z                  A       T-
+...........................................................................
+      Operator read from matrix SIZHI   
+      Factor     :      1.0000000000000
+...........................................................................
+---------------------------------------------------------------------------
+ ** User specified B operators **
+---------------------------------------------------------------------------
+    1  H_0                  A       T+
+...........................................................................
+      Operator read from matrix CH0HI   
+      Factor     :      1.0000000000000
+...........................................................................
+    2  H_x                  A       T-
+...........................................................................
+      Operator read from matrix SHXHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    3  H_y                  A       T-
+...........................................................................
+      Operator read from matrix SHYHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    4  H_z                  A       T-
+...........................................................................
+      Operator read from matrix SHZHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    5  I_0                  A       T+
+...........................................................................
+      Operator read from matrix CI0HI   
+      Factor     :      1.0000000000000
+...........................................................................
+    6  I_x                  A       T-
+...........................................................................
+      Operator read from matrix SIXHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    7  I_y                  A       T-
+...........................................................................
+      Operator read from matrix SIYHI   
+      Factor     :      1.0000000000000
+...........................................................................
+    8  I_z                  A       T-
+...........................................................................
+      Operator read from matrix SIZHI   
+      Factor     :      1.0000000000000
+...........................................................................
+ * Linear response functions evaluated at the following REAL frequencies:
+       0.00000E+00 a.u.
+
+
+ ********************************************************************************
+ *************************** Input consistency checks ***************************
+ ********************************************************************************
+
+
+
+    *************************************************************************
+    ************************ End of input processing ************************
+    *************************************************************************
+
+
+
+                      Nuclear contribution to dipole moments
+                      --------------------------------------
+
+                               au             Debye
+
+                    x      0.00000000      0.00000000
+                    y      0.00000000      0.00000000
+                    z    159.00000011    404.13768924
+
+                        1 a.u. =   2.54174647 Debye
+
+
+                       Generating Lowdin canonical matrix:
+                       -----------------------------------
+
+   L   A     * Deleted:          9(Proj:          9, Lindep:          0) Smin: 0.11E-04
+   S   A     * Deleted:         45(Proj:         42, Lindep:          3) Smin: 0.27E-08
+*** WARNING *** : 3 functions deleted due to numerical linear dependence.
+
+
+                                Output from MODHAM
+                                ------------------
+
+ * Applied strict kinetic balance !
+
+
+      **********************************************************************
+      ************************* Orbital dimensions *************************
+      **********************************************************************
+
+No. of positive energy orbitals (NESH):   112
+No. of negative energy orbitals (NPSH):   112
+Total no. of orbitals           (NORB):   224
+ >>> CPU  time used in PAMSET is   0.30 seconds
+ >>> WALL time used in PAMSET is   0.10 seconds
+
+
+       *******************************************************************
+       ************************* Property module *************************
+       *******************************************************************
+
+
+
+   This is output from the Dirac property module:
+
+   * HF & DFT first order properties
+      Trond Saue
+
+   * First-order ESR properties
+      Hans Joergen Aa. Jensen et al.
+
+   * MP2 first order properties:
+      J. N. P. van Stralen, L. Visscher, C. V. Larsen and H. J. Aa Jensen, Chem. Phys. 311 (2005) 81.
+
+   * KR-RPA second-order properties
+      Hans Joergen Aa. Jensen and Trond Saue
+
+   * KR-QR third order properties
+      Patrick Norman and Hans Joergen Aa. Jensen
+
+   * Oscillator strengths beyond the electric dipole approximation
+      N.H. List, T.R.L Melin, M. van Horn, T. Saue, J. Chem. Phys. 152 (2020) 184110
+
+   * Molecular gradient
+      Joern Thyssen
+
+   * Additional contributions from:
+      Thomas Enevoldsen, Miroslav Ilias (London orbitals)
+
+   * First-order exp. val. contribution from:
+      Chima Chibueze (KU DHF and KU CCSD)
+
+
+
+
+              ******************************************************
+              ********** Properties for DHF wave function **********
+              ******************************************************
+
+
+    * Orbital classes:
+    Fermion ircop:E1 
+    - Inactive orbitals  :      1..    27                                          
+    - Active orbitals    : No electrons
+    - Secondary orbitals :   -112..-1,    28..   112                               
+
+* REACMO: Coefficients read from CHECKPOINT  - Total energy: -7115.97970365688252
+* Heading : Data read from the checkpoint file                                       
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+H_0              - Symmetry: A    T+
+
+
+*** WARNING *** GETFCK: No 2-Fock found. Regenerating with .INTFLG = 1 1 0 0
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  1.00D-12    0.00%   74.75%    0.00%    0.00%   0.14200000s
+SOfock:SL  1.00D-12    0.00%   76.91%    0.00%    0.08%   0.38900000s
+ >>> CPU  time used in SO Fock is   0.85 seconds
+ >>> WALL time used in SO Fock is   0.53 seconds
+
+*** WARNING *** GETFCK: No 1-Fock found. Regenerating.
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.6554D+00
+  and changed to:  4.0473D-09
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:13 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   76.97%    0.00%    0.26%   0.10200000s
+SOfock:SL  4.05D-09    0.00%   79.61%    0.00%    0.31%   0.35500000s
+ >>> CPU  time used in SO Fock is   0.77 seconds
+ >>> WALL time used in SO Fock is   0.46 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  3.12E-01  3.11E-01  1.30E-02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:13 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   78.21%    0.00%    0.32%   0.13800000s
+SOfock:SL  4.05D-09    0.00%   80.87%    0.02%    0.24%   0.53100000s
+ >>> CPU  time used in SO Fock is   0.98 seconds
+ >>> WALL time used in SO Fock is   0.67 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  1.41E-01  1.41E-01  3.46E-03
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:14 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   78.62%    0.00%    0.44%   0.13900000s
+SOfock:SL  4.05D-09    0.00%   81.22%    0.07%    0.30%   0.51200000s
+ >>> CPU  time used in SO Fock is   0.96 seconds
+ >>> WALL time used in SO Fock is   0.66 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  7.72E-02  7.71E-02  1.16E-03
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:15 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   79.05%    0.00%    0.37%   0.13800000s
+SOfock:SL  4.05D-09    0.00%   82.13%    0.09%    0.29%   0.48400000s
+ >>> CPU  time used in SO Fock is   0.93 seconds
+ >>> WALL time used in SO Fock is   0.63 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  2.35E-02  2.35E-02  3.10E-04
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:15 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   80.10%    0.01%    0.39%   0.13400000s
+SOfock:SL  4.05D-09    0.00%   83.19%    0.16%    0.33%   0.45700000s
+ >>> CPU  time used in SO Fock is   0.90 seconds
+ >>> WALL time used in SO Fock is   0.60 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  5.20E-03  5.20E-03  5.96E-05
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:16 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   81.36%    0.11%    0.50%   0.12800000s
+SOfock:SL  4.05D-09    0.00%   84.48%    0.33%    0.44%   0.49000000s
+ >>> CPU  time used in SO Fock is   0.93 seconds
+ >>> WALL time used in SO Fock is   0.62 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  1.44E-03  1.44E-03  1.33E-05
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:17 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   82.55%    0.00%    0.21%   0.09100000s
+SOfock:SL  4.05D-09    0.00%   85.89%    0.00%    0.75%   0.34000000s
+ >>> CPU  time used in SO Fock is   0.75 seconds
+ >>> WALL time used in SO Fock is   0.43 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  3.90E-04  3.90E-04  1.30E-05
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:17 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   84.06%    0.29%    0.64%   0.12400000s
+SOfock:SL  4.05D-09    0.00%   87.68%    0.38%    0.56%   0.44900000s
+ >>> CPU  time used in SO Fock is   0.89 seconds
+ >>> WALL time used in SO Fock is   0.58 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  1.05E-04  1.05E-04  1.37E-06
+
+########## START MICROITERATION NO.   9 ##########   Sat Dec 26 13:42:18 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   85.91%    0.00%    0.12%   0.08700000s
+SOfock:SL  4.05D-09    0.01%   89.16%    0.00%    0.96%   0.31900000s
+ >>> CPU  time used in SO Fock is   0.72 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  1.43E-05  1.42E-05  1.15E-06
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after  9 microiterations
+
+            Freq.(au)   Total norm    E+ norm   P+ norm 
+========================================================
+* It.  1   0.89117789s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   3.11D-01 |   3.11D-01  1.30D-02
+========================================================
+* It.  2   1.16739321s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.41D-01 |   1.41D-01  3.46D-03
+========================================================
+* It.  3   1.15314293s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   7.71D-02 |   7.71D-02  1.16D-03
+========================================================
+* It.  4   1.12416220s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.35D-02 |   2.35D-02  3.10D-04
+========================================================
+* It.  5   1.09207392s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   5.20D-03 |   5.20D-03  5.96D-05
+========================================================
+* It.  6   1.11789894s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.44D-03 |   1.44D-03  1.33D-05
+========================================================
+* It.  7   0.85493755s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   3.90D-04 |   3.90D-04  1.30D-05
+========================================================
+* It.  8   1.07911682s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.05D-04 |   1.05D-04  1.37D-06
+========================================================
+* It.  9   0.83048344s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.42D-05 |   1.42D-05  1.15D-06
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+H_x              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.6554D+00
+  and changed to:  4.0473D-09
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:18 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   76.97%    0.00%    0.10%   0.11500000s
+SOfock:SL  4.05D-09    0.00%   79.61%    0.00%    0.12%   0.34200000s
+ >>> CPU  time used in SO Fock is   0.77 seconds
+ >>> WALL time used in SO Fock is   0.46 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.47E-01  7.47E-01  1.28E-02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:19 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.53%    0.00%    0.15%   0.13200000s
+SOfock:SL  4.05D-09    0.00%   80.03%    0.00%    0.07%   0.48200000s
+ >>> CPU  time used in SO Fock is   0.93 seconds
+ >>> WALL time used in SO Fock is   0.62 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.66E-01  3.66E-01  3.27E-03
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:19 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.96%    0.00%    0.04%   0.09400000s
+SOfock:SL  4.05D-09    0.00%   80.70%    0.00%    0.07%   0.33900000s
+ >>> CPU  time used in SO Fock is   0.75 seconds
+ >>> WALL time used in SO Fock is   0.43 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.60E-02  7.59E-02  3.70E-03
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:20 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   79.18%    0.00%    0.11%   0.13100000s
+SOfock:SL  4.05D-09    0.00%   82.06%    0.00%    0.07%   0.47000000s
+ >>> CPU  time used in SO Fock is   0.92 seconds
+ >>> WALL time used in SO Fock is   0.61 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.41E-02  2.41E-02  6.56E-05
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:20 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   80.06%    0.00%    0.06%   0.09100000s
+SOfock:SL  4.05D-09    0.00%   82.88%    0.00%    0.13%   0.32000000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.01E-03  7.01E-03  8.63E-05
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:21 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   81.14%    0.00%    0.21%   0.12700000s
+SOfock:SL  4.05D-09    0.00%   84.04%    0.00%    0.12%   0.43200000s
+ >>> CPU  time used in SO Fock is   0.87 seconds
+ >>> WALL time used in SO Fock is   0.56 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.24E-03  2.24E-03  8.11E-06
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:21 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   82.20%    0.00%    0.04%   0.09100000s
+SOfock:SL  4.05D-09    0.01%   85.18%    0.00%    0.21%   0.32000000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  6.02E-04  6.02E-04  9.87E-06
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:22 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   83.45%    0.00%    0.42%   0.12800000s
+SOfock:SL  4.05D-09    0.01%   86.51%    0.00%    0.25%   0.43300000s
+ >>> CPU  time used in SO Fock is   0.87 seconds
+ >>> WALL time used in SO Fock is   0.57 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.45E-04  1.45E-04  7.55E-07
+
+########## START MICROITERATION NO.   9 ##########   Sat Dec 26 13:42:23 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   85.35%    0.00%    0.07%   0.09000000s
+SOfock:SL  4.05D-09    0.15%   88.22%    0.00%    0.53%   0.30600000s
+ >>> CPU  time used in SO Fock is   0.71 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.20E-05  3.20E-05  8.30E-07
+
+########## START MICROITERATION NO.  10 ##########   Sat Dec 26 13:42:23 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   87.17%    0.00%    0.12%   0.08800000s
+SOfock:SL  4.05D-09    0.33%   89.93%    0.00%    0.75%   0.29000000s
+ >>> CPU  time used in SO Fock is   0.69 seconds
+ >>> WALL time used in SO Fock is   0.38 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.29E-06  7.25E-06  8.29E-07
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after 10 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.88735008s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.47D-01 |   7.47D-01  1.28D-02
+========================================================
+* It.  2   1.12286472s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   3.66D-01 |   3.66D-01  3.27D-03
+========================================================
+* It.  3   0.87157345s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.60D-02 |   7.59D-02  3.70D-03
+========================================================
+* It.  4   1.12865734s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.41D-02 |   2.41D-02  6.56D-05
+========================================================
+* It.  5   0.84054756s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.01D-03 |   7.01D-03  8.63D-05
+========================================================
+* It.  6   1.06535530s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.24D-03 |   2.24D-03  8.11D-06
+========================================================
+* It.  7   0.83525276s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   6.02D-04 |   6.02D-04  9.87D-06
+========================================================
+* It.  8   1.06746483s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.45D-04 |   1.45D-04  7.55D-07
+========================================================
+* It.  9   0.82301331s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   3.20D-05 |   3.20D-05  8.30D-07
+========================================================
+* It. 10   0.80982780s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.30D-06 |   7.25D-06  8.29D-07
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+H_y              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.6554D+00
+  and changed to:  4.0473D-09
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:24 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   76.97%    0.00%    0.10%   0.12000000s
+SOfock:SL  4.05D-09    0.00%   79.61%    0.00%    0.11%   0.34200000s
+ >>> CPU  time used in SO Fock is   0.78 seconds
+ >>> WALL time used in SO Fock is   0.47 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.47E-01  7.47E-01  1.28E-02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:24 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.53%    0.00%    0.15%   0.12900000s
+SOfock:SL  4.05D-09    0.00%   80.03%    0.00%    0.07%   0.49300000s
+ >>> CPU  time used in SO Fock is   0.94 seconds
+ >>> WALL time used in SO Fock is   0.63 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.66E-01  3.66E-01  3.27E-03
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:25 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.96%    0.00%    0.04%   0.09200000s
+SOfock:SL  4.05D-09    0.00%   80.70%    0.00%    0.07%   0.33600000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.43 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.60E-02  7.59E-02  3.70E-03
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:25 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   79.18%    0.00%    0.09%   0.13000000s
+SOfock:SL  4.05D-09    0.00%   82.06%    0.00%    0.06%   0.47200000s
+ >>> CPU  time used in SO Fock is   0.91 seconds
+ >>> WALL time used in SO Fock is   0.60 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.41E-02  2.41E-02  6.56E-05
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:26 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   80.06%    0.00%    0.06%   0.09200000s
+SOfock:SL  4.05D-09    0.00%   82.88%    0.00%    0.12%   0.32300000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.01E-03  7.01E-03  8.63E-05
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:26 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   81.14%    0.00%    0.20%   0.12700000s
+SOfock:SL  4.05D-09    0.00%   84.04%    0.00%    0.12%   0.44400000s
+ >>> CPU  time used in SO Fock is   0.88 seconds
+ >>> WALL time used in SO Fock is   0.57 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.24E-03  2.24E-03  8.11E-06
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:27 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   82.20%    0.00%    0.03%   0.09200000s
+SOfock:SL  4.05D-09    0.01%   85.18%    0.00%    0.21%   0.33600000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.43 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  6.02E-04  6.02E-04  9.87E-06
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:27 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   83.45%    0.00%    0.41%   0.13000000s
+SOfock:SL  4.05D-09    0.01%   86.51%    0.00%    0.25%   0.45000000s
+ >>> CPU  time used in SO Fock is   0.89 seconds
+ >>> WALL time used in SO Fock is   0.58 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.45E-04  1.45E-04  7.55E-07
+
+########## START MICROITERATION NO.   9 ##########   Sat Dec 26 13:42:28 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   85.35%    0.00%    0.07%   0.08900000s
+SOfock:SL  4.05D-09    0.15%   88.22%    0.00%    0.53%   0.31100000s
+ >>> CPU  time used in SO Fock is   0.71 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.20E-05  3.20E-05  8.30E-07
+
+########## START MICROITERATION NO.  10 ##########   Sat Dec 26 13:42:29 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   87.17%    0.00%    0.10%   0.08400000s
+SOfock:SL  4.05D-09    0.33%   89.93%    0.00%    0.76%   0.30300000s
+ >>> CPU  time used in SO Fock is   0.70 seconds
+ >>> WALL time used in SO Fock is   0.39 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.29E-06  7.25E-06  8.29E-07
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after 10 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.88793182s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.47D-01 |   7.47D-01  1.28D-02
+========================================================
+* It.  2   1.12479973s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   3.66D-01 |   3.66D-01  3.27D-03
+========================================================
+* It.  3   0.84729767s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.60D-02 |   7.59D-02  3.70D-03
+========================================================
+* It.  4   1.09702873s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.41D-02 |   2.41D-02  6.56D-05
+========================================================
+* It.  5   0.84117126s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.01D-03 |   7.01D-03  8.63D-05
+========================================================
+* It.  6   1.09602737s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.24D-03 |   2.24D-03  8.11D-06
+========================================================
+* It.  7   0.85994720s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   6.02D-04 |   6.02D-04  9.87D-06
+========================================================
+* It.  8   1.08964539s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.45D-04 |   1.45D-04  7.55D-07
+========================================================
+* It.  9   0.82540131s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   3.20D-05 |   3.20D-05  8.30D-07
+========================================================
+* It. 10   0.81060028s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.30D-06 |   7.25D-06  8.29D-07
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+H_z              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.6554D+00
+  and changed to:  4.0473D-09
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:29 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   76.97%    0.00%    0.26%   0.11800000s
+SOfock:SL  4.05D-09    0.00%   79.61%    0.00%    0.31%   0.33700000s
+ >>> CPU  time used in SO Fock is   0.77 seconds
+ >>> WALL time used in SO Fock is   0.46 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.48E-01  7.48E-01  1.28E-02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:30 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.53%    0.00%    0.38%   0.13100000s
+SOfock:SL  4.05D-09    0.00%   80.03%    0.00%    0.23%   0.49900000s
+ >>> CPU  time used in SO Fock is   0.94 seconds
+ >>> WALL time used in SO Fock is   0.63 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.70E-01  3.70E-01  3.30E-03
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:30 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   77.95%    0.00%    0.22%   0.09400000s
+SOfock:SL  4.05D-09    0.00%   80.69%    0.00%    0.28%   0.34200000s
+ >>> CPU  time used in SO Fock is   0.75 seconds
+ >>> WALL time used in SO Fock is   0.44 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.68E-02  7.67E-02  3.73E-03
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:31 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   79.12%    0.00%    0.26%   0.13000000s
+SOfock:SL  4.05D-09    0.00%   82.04%    0.00%    0.19%   0.46800000s
+ >>> CPU  time used in SO Fock is   0.91 seconds
+ >>> WALL time used in SO Fock is   0.60 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.42E-02  2.42E-02  6.35E-05
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:31 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   80.11%    0.00%    0.10%   0.09300000s
+SOfock:SL  4.05D-09    0.00%   82.90%    0.00%    0.31%   0.31700000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.28E-03  7.28E-03  8.51E-05
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:32 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   81.07%    0.00%    0.41%   0.12800000s
+SOfock:SL  4.05D-09    0.00%   83.97%    0.00%    0.28%   0.44100000s
+ >>> CPU  time used in SO Fock is   0.88 seconds
+ >>> WALL time used in SO Fock is   0.57 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.11E-03  2.11E-03  8.70E-06
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:33 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   82.24%    0.00%    0.11%   0.09200000s
+SOfock:SL  4.05D-09    0.01%   85.24%    0.00%    0.41%   0.33000000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  4.97E-04  4.97E-04  1.01E-05
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:33 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   83.71%    0.00%    0.58%   0.12400000s
+SOfock:SL  4.05D-09    0.01%   86.75%    0.00%    0.43%   0.44200000s
+ >>> CPU  time used in SO Fock is   0.88 seconds
+ >>> WALL time used in SO Fock is   0.57 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.29E-04  1.29E-04  6.86E-07
+
+########## START MICROITERATION NO.   9 ##########   Sat Dec 26 13:42:34 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   85.51%    0.00%    0.23%   0.09000000s
+SOfock:SL  4.05D-09    0.18%   88.36%    0.00%    0.76%   0.30300000s
+ >>> CPU  time used in SO Fock is   0.71 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.86E-05  2.86E-05  7.39E-07
+
+########## START MICROITERATION NO.  10 ##########   Sat Dec 26 13:42:34 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  4.05D-09    0.00%   87.37%    0.00%    0.21%   0.08700000s
+SOfock:SL  4.05D-09    0.37%   90.04%    0.00%    0.99%   0.28600000s
+ >>> CPU  time used in SO Fock is   0.69 seconds
+ >>> WALL time used in SO Fock is   0.38 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  6.37E-06  6.33E-06  7.40E-07
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after 10 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.87724686s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.48D-01 |   7.48D-01  1.28D-02
+========================================================
+* It.  2   1.13414001s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   3.70D-01 |   3.70D-01  3.30D-03
+========================================================
+* It.  3   0.85720444s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.68D-02 |   7.67D-02  3.73D-03
+========================================================
+* It.  4   1.10446548s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.42D-02 |   2.42D-02  6.35D-05
+========================================================
+* It.  5   0.83587646s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.28D-03 |   7.28D-03  8.51D-05
+========================================================
+* It.  6   1.08747864s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.11D-03 |   2.11D-03  8.70D-06
+========================================================
+* It.  7   0.84431839s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   4.97D-04 |   4.97D-04  1.01D-05
+========================================================
+* It.  8   1.07141495s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.29D-04 |   1.29D-04  6.86D-07
+========================================================
+* It.  9   0.81084061s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.86D-05 |   2.86D-05  7.39D-07
+========================================================
+* It. 10   0.79898453s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   6.37D-06 |   6.33D-06  7.40D-07
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+I_0              - Symmetry: A    T+
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.1805D+03
+  and changed to:  2.8864D-06
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:35 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   76.50%    0.00%    0.11%   0.12300000s
+SOfock:SL  2.89D-06    0.00%   79.84%    0.00%    0.24%   0.36000000s
+ >>> CPU  time used in SO Fock is   0.80 seconds
+ >>> WALL time used in SO Fock is   0.49 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  1.14E+02  1.14E+01  1.13E+02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:35 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   79.27%    0.00%    0.54%   0.13500000s
+SOfock:SL  2.89D-06    0.00%   81.22%    0.02%    0.59%   0.49700000s
+ >>> CPU  time used in SO Fock is   0.95 seconds
+ >>> WALL time used in SO Fock is   0.64 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  2.75E+00  2.75E+00  9.66E-02
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:36 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.25%    0.37%    1.18%   0.13100000s
+SOfock:SL  2.89D-06    0.00%   85.03%    0.45%    0.78%   0.50400000s
+ >>> CPU  time used in SO Fock is   0.95 seconds
+ >>> WALL time used in SO Fock is   0.64 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  5.90E-01  5.90E-01  5.75E-03
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:37 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   82.75%    0.00%    0.41%   0.09200000s
+SOfock:SL  2.89D-06    0.00%   86.94%    0.00%    0.97%   0.32800000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  2.55E-02  2.49E-02  5.81E-03
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:37 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   87.25%    0.13%    0.83%   0.12300000s
+SOfock:SL  2.89D-06    0.05%   90.98%    0.12%    0.97%   0.41800000s
+ >>> CPU  time used in SO Fock is   0.85 seconds
+ >>> WALL time used in SO Fock is   0.55 seconds
+* Trial vectors in this micro iteration:  E+:  1  P+:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E+ part   P+ part 
+     0.00000000  1.00E-05  9.25E-03  9.25E-03  1.15E-04
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after  5 microiterations
+
+            Freq.(au)   Total norm    E+ norm   P+ norm 
+========================================================
+* It.  1   0.90588760s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.14D+02 |   1.14D+01  1.13D+02
+========================================================
+* It.  2   1.13726425s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   2.75D+00 |   2.75D+00  9.66D-02
+========================================================
+* It.  3   1.12894058s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   5.90D-01 |   5.90D-01  5.75D-03
+========================================================
+* It.  4   0.84288788s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.56D-02 |   2.49D-02  5.81D-03
+========================================================
+* It.  5   1.04186630s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   9.25D-03 |   9.25D-03  1.15D-04
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+I_x              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.1805D+03
+  and changed to:  2.8864D-06
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:38 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   76.50%    0.00%    0.04%   0.11200000s
+SOfock:SL  2.89D-06    0.00%   79.84%    0.00%    0.06%   0.33900000s
+ >>> CPU  time used in SO Fock is   0.77 seconds
+ >>> WALL time used in SO Fock is   0.45 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.14E+02  1.23E+01  1.13E+02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:38 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   79.48%    0.00%    0.17%   0.13100000s
+SOfock:SL  2.89D-06    0.00%   81.25%    0.00%    0.22%   0.47300000s
+ >>> CPU  time used in SO Fock is   0.92 seconds
+ >>> WALL time used in SO Fock is   0.61 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  4.99E+00  4.99E+00  2.79E-02
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:39 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   80.64%    0.00%    0.12%   0.09300000s
+SOfock:SL  2.89D-06    0.00%   84.29%    0.00%    0.30%   0.34100000s
+ >>> CPU  time used in SO Fock is   0.75 seconds
+ >>> WALL time used in SO Fock is   0.44 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.97E+00  1.97E+00  2.62E-02
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:39 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.34%    0.00%    0.67%   0.13200000s
+SOfock:SL  2.89D-06    0.00%   85.57%    0.00%    0.37%   0.45600000s
+ >>> CPU  time used in SO Fock is   0.90 seconds
+ >>> WALL time used in SO Fock is   0.59 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.01E+00  1.01E+00  1.54E-03
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:40 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.84%    0.00%    0.13%   0.09300000s
+SOfock:SL  2.89D-06    0.01%   85.60%    0.00%    0.40%   0.32700000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.39E-01  2.39E-01  1.60E-03
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:40 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   83.62%    0.00%    0.13%   0.08900000s
+SOfock:SL  2.89D-06    0.06%   87.14%    0.00%    0.51%   0.31100000s
+ >>> CPU  time used in SO Fock is   0.72 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  6.48E-02  6.48E-02  1.62E-03
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:41 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   85.19%    0.00%    0.16%   0.08600000s
+SOfock:SL  2.89D-06    0.17%   89.20%    0.00%    0.71%   0.29600000s
+ >>> CPU  time used in SO Fock is   0.70 seconds
+ >>> WALL time used in SO Fock is   0.38 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.78E-02  2.78E-02  1.62E-03
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:41 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   86.46%    0.00%    0.15%   0.08700000s
+SOfock:SL  2.89D-06    0.45%   89.64%    0.00%    0.87%   0.28300000s
+ >>> CPU  time used in SO Fock is   0.69 seconds
+ >>> WALL time used in SO Fock is   0.37 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  9.64E-03  9.50E-03  1.62E-03
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after  8 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.88360214s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.14D+02 |   1.23D+01  1.13D+02
+========================================================
+* It.  2   1.10534668s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   4.99D+00 |   4.99D+00  2.79D-02
+========================================================
+* It.  3   0.85472107s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.97D+00 |   1.97D+00  2.62D-02
+========================================================
+* It.  4   1.09812164s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.01D+00 |   1.01D+00  1.54D-03
+========================================================
+* It.  5   0.83738708s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.39D-01 |   2.39D-01  1.60D-03
+========================================================
+* It.  6   0.81330490s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   6.48D-02 |   6.48D-02  1.62D-03
+========================================================
+* It.  7   0.79584503s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.78D-02 |   2.78D-02  1.62D-03
+========================================================
+* It.  8   0.77987289s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   9.64D-03 |   9.50D-03  1.62D-03
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+I_y              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.1805D+03
+  and changed to:  2.8864D-06
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:42 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   76.50%    0.00%    0.04%   0.12100000s
+SOfock:SL  2.89D-06    0.00%   79.84%    0.00%    0.06%   0.34500000s
+ >>> CPU  time used in SO Fock is   0.78 seconds
+ >>> WALL time used in SO Fock is   0.47 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.14E+02  1.23E+01  1.13E+02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:42 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   79.48%    0.00%    0.17%   0.12700000s
+SOfock:SL  2.89D-06    0.00%   81.25%    0.00%    0.22%   0.47200000s
+ >>> CPU  time used in SO Fock is   0.91 seconds
+ >>> WALL time used in SO Fock is   0.60 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  4.99E+00  4.99E+00  2.79E-02
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:43 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   80.64%    0.00%    0.12%   0.09200000s
+SOfock:SL  2.89D-06    0.00%   84.29%    0.00%    0.30%   0.34600000s
+ >>> CPU  time used in SO Fock is   0.75 seconds
+ >>> WALL time used in SO Fock is   0.44 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.97E+00  1.97E+00  2.62E-02
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:44 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.34%    0.00%    0.68%   0.13000000s
+SOfock:SL  2.89D-06    0.00%   85.57%    0.00%    0.37%   0.47200000s
+ >>> CPU  time used in SO Fock is   0.92 seconds
+ >>> WALL time used in SO Fock is   0.61 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.01E+00  1.01E+00  1.54E-03
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:44 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.84%    0.00%    0.13%   0.09100000s
+SOfock:SL  2.89D-06    0.01%   85.60%    0.00%    0.40%   0.32500000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.39E-01  2.39E-01  1.60E-03
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:45 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   83.62%    0.00%    0.13%   0.08900000s
+SOfock:SL  2.89D-06    0.06%   87.14%    0.00%    0.51%   0.31400000s
+ >>> CPU  time used in SO Fock is   0.72 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  6.48E-02  6.48E-02  1.62E-03
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:45 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   85.19%    0.00%    0.16%   0.08800000s
+SOfock:SL  2.89D-06    0.17%   89.20%    0.00%    0.71%   0.31100000s
+ >>> CPU  time used in SO Fock is   0.71 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.78E-02  2.78E-02  1.62E-03
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:46 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   86.46%    0.00%    0.17%   0.08800000s
+SOfock:SL  2.89D-06    0.45%   89.64%    0.00%    0.88%   0.30200000s
+ >>> CPU  time used in SO Fock is   0.70 seconds
+ >>> WALL time used in SO Fock is   0.39 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  9.64E-03  9.50E-03  1.62E-03
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after  8 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.88058472s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.14D+02 |   1.23D+01  1.13D+02
+========================================================
+* It.  2   1.09651184s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   4.99D+00 |   4.99D+00  2.79D-02
+========================================================
+* It.  3   0.86176682s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.97D+00 |   1.97D+00  2.62D-02
+========================================================
+* It.  4   1.10602570s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.01D+00 |   1.01D+00  1.54D-03
+========================================================
+* It.  5   0.83673477s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.39D-01 |   2.39D-01  1.60D-03
+========================================================
+* It.  6   0.83618927s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   6.48D-02 |   6.48D-02  1.62D-03
+========================================================
+* It.  7   0.82870865s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.78D-02 |   2.78D-02  1.62D-03
+========================================================
+* It.  8   0.81142426s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   9.64D-03 |   9.50D-03  1.62D-03
+========================================================
+
+
+
+ <<<  SOLVING SETS OF LINEAR EQUATIONS FOR LINEAR RESPONSE PROPERTY >>>
+I_z              - Symmetry: A    T-
+
+
+* XRSP INFO * Screening threshold in direct Fock matrix construction reset to:  2.44D-09
+         which is response convergence threshold divided by 10 * sqrt(N2BBAST): 4.09D+03
+* Screening threshold in LR solver scaled with norm of property vector:  1.1805D+03
+  and changed to:  2.8864D-06
+
+########## START MICROITERATION NO.   1 ##########   Sat Dec 26 13:42:46 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   76.50%    0.00%    0.11%   0.12200000s
+SOfock:SL  2.89D-06    0.00%   79.84%    0.00%    0.23%   0.33800000s
+ >>> CPU  time used in SO Fock is   0.77 seconds
+ >>> WALL time used in SO Fock is   0.46 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.14E+02  1.23E+01  1.13E+02
+
+########## START MICROITERATION NO.   2 ##########   Sat Dec 26 13:42:47 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   79.48%    0.00%    0.53%   0.12800000s
+SOfock:SL  2.89D-06    0.00%   81.25%    0.00%    0.44%   0.47900000s
+ >>> CPU  time used in SO Fock is   0.92 seconds
+ >>> WALL time used in SO Fock is   0.61 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  4.98E+00  4.98E+00  2.79E-02
+
+########## START MICROITERATION NO.   3 ##########   Sat Dec 26 13:42:47 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   80.63%    0.00%    0.39%   0.09000000s
+SOfock:SL  2.89D-06    0.00%   84.29%    0.00%    0.54%   0.33200000s
+ >>> CPU  time used in SO Fock is   0.74 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.93E+00  1.93E+00  2.62E-02
+
+########## START MICROITERATION NO.   4 ##########   Sat Dec 26 13:42:48 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.36%    0.00%    1.03%   0.12600000s
+SOfock:SL  2.89D-06    0.00%   85.60%    0.00%    0.59%   0.45900000s
+ >>> CPU  time used in SO Fock is   0.90 seconds
+ >>> WALL time used in SO Fock is   0.59 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  1
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  1.00E+00  1.00E+00  1.51E-03
+
+########## START MICROITERATION NO.   5 ##########   Sat Dec 26 13:42:48 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   81.86%    0.00%    0.26%   0.08900000s
+SOfock:SL  2.89D-06    0.01%   85.62%    0.00%    0.60%   0.32400000s
+ >>> CPU  time used in SO Fock is   0.73 seconds
+ >>> WALL time used in SO Fock is   0.42 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  2.44E-01  2.44E-01  1.57E-03
+
+########## START MICROITERATION NO.   6 ##########   Sat Dec 26 13:42:49 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   83.65%    0.00%    0.27%   0.08800000s
+SOfock:SL  2.89D-06    0.06%   87.22%    0.00%    0.70%   0.31200000s
+ >>> CPU  time used in SO Fock is   0.71 seconds
+ >>> WALL time used in SO Fock is   0.40 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  7.63E-02  7.63E-02  1.59E-03
+
+########## START MICROITERATION NO.   7 ##########   Sat Dec 26 13:42:49 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   84.93%    0.00%    0.32%   0.09100000s
+SOfock:SL  2.89D-06    0.15%   88.92%    0.00%    0.90%   0.31400000s
+ >>> CPU  time used in SO Fock is   0.72 seconds
+ >>> WALL time used in SO Fock is   0.41 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  3.08E-02  3.08E-02  1.59E-03
+
+########## START MICROITERATION NO.   8 ##########   Sat Dec 26 13:42:50 2026
+
+SCR        scr.thr.    Step1    Step2  Coulomb  Exchange   WALL-time
+SOfock:LL  2.89D-06    0.00%   86.30%    0.00%    0.15%   0.08500000s
+SOfock:SL  2.89D-06    0.40%   89.49%    0.00%    1.03%   0.30100000s
+ >>> CPU  time used in SO Fock is   0.70 seconds
+ >>> WALL time used in SO Fock is   0.39 seconds
+* Trial vectors in this micro iteration:  E-:  1  P-:  0
+
+* Norm of residual vectors:
+  Frequency      Threshold Total     E- part   P- part 
+     0.00000000  1.00E-05  9.62E-03  9.49E-03  1.58E-03
+
+
+                             Final output from XRSCTL
+                             ------------------------
+
+
+*** Microiterations converged after  8 microiterations
+
+            Freq.(au)   Total norm    E- norm   P- norm 
+========================================================
+* It.  1   0.88351440s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.14D+02 |   1.23D+01  1.13D+02
+========================================================
+* It.  2   1.10870361s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   4.98D+00 |   4.98D+00  2.79D-02
+========================================================
+* It.  3   0.84349823s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   1.93D+00 |   1.93D+00  2.62D-02
+========================================================
+* It.  4   1.08209991s  (LL SL    )     [  1]     [  1]
+--------------------------------------------------------
+            0.000000 :   1.00D+00 |   1.00D+00  1.51D-03
+========================================================
+* It.  5   0.83499146s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   2.44D-01 |   2.44D-01  1.57D-03
+========================================================
+* It.  6   0.82855988s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   7.63D-02 |   7.63D-02  1.59D-03
+========================================================
+* It.  7   0.83351898s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   3.08D-02 |   3.08D-02  1.59D-03
+========================================================
+* It.  8   0.80964661s  (LL SL    )     [  1]     [  0]
+--------------------------------------------------------
+            0.000000 :   9.62D-03 |   9.49D-03  1.58D-03
+========================================================
+
+
+                          Linear response; final output
+                          -----------------------------
+
+
+<<A( 1),B( 1)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -2.408992453407 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 2)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 3)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 4)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 5)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.736579599774 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 6)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 7)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 1),B( 8)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_0                  A    T+
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -4.289474242538 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.84288222E-07 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.69752717E-07 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.867997167689 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.26362538E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 2),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_x                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.54997337E-05 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.18849814E-08 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -4.289474241729 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.15097339E-07 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.24855670E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.867997172894 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 3),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_y                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.32339426E-05 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.67661815E-07 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.44744665E-08 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -4.301176933037 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.49941891E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.57851776E-06 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 4),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - H_z                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.805816948448 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 1)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.735808849627 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 2)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 3)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 4)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 5)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -11061.95992480 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 6)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 7)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 5),B( 8)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_0                  A    T+
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.867930704145 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.44057779E-07 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.58975377E-07 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -11082.12807049 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.20758899E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 6),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_x                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.27954619E-05 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.37615252E-08 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.867930709289 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.32032368E-07 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.22129868E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -11082.12807052 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 7),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_y                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.21449572E-05 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 1)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - H_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       8.61E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 2)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - H_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.60080467E-07 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 3)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - H_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.26490064E-07 a.u.                       4.41E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 4)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - H_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    2.805771507548 a.u.                       3.85E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 5)>> - linear response function (imaginary):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - I_0                  A    T+
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Imaginary part                                Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.00000000E+00 a.u.                       7.84E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 6)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - I_x                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.    0.24941029E-05 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 7)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - I_y                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -0.32422531E-06 a.u.                       8.16E-06   (converged)
+-----------------------------------------------------------------------------------------------
+
+<<A( 8),B( 8)>> - linear response function (real):
+-----------------------------------------------------------------------------------------------
+   A - I_z                  A    T-
+   B - I_z                  A    T-
+-----------------------------------------------------------------------------------------------
+ Frequency (real)     Real part                                     Convergence
+-----------------------------------------------------------------------------------------------
+  0.00000000 a.u.   -11082.10934639 a.u.                       8.15E-06   (converged)
+-----------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------
+
+ * Closing HDF5 checkpoint file 
+    - Checkpoint file contains all required data, can be used for restarts
+    - Checkpoint file closed
+
+*****************************************************
+********** E N D   of   D I R A C  output  **********
+*****************************************************
+
+
+ 
+     Date and time (Linux)  : Sat Dec 26 13:42:50 2026
+     Host name              : n101                                    
+
+>>>> Node 0, utime: 71, stime: 2, minflt: 109849, majflt: 0, nvcsw: 494, nivcsw: 303, maxrss: 170984
+>>>> Total WALL time used in DIRAC: 39s
+  
+  Dynamical Memory Usage Summary for Master
+  
+  Mean allocation size (Mb) :       180.40
+  
+  Largest          10  allocations
+  
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PAMPRP_1                          
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PAMSET - 2                        
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in GMOTRA                            
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for WORK in PAMSET - 1                        
+     3997.80 Mb at subroutine __allocator_track_if_MOD_allocator_registe for test allocation of work array in DIRAC mai
+        1.28 Mb at subroutine __allocator_track_if_MOD_allocator_registe for buf in butobs                             
+        0.76 Mb at subroutine __allocator_track_if_MOD_allocator_registe for PAMINP WORK array                         
+        0.64 Mb at subroutine __allocator_track_if_MOD_allocator_registe for unnamed variable                          
+        0.34 Mb at subroutine __allocator_track_if_MOD_allocator_registe for QTRANS90-buffer-space                     
+        0.34 Mb at subroutine __allocator_track_if_MOD_allocator_registe for QTRANS90-buffer-space                     
+  
+  Peak memory usage:      3999.08 MB
+  Peak memory usage:        3.905 GB
+       reached at subroutine : __allocator_track_if_MOD_allocator_registe
+              for variable   : buf in butobs                             
+  
+ MEMGET high-water mark:    0.00 MB
+
+*****************************************************
+DIRAC pam run in work/dirac_proj_test/hi_ao_large

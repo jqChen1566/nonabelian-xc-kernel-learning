@@ -1,0 +1,237 @@
+{
+  "model": "ring4 48-dim KS support constrained kernel learning prototype (Dyson response residual regression)",
+  "train_directions": 36,
+  "test_directions": 12,
+  "channel_loss_weight": 0.05,
+  "results": {
+    "constrained": {
+      "mode": "constrained",
+      "n_params": 600,
+      "theta_norm": 871.3037802807861,
+      "fit_residual_norm": 1.5925966264966493e-09,
+      "lstsq_rank": 600,
+      "lstsq_cond": 44041.40158201935,
+      "train_resp": 4.7617500585528286e-11,
+      "test_resp": 3.995657219788853e-11,
+      "channel": 2.0462012836102532e-11,
+      "kernel": 2.3649702831525097e-10,
+      "dyson_test_residual": 7.331782196738031e-10
+    },
+    "unconstrained": {
+      "mode": "unconstrained",
+      "n_params": 1176,
+      "theta_norm": 871.3037802788427,
+      "fit_residual_norm": 7.285878655502223e-12,
+      "lstsq_rank": 1176,
+      "lstsq_cond": 44041.40158215894,
+      "train_resp": 4.1656298105344535e-13,
+      "test_resp": 2.2024502237100505e-12,
+      "channel": 2.2598100116433273e-13,
+      "kernel": 7.2321610865882575e-12,
+      "dyson_test_residual": 3.3149950609975954e-11
+    },
+    "pairdiag": {
+      "mode": "pairdiag",
+      "n_params": 120,
+      "theta_norm": 636.6591061697343,
+      "fit_residual_norm": 4.210126709958176,
+      "lstsq_rank": 120,
+      "lstsq_cond": 28150.26510671757,
+      "train_resp": 0.1750389577644665,
+      "test_resp": 0.19546696702475727,
+      "channel": 0.1309000725636437,
+      "kernel": 0.666483394786668,
+      "dyson_test_residual": 2.4518966364262273
+    },
+    "even_only": {
+      "mode": "even_only",
+      "n_params": 300,
+      "theta_norm": 410.29878235967004,
+      "fit_residual_norm": 19.4102287898939,
+      "lstsq_rank": 300,
+      "lstsq_cond": 17875.842772187105,
+      "train_resp": 9.203818969362816,
+      "test_resp": 8.064767894635537,
+      "channel": 10.174939216064693,
+      "kernel": 0.882185473426668,
+      "dyson_test_residual": 8.064767894635537
+    },
+    "odd_only": {
+      "mode": "odd_only",
+      "n_params": 300,
+      "theta_norm": 768.6515379042693,
+      "fit_residual_norm": 18.05411096012623,
+      "lstsq_rank": 300,
+      "lstsq_cond": 44041.401582161874,
+      "train_resp": 8.210775690131337,
+      "test_resp": 7.610236385451474,
+      "channel": 8.446813631152121,
+      "kernel": 0.47090210285680995,
+      "dyson_test_residual": 8.002244170843637
+    },
+    "scalar": {
+      "mode": "scalar",
+      "n_params": 1,
+      "theta_norm": 3.187099841244307,
+      "fit_residual_norm": 7.747215787312649,
+      "lstsq_rank": 1,
+      "lstsq_cond": 1.0,
+      "train_resp": 0.3092336791208294,
+      "test_resp": 0.3049538736683086,
+      "channel": 0.23311335173074188,
+      "kernel": 0.9899193179547858,
+      "dyson_test_residual": 3.6096376904993774
+    }
+  },
+  "constraints_all_modes": {
+    "constrained": {
+      "sym": 0.0,
+      "T_covariance": 8.164611324540169e-14,
+      "support_leakage": 0.0,
+      "particle_number": 1.323606666457769e-11
+    },
+    "unconstrained": {
+      "sym": 0.0,
+      "T_covariance": 4.729880407984304e-10,
+      "support_leakage": 0.0,
+      "particle_number": 1.3236066664577695e-11
+    },
+    "pairdiag": {
+      "sym": 0.0,
+      "T_covariance": 6.595484450168719e-14,
+      "support_leakage": 0.0,
+      "particle_number": 1.6934328277944403e-11
+    },
+    "even_only": {
+      "sym": 0.0,
+      "T_covariance": 4.5739061612170774e-14,
+      "support_leakage": 0.0,
+      "particle_number": 1.3236053025598313e-11
+    },
+    "odd_only": {
+      "sym": 0.0,
+      "T_covariance": 8.927136480541082e-14,
+      "support_leakage": 0.0,
+      "particle_number": 1.900137339891674e-14
+    },
+    "scalar": {
+      "sym": 0.0,
+      "T_covariance": 6.246375034139599e-14,
+      "support_leakage": 0.0,
+      "particle_number": 2.1799038997832958e-13
+    }
+  },
+  "local_pair_su2_rotation_check_constrained": [
+    {
+      "orth": 7.077688822063623e-13,
+      "parity_comm": 8.218770209147298e-13,
+      "sym": 9.264498844339239e-17,
+      "T_covariance": 8.047070192919929e-14,
+      "support_leakage": 1.479520155888248e-13,
+      "particle_number": 4.457945652758785e-11
+    },
+    {
+      "orth": 9.697304078585947e-13,
+      "parity_comm": 1.0024172031693206e-12,
+      "sym": 6.882251379787378e-17,
+      "T_covariance": 7.5863697012469e-14,
+      "support_leakage": 1.999707230567453e-13,
+      "particle_number": 6.108015742474374e-11
+    },
+    {
+      "orth": 9.278782762916547e-13,
+      "parity_comm": 9.722808005593228e-13,
+      "sym": 6.041758006064762e-17,
+      "T_covariance": 7.56309433854935e-14,
+      "support_leakage": 1.9077160100733049e-13,
+      "particle_number": 5.882106244654344e-11
+    }
+  ],
+  "noise_study": {
+    "0.0": {
+      "constrained": {
+        "test_resp": 3.995657219788853e-11,
+        "channel": 2.0462012836102532e-11,
+        "kernel": 2.3649702831525097e-10,
+        "sym": 0.0,
+        "T_covariance": 8.164611324540169e-14,
+        "support_leakage": 0.0,
+        "particle_number": 1.323606666457769e-11
+      },
+      "unconstrained": {
+        "test_resp": 2.2024502237100505e-12,
+        "channel": 2.2598100116433273e-13,
+        "kernel": 7.2321610865882575e-12,
+        "sym": 0.0,
+        "T_covariance": 4.729880407984304e-10,
+        "support_leakage": 0.0,
+        "particle_number": 1.3236066664577695e-11
+      }
+    },
+    "0.0001": {
+      "constrained": {
+        "test_resp": 0.0006348162402973431,
+        "channel": 9.208663751397618e-05,
+        "kernel": 0.0028135979472990375,
+        "sym": 0.0,
+        "T_covariance": 8.166198912506724e-14,
+        "support_leakage": 0.0,
+        "particle_number": 1.3210527378885951e-11
+      },
+      "unconstrained": {
+        "test_resp": 0.000676930162501318,
+        "channel": 0.00010717978085222564,
+        "kernel": 0.003965626741451737,
+        "sym": 0.0,
+        "T_covariance": 0.005589578296960427,
+        "support_leakage": 0.0,
+        "particle_number": 1.321072867137879e-11
+      }
+    },
+    "0.001": {
+      "constrained": {
+        "test_resp": 0.004432626225949168,
+        "channel": 0.0008736310210722178,
+        "kernel": 0.042897001652142906,
+        "sym": 0.0,
+        "T_covariance": 8.195922916078004e-14,
+        "support_leakage": 0.0,
+        "particle_number": 1.2880877108539925e-11
+      },
+      "unconstrained": {
+        "test_resp": 0.005356794537473294,
+        "channel": 0.0011519789957496274,
+        "kernel": 0.04855624148670934,
+        "sym": 0.0,
+        "T_covariance": 0.04590399063828703,
+        "support_leakage": 0.0,
+        "particle_number": 1.2887541036248504e-11
+      }
+    },
+    "0.01": {
+      "constrained": {
+        "test_resp": 0.14802135895398838,
+        "channel": 0.01461486550131198,
+        "kernel": 0.2771427098853754,
+        "sym": 0.0,
+        "T_covariance": 8.610252617918904e-14,
+        "support_leakage": 0.0,
+        "particle_number": 1.5881609320386415e-11
+      },
+      "unconstrained": {
+        "test_resp": 0.38142070280775586,
+        "channel": 0.05423829835835948,
+        "kernel": 0.3846805827445907,
+        "sym": 0.0,
+        "T_covariance": 0.4553561043730227,
+        "support_leakage": 0.0,
+        "particle_number": 1.8185134232843187e-11
+      }
+    }
+  },
+  "derivative_consistency": {
+    "gradient_fd_vs_analytic": 5.157381289251057e-10,
+    "symmetry_supplies_hessian_consistency": 0.0
+  },
+  "target_kernel_norm": 871.3037802787953
+}

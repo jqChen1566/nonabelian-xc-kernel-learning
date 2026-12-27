@@ -1,0 +1,28 @@
+INPUT_PARAMETERS
+
+suffix                  mose2_lcao_r2scan_nspin4_nosoc_k2_100ry
+pseudo_dir              work/pseudo
+orbital_dir             work/abacus_mose2/orb
+basis_type              lcao
+calculation             scf
+ecutwfc                 100
+nspin                   4
+lspinorb                0
+noncolin                0
+symmetry                -1
+dft_functional          MGGA_X_R2SCAN+MGGA_C_R2SCAN
+
+scf_thr                 1e-5
+scf_nmax                100
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             pulay
+mixing_beta             0.1
+mixing_ndim             8
+mixing_tau              0
+
+ks_solver               scalapack_gvx
+gamma_only              0
+init_wfc                atomic
+device                  cpu
+precision               double

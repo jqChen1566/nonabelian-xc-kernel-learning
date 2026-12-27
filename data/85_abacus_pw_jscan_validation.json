@@ -1,0 +1,82 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with nspin=4 meta-GGA, PW spinor tau, and PW JSCAN patches",
+  "system": "2H-MoSe2 monolayer, a=3.288 Angstrom, c=20 Angstrom, z_Se=1.65 Angstrom",
+  "k_mesh": [
+    4,
+    4,
+    1
+  ],
+  "ecutwfc_ry": 40.0,
+  "ecutrho_ry": 160.0,
+  "cases": {
+    "r2scan_scalar": {
+      "energy_ev": -8461.097517093789,
+      "scf_iterations": 20,
+      "converged": true
+    },
+    "r2scan_soc": {
+      "energy_ev": -8461.099293537975,
+      "scf_iterations": 21,
+      "converged": true
+    },
+    "r2scan_nspin4_nosoc": {
+      "energy_ev": -8461.097328305716,
+      "scf_iterations": 27,
+      "converged": true
+    },
+    "jscan_nosoc": {
+      "energy_ev": -8461.097511489732,
+      "scf_iterations": 25,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 2.25401e-18,
+        "min_tau_eff": 8.64838e-05,
+        "j_integral_0": -2.08453e-10,
+        "j_integral_1": 7.98678e-10,
+        "j_integral_2": -2.18735e-10,
+        "j_integral_3": 2.19783e-11,
+        "j_integral_4": 1.4028e-10,
+        "j_integral_5": 3.64104e-10,
+        "j_integral_6": 3.95188e-11,
+        "j_integral_7": 2.30314e-10,
+        "j_integral_8": 2.53084e-10
+      },
+      "j_integral_max_abs": 7.98678e-10
+    },
+    "jscan_soc": {
+      "energy_ev": -8461.102041614244,
+      "scf_iterations": 21,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00845859,
+        "min_tau_eff": 8.64998e-05,
+        "j_integral_0": -5.51861e-08,
+        "j_integral_1": -1.71065e-06,
+        "j_integral_2": 1.73832e-08,
+        "j_integral_3": 1.6928e-06,
+        "j_integral_4": 3.77913e-08,
+        "j_integral_5": -2.06792e-08,
+        "j_integral_6": -9.76706e-08,
+        "j_integral_7": 1.25101e-08,
+        "j_integral_8": -1.71859e-08
+      },
+      "j_integral_max_abs": 1.71065e-06
+    }
+  },
+  "validation": {
+    "jscan_nosoc_minus_r2scan_scalar_energy_ev": 5.604057150776498e-06,
+    "jscan_soc_minus_r2scan_soc_energy_ev": -0.002748076269199373,
+    "jscan_soc_minus_jscan_nosoc_energy_ev": -0.004530124511802569,
+    "r2scan_soc_minus_r2scan_scalar_energy_ev": -0.0017764441854524193,
+    "r2scan_nspin4_nosoc_minus_scalar_energy_ev": 0.00018878807350120042
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan_fs.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan_fs.patch"
+  ],
+  "notes": "PW self-consistent checks use nspin=4, lspinorb=1, gamma_only=0, mixing_tau=0, scf_thr=1e-5. The corrected spin-current operator uses 1/(2i) in both terms and the nonmagnetic total-density approximation evaluates R2SCAN on total density and kinetic density with the J^2/(2n) correction. PW K-point gaps and valence splittings at 6x6x1 are reported separately in data/90 and scripts/90_parse_abacus_pw_kpoint_gap.py."
+}

@@ -1,0 +1,38 @@
+diff --git a/source/source_hamilt/module_xc/libxc_pot.cpp b/source/source_hamilt/module_xc/libxc_pot.cpp
+--- a/source/source_hamilt/module_xc/libxc_pot.cpp
++++ b/source/source_hamilt/module_xc/libxc_pot.cpp
+@@ -563,19 +563,31 @@ std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> XC_Functional
+     const double &omega, // volume of cell
+     const double tpiba,
+     const Charge *const chr,
+-    const int nspin,
++    const int nspin_in,
+     const double hybrid_alpha,
+     const double hse_omega)
+ {
+     ModuleBase::TITLE("XC_Functional_Libxc", "v_xc_meta");
+     ModuleBase::timer::start("XC_Functional_Libxc", "v_xc_meta");
+ 
++    // nspin=4 nonmagnetic SOC spinors: evaluate unpolarized meta-GGA on total
++    // charge density and total kinetic energy density; output only row 0.
++    const int nspin = (nspin_in == 4) ? 1 : nspin_in;
++
+     // output of the subroutine
+     double etxc = 0.0;
+     double vtxc = 0.0;
+-    ModuleBase::matrix v(nspin, nrxx);
+-    ModuleBase::matrix vofk(nspin, nrxx);
++    ModuleBase::matrix v(nspin_in, nrxx);
++    ModuleBase::matrix vofk(nspin_in, nrxx);
+     ModuleBase::matrix voflapl(nspin, nrxx);
++    for (int is = nspin; is < nspin_in; ++is)
++    {
++        for (int ir = 0; ir < nrxx; ++ir)
++        {
++            v(is, ir) = 0.0;
++            vofk(is, ir) = 0.0;
++        }
++    }
+ 
+     //----------------------------------------------------------
+     // xc_func_type is defined in Libxc package

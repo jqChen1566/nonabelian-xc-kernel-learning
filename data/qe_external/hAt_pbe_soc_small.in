@@ -1,0 +1,37 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'hat_pbe_soc_small'
+  pseudo_dir = 'work/pseudo'
+  outdir = 'work/qe_tmp/hat_pbe_soc_small'
+  verbosity = 'high'
+  tprnfor = .false.
+  tstress = .false.
+/
+&SYSTEM
+  ibrav = 1
+  celldm(1) = 30.2280
+  nat = 2
+  ntyp = 2
+  ecutwfc = 40.0
+  ecutrho = 320.0
+  occupations = 'fixed'
+  nbnd = 24
+  noncolin = .true.
+  lspinorb = .true.
+  nosym = .true.
+  input_dft = 'pbe'
+/
+&ELECTRONS
+  conv_thr = 1.0e-8
+  mixing_beta = 0.3
+  electron_maxstep = 150
+  diagonalization = 'david'
+/
+ATOMIC_SPECIES
+H 1.008 H.rel-pbe-kjpaw_psl.1.0.0.UPF
+At 209.987 At.rel-pbe-dn-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS bohr
+H 0.0 0.0 0.0
+At 0.0 0.0 3.2
+K_POINTS automatic
+1 1 1 0 0 0

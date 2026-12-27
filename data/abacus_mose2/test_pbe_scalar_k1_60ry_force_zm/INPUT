@@ -1,0 +1,30 @@
+INPUT_PARAMETERS
+
+suffix                  test_pbe_scalar_k1_60ry_force_zm
+pseudo_dir              work/pseudo
+orbital_dir             work/abacus_mose2/orb
+basis_type              lcao
+calculation             scf
+ecutwfc                 60
+nspin                   1
+lspinorb                0
+noncolin                0
+symmetry                -1
+dft_functional          PBE
+
+scf_thr                 1e-7
+scf_nmax                100
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             broyden
+mixing_beta             0.1
+mixing_ndim             8
+
+ks_solver               scalapack_gvx
+gamma_only              0
+init_wfc                atomic
+device                  cpu
+precision               double
+
+cal_force               1
+cal_stress              0

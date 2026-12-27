@@ -1,0 +1,691 @@
+                                                                                     
+                              ABACUS v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+    Start Time is Sun Dec 27 13:35:00 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.mose2_pw_jscan_soc_k4_80ry/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.mose2_pw_jscan_soc_k4_80ry/INPUT.info
+                               pseudo_dir = work/pseudo/
+                              orbital_dir = 
+                                    DRANK = 1
+                                    DSIZE = 16
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_pw
+ RUNNING WITH DEVICE  : CPU / AMD EPYC 7502 32-Core Processor (x2)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 2
+                  Lattice constant (Bohr) = 1
+              Lattice constant (Angstrom) = 0.529177
+
+ READING ATOM TYPE 1
+                               Atom label = Mo
+                      L=0, number of zeta = 1
+                      L=1, number of zeta = 1
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 1
+              Magnetization for this type = [ 0, 0, 0 ]
+
+ READING ATOM TYPE 2
+                               Atom label = Se
+                      L=0, number of zeta = 1
+                      L=1, number of zeta = 1
+                      L=2, number of zeta = 1
+            Number of atoms for this type = 2
+              Magnetization for this type = [ 0, 0, 0 ]
+
+ WARNING: nspin=4 but no initial magnetization is set in STRU; all atoms start from zero magnetic moment.
+          If a magnetic ground state is expected, set 'mag' explicitly in STRU for the magnetic atoms.
+          With noncolin=0 the x/y components of 'mag' are discarded, so a moment given purely along x/y also leaves a zero starting moment.
+
+                        TOTAL ATOM NUMBER = 3
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+   Mo     0.000000000000     0.000000000000     0.500000000000  0.0000
+   Se     0.333333333299     0.666666666701     0.582500000000  0.0000
+   Se     0.333333333299     0.666666666701     0.417500000000  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+   Mo                  0                  0                  0
+   Se                  0                  0                  0
+   Se                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 1263.63
+                        Cell volume (A^3) = 187.251
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+             +6.21342                  +0                  +0
+             -3.10671            +5.38098                  +0
+                   +0                  +0            +37.7945
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+            +0.160942          +0.0929199                  -0
+                   +0            +0.18584                  -0
+                   +0                  -0          +0.0264589
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Mo.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 1
+                        Valence electrons = 14
+                                     Lmax = 2
+                           Number of zeta = 6
+                     Number of projectors = 10
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = JSCAN
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Se.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 1
+                        Valence electrons = 16
+                                     Lmax = 2
+                           Number of zeta = 5
+                     Number of projectors = 10
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = JSCAN
+         Number of pseudo atomic orbitals = 56
+            Electron number of element Mo = 14
+      Total electron number of element Mo = 14
+            Electron number of element Se = 16
+      Total electron number of element Se = 32
+          Autoset the number of electrons = 46
+               Occupied electronic states = 46
+     Number of electronic states (NBANDS) = 66
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 6 for Mo: [Kr] 4d5 5s1
+ Warning: the number of valence electrons in pseudopotential > 6 for Se: [Ar] 3d10 4s2 4p4
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                  
+ Libxc v7.0.0
+	S. Lehtola, C. Steigemann, M. J.T. Oliveira, and M. A.L. Marques.,  SoftwareX 7, 1–5 (2018)
+ XC: Re-regularized SCAN exchange by Furness et al
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020)
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020)
+ XC: Re-regularized SCAN correlation by Furness et al
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020)
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020)
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 320
+            FFT grid for charge/potential = [ 36, 36, 216 ]
+           Number of FFT grids this proc. = 18144
+                Division for big FFT grid = [ 1, 1, 1 ]
+      FFT (big) grid for charge/potential = [ 36, 36, 216 ]
+     Number of FFT (big) grids this proc. = 18144
+                    Number of plane waves = 122165
+        Number of sticks on FFT x-y plane = 847
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1             53           7639
+        2             53           7639
+        3             53           7635
+        4             53           7637
+        5             53           7637
+        6             53           7637
+        7             53           7637
+        8             52           7610
+        9             53           7637
+       10             53           7637
+       11             53           7637
+       12             53           7635
+       13             53           7637
+       14             53           7637
+       15             53           7637
+       16             53           7637
+ --------------- SUM -------------------
+       16            847         122165
+
+                            Number of |g| = 2876
+                                  Max |g| = 8.10486
+                                  Min |g| = 0.0345364
+ DONE : SETUP UNITCELL Time : 0.276126 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 4
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 16
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0625
+       2  0.25000000  0.00000000  0.00000000  0.0625
+       3  0.50000000  0.00000000  0.00000000  0.0625
+       4  0.75000000  0.00000000  0.00000000  0.0625
+       5  0.00000000  0.25000000  0.00000000  0.0625
+       6  0.25000000  0.25000000  0.00000000  0.0625
+       7  0.50000000  0.25000000  0.00000000  0.0625
+       8  0.75000000  0.25000000  0.00000000  0.0625
+       9  0.00000000  0.50000000  0.00000000  0.0625
+      10  0.25000000  0.50000000  0.00000000  0.0625
+      11  0.50000000  0.50000000  0.00000000  0.0625
+      12  0.75000000  0.50000000  0.00000000  0.0625
+      13  0.00000000  0.75000000  0.00000000  0.0625
+      14  0.25000000  0.75000000  0.00000000  0.0625
+      15  0.50000000  0.75000000  0.00000000  0.0625
+      16  0.75000000  0.75000000  0.00000000  0.0625
+
+ Write K-point information to file: OUT.mose2_pw_jscan_soc_k4_80ry/KPT.info
+
+       Number of k-points in this process = 16
+       Minimum distributed k-point number = 16
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0625
+       2  0.04023549  0.02322997  0.00000000  0.0625
+       3  0.08047099  0.04645995  0.00000000  0.0625
+       4  0.12070648  0.06968992  0.00000000  0.0625
+       5  0.00000000  0.04645995  0.00000000  0.0625
+       6  0.04023549  0.06968992  0.00000000  0.0625
+       7  0.08047099  0.09291989  0.00000000  0.0625
+       8  0.12070648  0.11614987  0.00000000  0.0625
+       9  0.00000000  0.09291989  0.00000000  0.0625
+      10  0.04023549  0.11614987  0.00000000  0.0625
+      11  0.08047099  0.13937984  0.00000000  0.0625
+      12  0.12070648  0.16260981  0.00000000  0.0625
+      13  0.00000000  0.13937984  0.00000000  0.0625
+      14  0.04023549  0.16260981  0.00000000  0.0625
+      15  0.08047099  0.18583978  0.00000000  0.0625
+      16  0.12070648  0.20906976  0.00000000  0.0625
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.0625
+       2  0.25000000  0.00000000  0.00000000  0.0625
+       3  0.50000000  0.00000000  0.00000000  0.0625
+       4  0.75000000  0.00000000  0.00000000  0.0625
+       5  0.00000000  0.25000000  0.00000000  0.0625
+       6  0.25000000  0.25000000  0.00000000  0.0625
+       7  0.50000000  0.25000000  0.00000000  0.0625
+       8  0.75000000  0.25000000  0.00000000  0.0625
+       9  0.00000000  0.50000000  0.00000000  0.0625
+      10  0.25000000  0.50000000  0.00000000  0.0625
+      11  0.50000000  0.50000000  0.00000000  0.0625
+      12  0.75000000  0.50000000  0.00000000  0.0625
+      13  0.00000000  0.75000000  0.00000000  0.0625
+      14  0.25000000  0.75000000  0.00000000  0.0625
+      15  0.50000000  0.75000000  0.00000000  0.0625
+      16  0.75000000  0.75000000  0.00000000  0.0625
+
+ DONE : INIT K-POINTS Time : 0.277074 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = pulay
+                              mixing_beta = 0.05
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                          mixing_beta_mag = 0.2
+                           mixing_gg0_mag = 0
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 80
+              FFT grid for wave functions = [ 36, 36, 216 ]
+              Number of total plane waves = 24491
+        Number of sticks on FFT x-y plane = 295
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1             19           1537
+        2             18           1522
+        3             19           1535
+        4             18           1528
+        5             18           1530
+        6             18           1530
+        7             18           1530
+        8             18           1530
+        9             18           1530
+       10             18           1530
+       11             18           1530
+       12             19           1531
+       13             19           1531
+       14             19           1531
+       15             19           1535
+       16             19           1531
+ --------------- sum -------------------
+       16            295          24491
+ DONE : INIT PLANEWAVE Time : 0.294645 (SEC)
+
+                                 init_chg = atomic
+ DONE : LOCAL POTENTIAL Time : 0.782795 (SEC)
+
+
+ SETUP NONLOCAL PSEUDOPOTENTIALS IN PLANE WAVE BASIS
+ Mo non-local projectors:
+ projector 1 L=0
+ projector 2 L=0
+ projector 3 L=1
+ projector 4 L=1
+ projector 5 L=1
+ projector 6 L=1
+ projector 7 L=2
+ projector 8 L=2
+ projector 9 L=2
+ projector 10 L=2
+ Se non-local projectors:
+ projector 1 L=0
+ projector 2 L=0
+ projector 3 L=1
+ projector 4 L=1
+ projector 5 L=1
+ projector 6 L=1
+ projector 7 L=2
+ projector 8 L=2
+ projector 9 L=2
+ projector 10 L=2
+      TOTAL NUMBER OF NONLOCAL PROJECTORS = 102
+
+ Init Non-Local-Pseudopotential done.
+ DONE : NON-LOCAL POTENTIAL Time : 0.96535 (SEC)
+
+                                     npwx = 955
+
+ *** Memory Allocation Warning ***  Psi_PW 30.7764 MB
+
+ Using RANDOM starting wave functions for all 66 bands
+ DONE : INIT BASIS Time : 0.965566 (SEC)
+
+ ================================================================
+ SELF-CONSISTENT
+ ================================================================
+ DONE : INIT SCF Time : 11.0937 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 12.125
+ current threshold of diagonalizaiton is 0.01
+ Notice: Threshold on eigenvalues was too large.
+ hsover_error=0.46 > DRHO=0.45824
+ Origin diag ethr = 0.01
+ New diag ethr = 0.000996174
+ Average iterative diagonalization steps for k-points is 1.9375
+ current threshold of diagonalizaiton is 0.000996174
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 3.12462e-07 ]
+       Absolute magnetism (Bohr mag/cell) = 0.00252798
+               Electron density deviation = 0.457232
+                          Diago Threshold = 0.000996174
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -625.6189223318      -8511.9821203317     
+  E_Harris       -633.6773035976      -8621.6220222039     
+  E_Fermi        0.0954102990         1.2981237141         
+  E_gap(k)       0.1553322382         2.1134035224         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 7
+ current threshold of diagonalizaiton is 0.000993982
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 9.58754e-07 ]
+       Absolute magnetism (Bohr mag/cell) = 0.00131009
+               Electron density deviation = 0.254278
+                          Diago Threshold = 0.000993982
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.1231927275      -8586.8715610459     
+  E_Harris       -630.6622405875      -8580.5999854370     
+  E_Fermi        0.0803155517         1.0927491413         
+  E_gap(k)       0.1596815008         2.1725782759         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 2
+ current threshold of diagonalizaiton is 0.000552777
+          Total magnetism (Bohr mag/cell) = [ 0, 0, -1.06374e-06 ]
+       Absolute magnetism (Bohr mag/cell) = 0.000589444
+               Electron density deviation = 0.067628
+                          Diago Threshold = 0.000552777
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.1232644966      -8586.8725375154     
+  E_Harris       -625.0699524237      -8504.5130015512     
+  E_Fermi        0.0342142046         0.4655081357         
+  E_gap(k)       0.1582939327         2.1536994434         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 3.875
+ current threshold of diagonalizaiton is 0.000147017
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 4.92578e-07 ]
+       Absolute magnetism (Bohr mag/cell) = 0.00026402
+               Electron density deviation = 0.0383743
+                          Diago Threshold = 0.000147017
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.1098703557      -8586.6903008792     
+  E_Harris       -624.4898734442      -8496.6206221397     
+  E_Fermi        0.0384867021         0.5236384458         
+  E_gap(k)       0.1544572662         2.1014989175         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 6.5625
+ current threshold of diagonalizaiton is 8.34224e-05
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 2.82958e-07 ]
+       Absolute magnetism (Bohr mag/cell) = 0.000160048
+               Electron density deviation = 0.0050548
+                          Diago Threshold = 8.34224e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0701372763      -8586.1497045998     
+  E_Harris       -631.0540139637      -8585.9303356781     
+  E_Fermi        0.0772777531         1.0514177707         
+  E_gap(k)       0.1644242318         2.2371064419         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 9.3125
+ current threshold of diagonalizaiton is 1.09887e-05
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 2.17936e-08 ]
+       Absolute magnetism (Bohr mag/cell) = 5.5093e-05
+               Electron density deviation = 0.0105868
+                          Diago Threshold = 1.09887e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0967350344      -8586.5115856638     
+  E_Harris       -629.5196063562      -8565.0536491614     
+  E_Fermi        0.0381916781         0.5196244379         
+  E_gap(k)       0.1623510632         2.2088995359         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 6.875
+ current threshold of diagonalizaiton is 1.09887e-05
+          Total magnetism (Bohr mag/cell) = [ 0, 0, -5.80469e-09 ]
+       Absolute magnetism (Bohr mag/cell) = 1.6091e-05
+               Electron density deviation = 0.000958264
+                          Diago Threshold = 1.09887e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0721341093      -8586.1768729069     
+  E_Harris       -631.7550332637      -8595.4681925653     
+  E_Fermi        0.1069804446         1.4555436205         
+  E_gap(k)       0.1644820442         2.2378930197         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 4.3125
+ current threshold of diagonalizaiton is 2.08318e-06
+          Total magnetism (Bohr mag/cell) = [ 0, 0, -9.28927e-10 ]
+       Absolute magnetism (Bohr mag/cell) = 8.04928e-06
+               Electron density deviation = 0.000347685
+                          Diago Threshold = 2.08318e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0882668021      -8586.3963694528     
+  E_Harris       -631.4815934921      -8591.7478536118     
+  E_Fermi        0.1045102354         1.4219347003         
+  E_gap(k)       0.1644414680         2.2373409517         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 3.0625
+ current threshold of diagonalizaiton is 7.55837e-07
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 4.84244e-09 ]
+       Absolute magnetism (Bohr mag/cell) = 5.00847e-06
+               Electron density deviation = 0.000759789
+                          Diago Threshold = 7.55837e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0850921921      -8586.3531766674     
+  E_Harris       -631.7845448879      -8595.8697188116     
+  E_Fermi        0.1052762260         1.4323565371         
+  E_gap(k)       0.1648671651         2.2431328582         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Average iterative diagonalization steps for k-points is 5.4375
+ current threshold of diagonalizaiton is 7.55837e-07
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 5.79669e-10 ]
+       Absolute magnetism (Bohr mag/cell) = 3.17735e-06
+ Write Charge density restart file to file: OUT.mose2_pw_jscan_soc_k4_80ry/mose2_pw_jscan_soc_k4_80ry-CHARGE-DENSITY.restart
+ Write Kinetic energy density restart file to file: OUT.mose2_pw_jscan_soc_k4_80ry/mose2_pw_jscan_soc_k4_80ry-TAU-DENSITY.restart
+               Electron density deviation = 3.45758e-06
+                          Diago Threshold = 7.55837e-07
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -631.0863343980      -8586.3700777468     
+  E_KS(sigma->0) -631.0863343980      -8586.3700777468     
+  E_Harris       -631.0336400638      -8585.6531345482     
+  E_band         -101.0866985620      -1375.3550924519     
+  E_one_elec     -3070.8403949082     -41780.9270193219    
+  E_Hartree      1531.2123813462      20833.2132344579     
+  E_xc           -123.2077754429      -1676.3277839285     
+  E_Ewald        1031.7494546069      14037.6714910458     
+  E_entropy(-TS) -0.0000000000        -0.0000000000        
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -3234.6123697424     -44009.1590497795    
+  E_exx          0.0000000000         0.0000000000         
+  E_Fermi        0.1048380489         1.4263948327         
+  E_gap(k)       0.1642656507         2.2349488357         
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -8586.3700777 eV
+ #FERMI ENERGY# 1.4263948327 eV
+ Write Eigenvalues and occupations to file: OUT.mose2_pw_jscan_soc_k4_80ry/eig_occ.txt
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -8586.3700777468 eV
+ --------------------------------------------
+
+
+
+ TIME STATISTICS
+---------------------------------------------------------------------
+    CLASS_NAME            NAME         TIME/s  CALLS   AVG/s  PER/%  
+---------------------------------------------------------------------
+                   total               990.62 15       66.04  100.00 
+ Driver            atomic_world        990.62 1        990.62 100.00 
+ Relax_Driver      relax_driver        989.65 1        989.65 99.90  
+ ESolver_KS        runner              989.65 1        989.65 99.90  
+ ESolver_KS_PW     before_scf          10.13  1        10.13  1.02   
+ ESolver_KS        scf_loop            979.25 1        979.25 98.85  
+ ESolver_KS_PW     hamilt2rho_single   978.69 11       88.97  98.80  
+ HSolverPW         solve               978.69 11       88.97  98.80  
+ HSolverPW         solve_psik          917.85 176      5.22   92.65  
+ Diago_DavSubspace diag_once           912.97 176      5.19   92.16  
+ Diago_DavSubspace first               273.88 176      1.56   27.65  
+ Operator          hPsi                878.25 1176     0.75   88.66  
+ Operator          veff_pw             90.03  1176     0.08   9.09   
+ PW_Basis_K        recip2real          499.50 943076   0.00   50.42  
+ PW_Basis_K        gathers_zero_mpi    25.76  943076   0.00   2.60   
+ PW_Basis_K        real2recip          375.00 589472   0.00   37.86  
+ PW_Basis_K        gatherp_copy_unpack 15.22  589472   0.00   1.54   
+ Operator          MetaPW              781.55 1176     0.66   78.89  
+ Diago_DavSubspace cal_elem            10.86  1176     0.01   1.10   
+ Diago_DavSubspace diag_zhegvx         12.92  1176     0.01   1.30   
+ Diago_DavSubspace cal_grad            615.19 1000     0.62   62.10  
+ ElecStatePW       psiToRho            60.46  11       5.50   6.10   
+---------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total           1183
+                        Psi_PW          512.7
+              DAV::psi_in_iter          128.2
+                     DAV::hpsi          128.2
+                     DAV::spsi          128.2
+                      VNL::vkb          24.76
+                      Chg::j_r          19.22
+                 Chg::j_r_save          19.22
+                       Pot::vj          19.22
+                Pot::vj_smooth          19.22
+                      DAV::hcc          17.02
+                      DAV::scc          17.02
+                      DAV::vcc          17.02
+                      Chg::rho          8.543
+                 Chg::rho_save          8.543
+                     Pot::veff          8.543
+              Pot::veff_smooth          8.543
+                     Pot::vofk          8.543
+              Pot::vofk_smooth          8.543
+                  PW_B_K::gcar          5.826
+                      VNL::tab          5.264
+              Veff<PW>::porter          4.271
+             Veff<PW>::porter1          4.271
+              Meta<PW>::porter          4.271
+                Meta<PW>::jbuf          4.271
+                 ElecSPW::wfcr          4.271
+               ElecSPW::wfcr_a          4.271
+              ElecSPW::wfcr_j0          4.271
+              ElecSPW::wfcr_j1          4.271
+                  SF::strucFac          3.728
+                     Chg::rhog          3.728
+                Chg::rhog_save          3.728
+                    Chg::kin_r          3.728
+               Chg::kin_r_save          3.728
+                Nonlocal::becp          3.287
+                  Nonlocal::ps          3.287
+                   VNL::tab_at          3.158
+                 Chg::rho_core          2.136
+                 Pot::veff_fix          2.136
+                   PW_B_K::gk2          1.942
+             YlmReal::Ylm_Real          1.092
+ -------------   < 1.0 MB has been ignored ----------------
+ ----------------------------------------------------------
+
+ Start  Time  : Sun Dec 27 13:35:00 2026
+ Finish Time  : Sun Dec 27 13:51:30 2026
+ Total  Time  : 0 h 16 mins 30 secs 

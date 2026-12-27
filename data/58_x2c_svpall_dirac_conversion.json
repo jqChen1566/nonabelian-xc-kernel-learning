@@ -1,0 +1,155 @@
+{
+  "basis": "x2c-SVPall",
+  "format": "DIRAC explicit large basis",
+  "molecules": {
+    "HI": {
+      "contracted": {
+        "H": {
+          "Z": 1,
+          "lmax": 1,
+          "shells": {
+            "S": {
+              "nprim": 4,
+              "ncont": 2
+            },
+            "P": {
+              "nprim": 1,
+              "ncont": 1
+            }
+          }
+        },
+        "I": {
+          "Z": 53,
+          "lmax": 2,
+          "shells": {
+            "S": {
+              "nprim": 18,
+              "ncont": 6
+            },
+            "P": {
+              "nprim": 14,
+              "ncont": 5
+            },
+            "D": {
+              "nprim": 9,
+              "ncont": 3
+            }
+          }
+        }
+      },
+      "uncontracted": {
+        "H": {
+          "Z": 1,
+          "lmax": 1,
+          "shells": {
+            "S": {
+              "nprim": 4,
+              "ncont": 4
+            },
+            "P": {
+              "nprim": 1,
+              "ncont": 1
+            }
+          }
+        },
+        "I": {
+          "Z": 53,
+          "lmax": 2,
+          "shells": {
+            "S": {
+              "nprim": 18,
+              "ncont": 18
+            },
+            "P": {
+              "nprim": 14,
+              "ncont": 14
+            },
+            "D": {
+              "nprim": 9,
+              "ncont": 9
+            }
+          }
+        }
+      }
+    },
+    "HAt": {
+      "contracted": {
+        "H": {
+          "Z": 1,
+          "lmax": 1,
+          "shells": {
+            "S": {
+              "nprim": 4,
+              "ncont": 2
+            },
+            "P": {
+              "nprim": 1,
+              "ncont": 1
+            }
+          }
+        },
+        "At": {
+          "Z": 85,
+          "lmax": 3,
+          "shells": {
+            "S": {
+              "nprim": 23,
+              "ncont": 7
+            },
+            "P": {
+              "nprim": 19,
+              "ncont": 7
+            },
+            "D": {
+              "nprim": 12,
+              "ncont": 4
+            },
+            "F": {
+              "nprim": 6,
+              "ncont": 2
+            }
+          }
+        }
+      },
+      "uncontracted": {
+        "H": {
+          "Z": 1,
+          "lmax": 1,
+          "shells": {
+            "S": {
+              "nprim": 4,
+              "ncont": 4
+            },
+            "P": {
+              "nprim": 1,
+              "ncont": 1
+            }
+          }
+        },
+        "At": {
+          "Z": 85,
+          "lmax": 3,
+          "shells": {
+            "S": {
+              "nprim": 23,
+              "ncont": 23
+            },
+            "P": {
+              "nprim": 19,
+              "ncont": 19
+            },
+            "D": {
+              "nprim": 12,
+              "ncont": 12
+            },
+            "F": {
+              "nprim": 6,
+              "ncont": 6
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "DIRAC decontracts only the small component by default; contracted large x2c-SVPall with automatically decontracted small component gave spurious collapsed SCF for At. Use the uncontracted explicit basis (large and small uncontracted) for 4c Dirac-Coulomb."
+}

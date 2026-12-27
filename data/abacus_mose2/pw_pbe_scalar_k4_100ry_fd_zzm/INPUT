@@ -1,0 +1,30 @@
+INPUT_PARAMETERS
+
+suffix                  pw_pbe_scalar_k4_100ry_fd_zzm
+pseudo_dir              work/pseudo
+basis_type              pw
+calculation             scf
+ecutwfc                 100
+ecutrho                 400
+nspin                   1
+lspinorb                0
+noncolin                0
+symmetry                -1
+dft_functional          PBE
+
+scf_thr                 1e-8
+scf_nmax                100
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             pulay
+mixing_beta             0.05
+mixing_ndim             8
+mixing_tau              0
+
+ks_solver               dav_subspace
+init_wfc                random
+pw_seed                 1
+device                  cpu
+precision               double
+cal_force               0
+cal_stress              0

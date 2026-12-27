@@ -1,0 +1,103 @@
+diff --git a/source/source_estate/elecstate_pw.cpp b/source/source_estate/elecstate_pw.cpp
+--- a/source/source_estate/elecstate_pw.cpp
++++ b/source/source_estate/elecstate_pw.cpp
+@@ -272,6 +272,31 @@ void ElecStatePW<T, Device>::rhoBandK(const psi::Psi<T, Device>& psi)
+                               this->rho,
+                               this->wfcr,
+                               this->wfcr_another_spin);
++
++            // kinetic energy density: sum both spinor components
++            if (XC_Functional::get_ked_flag())
++            {
++                for (int ipol = 0; ipol < 2; ++ipol)
++                {
++                    const T* wfc_ptr = &psi(ibnd, ipol * npwx);
++                    for (int j = 0; j < 3; j++)
++                    {
++                        setmem_complex_op()(this->wfcr, 0, this->basis->nmaxgr);
++                        meta_op()(this->ctx,
++                                  ik,
++                                  j,
++                                  npwx,
++                                  this->basis->npwk_max,
++                                  static_cast<Real>(ucell->tpiba),
++                                  this->basis->template get_gcar_data<Real>(),
++                                  this->basis->template get_kvec_c_data<Real>(),
++                                  wfc_ptr,
++                                  this->wfcr);
++                        this->basis->recip_to_real(this->ctx, this->wfcr, this->wfcr, ik);
++                        elecstate_pw_op()(this->ctx, 0, this->basis->nrxx, this->charge->nrxx, w1, this->kin_r, this->wfcr);
++                    }
++                }
++            }
+         }
+     }
+     else
+diff --git a/source/source_estate/elecstate_pw_cal_tau.cpp b/source/source_estate/elecstate_pw_cal_tau.cpp
+--- a/source/source_estate/elecstate_pw_cal_tau.cpp
++++ b/source/source_estate/elecstate_pw_cal_tau.cpp
+@@ -16,7 +16,8 @@ void ElecStatePW<T, Device>::cal_tau(const psi::Psi<T, Device>& psi)
+     for (int ik = 0; ik < psi.get_nk(); ++ik)
+     {
+         psi.fix_k(ik);
+-        int npw = psi.get_current_ngk();
++        const int npol = psi.get_npol();
++        const int npw = psi.get_current_ngk() / npol;
+         int current_spin = 0;
+         if (PARAM.inp.nspin == 2)
+         {
+@@ -25,32 +26,34 @@ void ElecStatePW<T, Device>::cal_tau(const psi::Psi<T, Device>& psi)
+         int nbands = psi.get_nbands();
+         for (int ibnd = 0; ibnd < nbands; ibnd++)
+         {
+-            this->basis->recip_to_real(this->ctx, &psi(ibnd,0), this->wfcr, ik);
+-
+             const Real w1 = static_cast<Real>(this->wg(ik, ibnd) / ucell->omega);
+ 
+-            // kinetic energy density
+-            for (int j = 0; j < 3; j++)
++            // kinetic energy density: sum both spinor components for npol=2
++            for (int ipol = 0; ipol < npol; ++ipol)
+             {
+-                // Taoni fix 20261205: Clear wfcr using its allocated size.
+-                // charge->nrxx can exceed this size on a double grid.
+-                setmem_complex_op()(this->wfcr, 0, this->basis->nmaxgr);
++                const T* wfc_ptr = &psi(ibnd, ipol * npw);
++                for (int j = 0; j < 3; j++)
++                {
++                    // Taoni fix 20261205: Clear wfcr using its allocated size.
++                    // charge->nrxx can exceed this size on a double grid.
++                    setmem_complex_op()(this->wfcr, 0, this->basis->nmaxgr);
+ 
+-                meta_op()(this->ctx,
+-                            ik,
+-                            j,
+-                            npw,
+-                            this->basis->npwk_max,
+-                            static_cast<Real>(ucell->tpiba),
+-                            this->basis->template get_gcar_data<Real>(),
+-                            this->basis->template get_kvec_c_data<Real>(),
+-                            &psi(ibnd, 0),
+-                            this->wfcr);
++                    meta_op()(this->ctx,
++                                ik,
++                                j,
++                                npw,
++                                this->basis->npwk_max,
++                                static_cast<Real>(ucell->tpiba),
++                                this->basis->template get_gcar_data<Real>(),
++                                this->basis->template get_kvec_c_data<Real>(),
++                                wfc_ptr,
++                                this->wfcr);
+ 
+-                this->basis->recip_to_real(this->ctx, this->wfcr, this->wfcr, ik);
++                    this->basis->recip_to_real(this->ctx, this->wfcr, this->wfcr, ik);
+ 
+-                // Derivatives use the smooth grid; kin_r retains the dense-grid spin stride.
+-                elecstate_pw_op()(this->ctx, current_spin, this->basis->nrxx, this->charge->nrxx, w1, this->kin_r, this->wfcr);
++                    // Derivatives use the smooth grid; kin_r retains the dense-grid spin stride.
++                    elecstate_pw_op()(this->ctx, current_spin, this->basis->nrxx, this->charge->nrxx, w1, this->kin_r, this->wfcr);
++                }
+             }
+         }
+     }

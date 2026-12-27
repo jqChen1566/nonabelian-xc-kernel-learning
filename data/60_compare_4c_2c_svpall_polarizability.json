@@ -1,0 +1,103 @@
+{
+  "program": "DIRAC 4c Dirac-Coulomb HF vs PySCF 2c X2C-GHF, x2c-SVPall",
+  "basis": "x2c-SVPall",
+  "unit": "Bohr",
+  "molecules": {
+    "HI": {
+      "dirac_4c_uncontracted": {
+        "output": "data\\dirac_external\\HI_4c_pol_uncont_HI_x2c_svpall_uncontracted.out",
+        "total_energy_ha": -7115.9797036568425,
+        "polarizability_au": {
+          "xx": 19.49503835,
+          "yy": 19.49503835,
+          "zz": 27.96386834,
+          "average": 22.31798168
+        }
+      },
+      "pyscf_2c_uncontracted": {
+        "nao_spatial": 112,
+        "n_spin_orbitals": 224,
+        "energy_ha": -7114.237087691212,
+        "polarizability_au": {
+          "xx": 19.495886979817946,
+          "zz": 27.982110847694962,
+          "average": 22.324628268846908
+        },
+        "base_time_s": 4.381260395050049,
+        "response_time_s": 7.462367057800293
+      },
+      "pyscf_2c_uncontracted_vs_dirac_4c_uncontracted_rel_diff": {
+        "xx": 4.3530553913727906e-05,
+        "zz": 0.0006523599479570647,
+        "average": 0.000297813168870248
+      },
+      "pyscf_2c_contracted": {
+        "energy_ha": -7111.676777802743,
+        "polarizability_au": {
+          "xx": 19.12315991895127,
+          "zz": 27.718364973636078,
+          "average": 21.988228270440583
+        }
+      },
+      "dirac_4c_contracted_invalid": {
+        "output": "data\\dirac_external\\HI_4c_pol_contracted_invalid.out",
+        "total_energy_ha": -7192.077705150902,
+        "polarizability_au": {
+          "xx": 19.3559239,
+          "yy": 19.3559239,
+          "zz": 27.86407836,
+          "average": 22.19197539
+        },
+        "note": "Contracted large x2c-SVPAll with DIRAC default decontracted small component; explicit S contraction of At/HI produced spurious deep SCF states. Not a valid 4c reference."
+      }
+    },
+    "HAt": {
+      "dirac_4c_uncontracted": {
+        "output": "data\\dirac_external\\HAt_4c_pol_uncont_HAt_x2c_svpall_uncontracted.out",
+        "total_energy_ha": -22911.900563899526,
+        "polarizability_au": {
+          "xx": 21.85397678,
+          "yy": 21.85397678,
+          "zz": 34.88444417,
+          "average": 26.19746591
+        }
+      },
+      "pyscf_2c_uncontracted": {
+        "nao_spatial": 189,
+        "n_spin_orbitals": 378,
+        "energy_ha": -22906.02759944534,
+        "polarizability_au": {
+          "xx": 21.859598387351454,
+          "zz": 34.955166240747445,
+          "average": 26.224787688766785
+        },
+        "base_time_s": 40.80621075630188,
+        "response_time_s": 62.60375785827637
+      },
+      "pyscf_2c_uncontracted_vs_dirac_4c_uncontracted_rel_diff": {
+        "xx": 0.0002572349832731046,
+        "zz": 0.0020273239958417664,
+        "average": 0.0010429168554183554
+      },
+      "pyscf_2c_contracted": {
+        "energy_ha": -22854.835649554752,
+        "polarizability_au": {
+          "xx": 21.022231215636534,
+          "zz": 34.09336638467751,
+          "average": 25.379276272576234
+        }
+      },
+      "dirac_4c_contracted_invalid": {
+        "output": "data\\dirac_external\\HAt_4c_pol_contracted_invalid.out",
+        "total_energy_ha": -27213.722761293917,
+        "polarizability_au": {
+          "xx": 23.74823464,
+          "yy": 23.74823464,
+          "zz": 34.78817316,
+          "average": 27.42821414
+        },
+        "note": "Contracted large x2c-SVPAll with DIRAC default decontracted small component; explicit S contraction of At/HI produced spurious deep SCF states. Not a valid 4c reference."
+      }
+    }
+  }
+}

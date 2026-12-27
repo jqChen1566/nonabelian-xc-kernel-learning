@@ -1,0 +1,67 @@
+[
+  {
+    "bond_bohr": 2.4,
+    "basis": "x2c-svpall",
+    "xc": "R2SCAN",
+    "scalar_gap_eV": 8.194942196521579,
+    "soc_gap_eV": 7.287429340300165,
+    "shift_signed_eV": -0.9075128562214134,
+    "shift_abs_eV": 0.9075128562214134,
+    "scalar_energy_ha": -22878.28007264666,
+    "soc_energy_ha": -22861.143872372097,
+    "scalar_time_s": 6.012995481491089,
+    "soc_time_s": 15.26505422592163
+  },
+  {
+    "bond_bohr": 2.8,
+    "basis": "x2c-svpall",
+    "xc": "R2SCAN",
+    "scalar_gap_eV": 6.654041143181489,
+    "soc_gap_eV": 5.835651993879593,
+    "shift_signed_eV": -0.818389149301896,
+    "shift_abs_eV": 0.818389149301896,
+    "scalar_energy_ha": -22878.376986945153,
+    "soc_energy_ha": -22861.245382113604,
+    "scalar_time_s": 10.536839246749878,
+    "soc_time_s": 16.843228340148926
+  },
+  {
+    "bond_bohr": 3.0,
+    "basis": "x2c-svpall",
+    "xc": "R2SCAN",
+    "scalar_gap_eV": 5.893145942184512,
+    "soc_gap_eV": 5.130884480764265,
+    "shift_signed_eV": -0.7622614614202474,
+    "shift_abs_eV": 0.7622614614202474,
+    "scalar_energy_ha": -22878.39357695749,
+    "soc_energy_ha": -22861.26413397751,
+    "scalar_time_s": 9.787346601486206,
+    "soc_time_s": 15.62365198135376
+  },
+  {
+    "bond_bohr": 3.2,
+    "basis": "x2c-svpall",
+    "xc": "R2SCAN",
+    "scalar_gap_eV": 5.167682387414421,
+    "soc_gap_eV": 4.467018014128452,
+    "shift_signed_eV": -0.700664373285969,
+    "shift_abs_eV": 0.700664373285969,
+    "scalar_energy_ha": -22878.398535997243,
+    "soc_energy_ha": -22861.270992268932,
+    "scalar_time_s": 12.353564500808716,
+    "soc_time_s": 20.12215256690979
+  },
+  {
+    "bond_bohr": 3.6,
+    "basis": "x2c-svpall",
+    "xc": "R2SCAN",
+    "scalar_gap_eV": 3.879091531613488,
+    "soc_gap_eV": 3.3124327088446592,
+    "shift_signed_eV": -0.566658822768829,
+    "shift_abs_eV": 0.566658822768829,
+    "scalar_energy_ha": -22878.388960788627,
+    "soc_energy_ha": -22861.26485944555,
+    "scalar_time_s": 13.91655969619751,
+    "soc_time_s": 21.167648792266846
+  }
+]

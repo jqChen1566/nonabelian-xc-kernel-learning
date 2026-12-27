@@ -1,0 +1,11 @@
+INTGRL
+HAt 4c r=3.2 bohr
+
+C   2              A
+        1.    1
+H      0.0000000000        0.0000000000        0.0000000000
+LARGE BASIS dyall.ae2z
+       85.    1
+At     0.0000000000        0.0000000000        1.6930200000
+LARGE BASIS dyall.ae2z
+FINISH

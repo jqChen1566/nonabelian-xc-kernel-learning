@@ -1,0 +1,11 @@
+j2_integral 0.00742904
+min_tau_eff 4.02623e-05
+j_integral_0 9.23264e-11
+j_integral_1 -2.11003e-09
+j_integral_2 -1.31245e-09
+j_integral_3 2.18475e-09
+j_integral_4 -3.36278e-11
+j_integral_5 -5.39679e-11
+j_integral_6 -6.6905e-11
+j_integral_7 -1.15977e-10
+j_integral_8 -1.1003e-11

@@ -1,0 +1,24 @@
+{
+  "mol": "HI",
+  "basis": "x2c-svpall",
+  "unit": "Bohr",
+  "jscan": true,
+  "nrand": 1,
+  "base_V_diff": 9.095310613365917e-15,
+  "kernel_init_s": 1798250285.9149241,
+  "results": [
+    {
+      "trial": 0,
+      "rel_V": 8.562025503473274e-07,
+      "rel_proj": 2.4630960871332487e-07,
+      "time_analytic_s": 5.609164476394653,
+      "time_fd_s": 6.913909912109375,
+      "diag": {
+        "hermiticity_before_sym": 3.698898772846097e-18,
+        "dn_integral": 1.2146218067790593e-09,
+        "dtau_integral": -0.10226157636511127,
+        "dJ_norm": 122444.50646051062
+      }
+    }
+  ]
+}

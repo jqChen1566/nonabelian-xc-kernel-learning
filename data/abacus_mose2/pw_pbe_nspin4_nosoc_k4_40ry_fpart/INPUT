@@ -1,0 +1,32 @@
+INPUT_PARAMETERS
+
+suffix                  mose2_pw_pbe_nspin4_nosoc_k4_40ry_fpart
+pseudo_dir              work/pseudo
+basis_type              pw
+calculation             scf
+ecutwfc                 40
+ecutrho                 160
+nspin                   4
+lspinorb                0
+noncolin                0
+symmetry                -1
+dft_functional          PBE
+
+scf_thr                 1e-7
+scf_nmax                80
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             pulay
+mixing_beta             0.05
+mixing_ndim             8
+mixing_tau              0
+
+ks_solver               dav_subspace
+init_wfc                random
+pw_seed                 1
+device                  cpu
+precision               double
+cal_force               1
+cal_stress              1
+test_stress             0
+test_force              1

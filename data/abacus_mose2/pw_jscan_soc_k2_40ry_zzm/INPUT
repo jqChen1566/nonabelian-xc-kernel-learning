@@ -1,0 +1,31 @@
+INPUT_PARAMETERS
+
+suffix                  mose2_pw_jscan_soc_k2_40ry_zzm
+pseudo_dir              work/pseudo
+basis_type              pw
+calculation             scf
+ecutwfc                 40
+ecutrho                 160
+nspin                   4
+lspinorb                1
+noncolin                0
+symmetry                -1
+dft_functional          JSCAN
+
+scf_thr                 1e-10
+scf_nmax                100
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             pulay
+mixing_beta             0.05
+mixing_ndim             8
+mixing_tau              0
+
+ks_solver               dav_subspace
+init_wfc                random
+pw_seed                 1
+device                  cpu
+precision               double
+cal_force               1
+cal_stress              1
+test_stress             0

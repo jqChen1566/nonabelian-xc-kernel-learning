@@ -1,0 +1,24 @@
+{
+  "mol": "H2",
+  "basis": "sto-3g",
+  "unit": "Angstrom",
+  "jscan": true,
+  "nrand": 1,
+  "base_V_diff": 1.594436429147036e-16,
+  "kernel_init_s": 1798251300.8890595,
+  "results": [
+    {
+      "trial": 0,
+      "rel_V": 3.2108269807577747e-09,
+      "rel_proj": 3.1153833892581216e-09,
+      "time_analytic_s": 0.051760196685791016,
+      "time_fd_s": 0.07292938232421875,
+      "diag": {
+        "hermiticity_before_sym": 4.043755142526731e-19,
+        "dn_integral": 1.6653345369377348e-16,
+        "dtau_integral": 1.0139358797012221e-10,
+        "dJ_norm": 2.6317125949167006
+      }
+    }
+  ]
+}

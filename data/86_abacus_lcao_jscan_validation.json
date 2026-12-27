@@ -1,0 +1,140 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with PW JSCAN and LCAO JSCAN patches",
+  "system": "2H-MoSe2 monolayer, a=3.288 Angstrom, c=20 Angstrom, z_Se=1.65 Angstrom",
+  "basis_type": "lcao",
+  "k_meshes": [
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      6,
+      6,
+      1
+    ]
+  ],
+  "ecutwfc_ry": [
+    100.0,
+    120.0
+  ],
+  "cases": {
+    "r2scan_nspin4_nosoc_k2": {
+      "energy_ev": -8584.82615329428,
+      "scf_iterations": 13,
+      "converged": true
+    },
+    "r2scan_soc_k2": {
+      "energy_ev": -8584.668728120094,
+      "scf_iterations": 13,
+      "converged": true
+    },
+    "jscan_nosoc_k2": {
+      "energy_ev": -8584.826153294332,
+      "scf_iterations": 13,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 3.96433e-31,
+        "min_tau_eff": 7.59391e-07,
+        "j_integral_0": -5.4316e-21,
+        "j_integral_1": -1.44845e-20,
+        "j_integral_2": -1.01385e-21,
+        "j_integral_3": -3.13452e-16,
+        "j_integral_4": -4.97379e-16,
+        "j_integral_5": -2.68858e-17,
+        "j_integral_6": 5.31997e-20,
+        "j_integral_7": -2.96272e-20,
+        "j_integral_8": 1.07011e-21
+      },
+      "j_integral_max_abs": 4.97379e-16
+    },
+    "jscan_soc_k2": {
+      "energy_ev": -8584.670055571714,
+      "scf_iterations": 13,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00230758,
+        "min_tau_eff": 7.63071e-07,
+        "j_integral_0": 2.82849e-16,
+        "j_integral_1": -4.47431e-16,
+        "j_integral_2": 1.71096e-13,
+        "j_integral_3": 4.44545e-16,
+        "j_integral_4": -2.19862e-16,
+        "j_integral_5": 2.74319e-13,
+        "j_integral_6": 8.48085e-13,
+        "j_integral_7": 1.66684e-12,
+        "j_integral_8": -1.47784e-16
+      },
+      "j_integral_max_abs": 1.66684e-12
+    },
+    "r2scan_soc_k6": {
+      "energy_ev": -8585.48068414309,
+      "scf_iterations": 11,
+      "converged": true
+    },
+    "jscan_soc_k6": {
+      "energy_ev": -8585.482479931909,
+      "scf_iterations": 11,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00302535,
+        "min_tau_eff": 7.2753e-07,
+        "j_integral_0": -6.92008e-17,
+        "j_integral_1": 1.27013e-16,
+        "j_integral_2": 8.37386e-14,
+        "j_integral_3": 8.77543e-16,
+        "j_integral_4": -1.34357e-17,
+        "j_integral_5": 2.06261e-13,
+        "j_integral_6": -7.83104e-15,
+        "j_integral_7": -1.20024e-13,
+        "j_integral_8": 1.61467e-16
+      },
+      "j_integral_max_abs": 2.06261e-13
+    },
+    "r2scan_soc_k2_120ry": {
+      "energy_ev": -8584.458366987608,
+      "scf_iterations": 13,
+      "converged": true
+    },
+    "jscan_soc_k2_120ry": {
+      "energy_ev": -8584.459694404486,
+      "scf_iterations": 13,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00230755,
+        "min_tau_eff": 7.65151e-07,
+        "j_integral_0": -5.64709e-16,
+        "j_integral_1": -1.01354e-17,
+        "j_integral_2": 1.59635e-13,
+        "j_integral_3": 5.96575e-17,
+        "j_integral_4": -2.46209e-17,
+        "j_integral_5": 2.6587e-13,
+        "j_integral_6": 9.34858e-13,
+        "j_integral_7": 1.73523e-12,
+        "j_integral_8": 5.77856e-16
+      },
+      "j_integral_max_abs": 1.73523e-12
+    }
+  },
+  "validation": {
+    "jscan_nosoc_k2_minus_r2scan_nosoc_k2_energy_ev": -5.275069270282984e-11,
+    "jscan_soc_k2_minus_r2scan_soc_k2_energy_ev": -0.0013274516204546671,
+    "jscan_soc_k2_minus_jscan_nosoc_k2_energy_ev": 0.15609772261814214,
+    "r2scan_soc_k2_minus_r2scan_nosoc_k2_energy_ev": 0.15742517418584612,
+    "jscan_soc_k6_minus_r2scan_soc_k6_energy_ev": -0.001795788819435984,
+    "jscan_soc_k6_minus_jscan_soc_k2_energy_ev": -0.8124243601941998,
+    "r2scan_soc_k6_minus_r2scan_soc_k2_energy_ev": -0.8119560229952185,
+    "jscan_soc_k2_120ry_minus_r2scan_soc_k2_120ry_energy_ev": -0.0013274168777570594,
+    "jscan_soc_k2_120ry_minus_jscan_soc_k2_energy_ev": 0.21036116722825682,
+    "r2scan_soc_k2_120ry_minus_r2scan_soc_k2_energy_ev": 0.2103611324855592,
+    "jscan_soc_shift_k2_to_k6_ev": -0.00046833719898131676,
+    "jscan_soc_shift_100ry_to_120ry_ev": 3.474269760772586e-08
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan.patch"
+  ],
+  "notes": "LCAO JSCAN validation uses the 2H-MoSe2 8au orbitals on 2x2x1 and 6x6x1 k grids and 100/120 Ry cutoffs. LCAO JSCAN requires multi-k LCAO, nspin=4, gamma_only=0, gint_precision=double, and mixing_tau=0. Forces, stress, and single-k LCAO remain outside the current validation."
+}

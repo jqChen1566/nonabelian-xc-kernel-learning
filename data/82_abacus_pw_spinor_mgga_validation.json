@@ -1,0 +1,28 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with nspin=4 meta-GGA and PW spinor tau patches",
+  "k_mesh": [
+    4,
+    4,
+    1
+  ],
+  "ecutwfc_ry": 40.0,
+  "ecutrho_ry": 160.0,
+  "cases": {
+    "r2scan_scalar_pw_k4_40ry": {
+      "energy_ev": -8461.097517093789,
+      "scf_iterations": 20
+    },
+    "r2scan_soc_pw_k4_40ry": {
+      "energy_ev": -8461.099293537975,
+      "scf_iterations": 21
+    }
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch"
+  ],
+  "note": "Coarse-cutoff PW consistency check only; quantitative MoSe2 K-point results use the LCAO calculations in data/81.",
+  "validation": {
+    "soc_minus_scalar_energy_ev": -0.0017764441854524193
+  }
+}

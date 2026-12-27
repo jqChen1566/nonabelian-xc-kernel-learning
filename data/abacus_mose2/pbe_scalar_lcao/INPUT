@@ -1,0 +1,27 @@
+INPUT_PARAMETERS
+
+suffix                  mose2_pbe_scalar_lcao
+pseudo_dir              work/pseudo
+orbital_dir             work/abacus_mose2/orb
+basis_type              lcao
+calculation             scf
+ecutwfc                 100
+nspin                   1
+lspinorb                0
+noncolin                0
+symmetry                -1
+dft_functional          PBE
+
+scf_thr                 1e-6
+scf_nmax                80
+smearing_method         gaussian
+smearing_sigma          0.01
+mixing_type             broyden
+mixing_beta             0.1
+mixing_ndim             8
+
+ks_solver               scalapack_gvx
+gamma_only              0
+init_wfc                atomic
+device                  cpu
+precision               double

@@ -1,0 +1,13 @@
+{
+  "functional": "R2SCAN with tau_eff = tau - J^2/(2n) in a 3D periodic plane-wave basis",
+  "grid": [
+    10,
+    10,
+    10
+  ],
+  "plane_waves": 27,
+  "energy_ha": -1.3084679697293133,
+  "max_abs_gradient_error": 1.3488651862125778e-10,
+  "max_rel_gradient_error": 3.0116068624829507e-09,
+  "samples": 12
+}

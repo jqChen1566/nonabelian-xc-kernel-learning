@@ -1,0 +1,176 @@
+{
+  "basis": "x2c-SVPAll uncontracted",
+  "cartesian": true,
+  "unit": "Bohr",
+  "operator": "large-component-only AO indicator: weight 1 on large spatial AO shells centered at atom A, zero on small shells",
+  "fockmat_slot": {
+    "0": 1,
+    "z": 2,
+    "y": 3,
+    "x": 4
+  },
+  "molecules": {
+    "HI": {
+      "checkpoint": "data/dirac_external/HI_4c_local_nucpot_HI_x2c_svpall_uncontracted_nosym.h5",
+      "aobasis_dim": 409,
+      "nz": 4,
+      "operators": {
+        "H_0": {
+          "label": "CH0HI",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock_large\\HI\\CH0HI",
+          "size_bytes": 5353098,
+          "sha256": "a9a38c8390bff4f85432954c7337e1bc2de0a7dc575fd890841e134e44abce61",
+          "slot": 1,
+          "n_weight": 7
+        },
+        "H_x": {
+          "label": "SHXHI",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SHXHI",
+          "size_bytes": 5353098,
+          "sha256": "08fdc47f08dfe730de854c9d8f926345c3e5021c6fbb3dbbef978595d6a56fae",
+          "slot": 4,
+          "n_weight": 7
+        },
+        "H_y": {
+          "label": "SHYHI",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SHYHI",
+          "size_bytes": 5353098,
+          "sha256": "fa59a92c992cfb5248ef67797f40a0139ed26f8d66bb7dd2b18185d6944889b8",
+          "slot": 3,
+          "n_weight": 7
+        },
+        "H_z": {
+          "label": "SHZHI",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SHZHI",
+          "size_bytes": 5353098,
+          "sha256": "62f9e7a2855d49470534ce71e60ca4caf22be05634613d15d670290dd199d501",
+          "slot": 2,
+          "n_weight": 7
+        },
+        "I_0": {
+          "label": "CI0HI",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock_large\\HI\\CI0HI",
+          "size_bytes": 5353098,
+          "sha256": "44e416fe7d2f151b27ab8545cdf13249670eee05098397d4652e756b55f233c1",
+          "slot": 1,
+          "n_weight": 114
+        },
+        "I_x": {
+          "label": "SIXHI",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SIXHI",
+          "size_bytes": 5353098,
+          "sha256": "1abb9c1d8b780c80f874213fbd80dce9fc655693d66dd8c48babe3803ddd788d",
+          "slot": 4,
+          "n_weight": 114
+        },
+        "I_y": {
+          "label": "SIYHI",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SIYHI",
+          "size_bytes": 5353098,
+          "sha256": "9d391597d807832f42ba3b6d487edabc4c2edea5ddcaa0f493dff2aa9995ab21",
+          "slot": 3,
+          "n_weight": 114
+        },
+        "I_z": {
+          "label": "SIZHI",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock_large\\HI\\SIZHI",
+          "size_bytes": 5353098,
+          "sha256": "651142624e35566dd57d11af0f4dd919d8e79d7ff73aca40e68ac340d6837bc7",
+          "slot": 2,
+          "n_weight": 114
+        }
+      },
+      "H_weight_count": 7,
+      "I_weight_count": 114
+    },
+    "HAt": {
+      "checkpoint": "data/dirac_external/HAt_4c_local_nucpot_HAt_x2c_svpall_uncontracted_nosym.h5",
+      "aobasis_dim": 722,
+      "nz": 4,
+      "operators": {
+        "H_0": {
+          "label": "CH0HA",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\CH0HA",
+          "size_bytes": 16681194,
+          "sha256": "0b40750c4d314771b2b361946ed205cafcd7ade3dadc713b0e9387492a331c76",
+          "slot": 1,
+          "n_weight": 7
+        },
+        "H_x": {
+          "label": "SHXHA",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SHXHA",
+          "size_bytes": 16681194,
+          "sha256": "7f23b18652b84dae1ac6f5f4e45821300d09ffb951fb2c444db0fa66aa626214",
+          "slot": 4,
+          "n_weight": 7
+        },
+        "H_y": {
+          "label": "SHYHA",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SHYHA",
+          "size_bytes": 16681194,
+          "sha256": "d67119a2dde1a6ff8427f8b5608b3d5273640afbea3aaba0ac68d3bb72c02a77",
+          "slot": 3,
+          "n_weight": 7
+        },
+        "H_z": {
+          "label": "SHZHA",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SHZHA",
+          "size_bytes": 16681194,
+          "sha256": "28d6386f96f5f5401f2328e7f3e472cca41891d4d89f63165ed266bd77067632",
+          "slot": 2,
+          "n_weight": 7
+        },
+        "At_0": {
+          "label": "CA0HA",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\CA0HA",
+          "size_bytes": 16681194,
+          "sha256": "bb3c3b3f76f94a1c1899bc8999c0081ead9201e3d4ff97dd646643a5557be509",
+          "slot": 1,
+          "n_weight": 212
+        },
+        "At_x": {
+          "label": "SAXHA",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SAXHA",
+          "size_bytes": 16681194,
+          "sha256": "bba751e26f4d35cde63712203f0a4fdc9b537e30f69a4b87952c320c12cbdfbc",
+          "slot": 4,
+          "n_weight": 212
+        },
+        "At_y": {
+          "label": "SAYHA",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SAYHA",
+          "size_bytes": 16681194,
+          "sha256": "28fb7be9c3b04d26600a11a09460462595228ae85f6057423e370ab958e89173",
+          "slot": 3,
+          "n_weight": 212
+        },
+        "At_z": {
+          "label": "SAZHA",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock_large\\HAt\\SAZHA",
+          "size_bytes": 16681194,
+          "sha256": "a6eb333b4feeac91d6aaaae71147adf784ac5d8afb2b579f8f76468c31ecdd5b",
+          "slot": 2,
+          "n_weight": 212
+        }
+      },
+      "H_weight_count": 7,
+      "At_weight_count": 212
+    }
+  }
+}

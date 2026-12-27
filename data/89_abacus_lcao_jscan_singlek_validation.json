@@ -1,0 +1,94 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with LCAO JSCAN force/stress/single-k patch",
+  "system": "2H-MoSe2 monolayer, 8au orbitals, ecutwfc=60 Ry, nspin=4, lspinorb=1, JSCAN",
+  "notes": "gamma_only=1 with nspin=4 LCAO is mapped by read_inp_estruc.cpp to gamma_only=0 and a 1x1x1 Gamma KPT file on the complex spinor path.",
+  "cases": {
+    "gamma0": {
+      "energy_ev": -8576.203761271501,
+      "scf_iterations": 15,
+      "converged": true,
+      "nkstot": 1,
+      "gamma_only_log": false,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -2.7645e-06,
+          0.0
+        ],
+        "Se1": [
+          0.0,
+          1.3822e-06,
+          -2.4631275847
+        ],
+        "Se2": [
+          0.0,
+          1.3822e-06,
+          2.4631275847
+        ]
+      },
+      "stress_kbar": [
+        [
+          104.4890698524,
+          -6.3e-09,
+          -0.0
+        ],
+        [
+          -6.3e-09,
+          104.4890674808,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -69.9076229945
+        ]
+      ]
+    },
+    "gamma1": {
+      "energy_ev": -8576.203761271474,
+      "scf_iterations": 15,
+      "converged": true,
+      "nkstot": 1,
+      "gamma_only_log": false,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -2.7645e-06,
+          0.0
+        ],
+        "Se1": [
+          0.0,
+          1.3822e-06,
+          -2.4631275847
+        ],
+        "Se2": [
+          0.0,
+          1.3822e-06,
+          2.4631275847
+        ]
+      },
+      "stress_kbar": [
+        [
+          104.4890698525,
+          -6.3e-09,
+          -0.0
+        ],
+        [
+          -6.3e-09,
+          104.4890674808,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -69.9076229944
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "gamma1_minus_gamma0_energy_ev": 2.7284841053187847e-11,
+    "gamma1_gamma0_max_force_abs_diff_ev_ang": 0.0,
+    "gamma1_gamma0_max_stress_abs_diff_kbar": 1.000017846308765e-10
+  }
+}

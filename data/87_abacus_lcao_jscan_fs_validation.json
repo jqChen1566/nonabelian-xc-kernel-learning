@@ -1,0 +1,596 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with LCAO JSCAN force/stress patch",
+  "system": "2H-MoSe2 monolayer and H2 control; k-mesh 1x1x1 (gamma_only=0 except gamma mapping test)",
+  "volume_ang3": 187.25104285957917,
+  "cases": {
+    "r2scan_soc_k1_60ry_force_zp": {
+      "energy_ev": -8576.477504573442,
+      "scf_iterations": 18,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.1093e-06,
+          0.7648345679
+        ],
+        "Se1": [
+          0.0,
+          -1.9226e-06,
+          -3.1850375169
+        ],
+        "Se2": [
+          0.0,
+          3.0319e-06,
+          2.420202949
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_soc_k1_60ry_force_zm": {
+      "energy_ev": -8576.509337106405,
+      "scf_iterations": 18,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.0583e-06,
+          0.7010836449
+        ],
+        "Se1": [
+          0.0,
+          -2.0245e-06,
+          -3.1097218069
+        ],
+        "Se2": [
+          0.0,
+          3.0828e-06,
+          2.4086381619
+        ]
+      },
+      "stress_kbar": []
+    },
+    "jscan_soc_k1_60ry_force_zp": {
+      "energy_ev": -8576.480329136577,
+      "scf_iterations": 18,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.1093e-06,
+          0.763549667
+        ],
+        "Se1": [
+          0.0,
+          -1.9227e-06,
+          -3.1817593761
+        ],
+        "Se2": [
+          0.0,
+          3.0319e-06,
+          2.4182097091
+        ]
+      },
+      "stress_kbar": []
+    },
+    "jscan_soc_k1_60ry_force_zm": {
+      "energy_ev": -8576.51212599216,
+      "scf_iterations": 18,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.0583e-06,
+          0.699577639
+        ],
+        "Se1": [
+          0.0,
+          -2.0245e-06,
+          -3.1071447326
+        ],
+        "Se2": [
+          0.0,
+          3.0828e-06,
+          2.4075670936
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_soc_k1_60ry_stress_zzp": {
+      "energy_ev": -8576.183364401271,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          104.4167278684,
+          -6.4e-09,
+          0.0
+        ],
+        [
+          -6.4e-09,
+          104.4167259128,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -70.9848833671
+        ]
+      ]
+    },
+    "r2scan_soc_k1_60ry_stress_zzm": {
+      "energy_ev": -8576.218891439745,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          104.6264278142,
+          -8.6e-09,
+          0.0
+        ],
+        [
+          -8.6e-09,
+          104.6264262255,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -69.0027087268
+        ]
+      ]
+    },
+    "jscan_soc_k1_60ry_stress_zzp": {
+      "energy_ev": -8576.185887810263,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          104.4302422763,
+          -6.3e-09,
+          0.0
+        ],
+        [
+          -6.3e-09,
+          104.4302403214,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -70.9154134042
+        ]
+      ]
+    },
+    "jscan_soc_k1_60ry_stress_zzm": {
+      "energy_ev": -8576.221382742398,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          104.6401210001,
+          -8.7e-09,
+          0.0
+        ],
+        [
+          -8.7e-09,
+          104.6401194119,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -68.9353437637
+        ]
+      ]
+    },
+    "r2scan_scalar_k1_60ry_force_z0": {
+      "energy_ev": -8576.640537999341,
+      "scf_iterations": 19,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.2989e-06,
+          0.7394509231
+        ],
+        "Se1": [
+          0.0,
+          -1.5436e-06,
+          -3.1549830507
+        ],
+        "Se2": [
+          0.0,
+          2.8425e-06,
+          2.4155321275
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_60ry_force_zp": {
+      "energy_ev": -8576.624466416273,
+      "scf_iterations": 20,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.1093e-06,
+          0.772381622
+        ],
+        "Se1": [
+          0.0,
+          -1.9226e-06,
+          -3.1959351865
+        ],
+        "Se2": [
+          0.0,
+          3.032e-06,
+          2.4235535646
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_60ry_force_zm": {
+      "energy_ev": -8576.656406180025,
+      "scf_iterations": 19,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -1.0584e-06,
+          0.7081472459
+        ],
+        "Se1": [
+          0.0,
+          -2.0243e-06,
+          -3.1195094257
+        ],
+        "Se2": [
+          0.0,
+          3.0827e-06,
+          2.4113621798
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_100ry_force_zp": {
+      "energy_ev": -8576.624052284158,
+      "scf_iterations": 20,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          0.7858987667
+        ],
+        "Se1": [
+          0.0,
+          -1.6179e-06,
+          -3.3390748489
+        ],
+        "Se2": [
+          0.0,
+          1.8016e-06,
+          2.5531760822
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_100ry_force_zm": {
+      "energy_ev": -8576.657185610697,
+      "scf_iterations": 20,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          -6.486e-07,
+          0.7277147257
+        ],
+        "Se1": [
+          0.0,
+          -6.886e-07,
+          -3.2798055423
+        ],
+        "Se2": [
+          0.0,
+          1.3372e-06,
+          2.5520908166
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_100ry_stress_zzp": {
+      "energy_ev": -8576.918810355644,
+      "scf_iterations": 14,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Se1": [
+          0.0,
+          0.0,
+          -2.5553950435
+        ],
+        "Se2": [
+          0.0,
+          0.0,
+          2.5553950431
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_100ry_stress_zzm": {
+      "energy_ev": -8576.952014394974,
+      "scf_iterations": 14,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          6.742e-07,
+          0.0
+        ],
+        "Se1": [
+          0.0,
+          -3.371e-07,
+          -2.4855437375
+        ],
+        "Se2": [
+          0.0,
+          -3.371e-07,
+          2.4855437379
+        ]
+      },
+      "stress_kbar": []
+    },
+    "r2scan_scalar_k1_100ry_stress_center": {
+      "energy_ev": -8576.935542872172,
+      "scf_iterations": 14,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          108.5546278787,
+          -2.4e-09,
+          0.0
+        ],
+        [
+          -2.4e-09,
+          108.5546291949,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -70.9734203429
+        ]
+      ]
+    },
+    "pbe_scalar_k1_60ry_stress_center": {
+      "energy_ev": -8501.510502533436,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          118.0792030975,
+          -6.5e-09,
+          -0.0
+        ],
+        [
+          -6.5e-09,
+          118.0792030836,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -62.2677995957
+        ]
+      ]
+    },
+    "pbe_scalar_k1_60ry_stress_zzp": {
+      "energy_ev": -8501.495835869491,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          117.8709488456,
+          -6.8e-09,
+          -0.0
+        ],
+        [
+          -6.8e-09,
+          117.8709488357,
+          0.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -63.2214310181
+        ]
+      ]
+    },
+    "pbe_scalar_k1_60ry_stress_zzm": {
+      "energy_ev": -8501.524937506945,
+      "scf_iterations": 15,
+      "converged": true,
+      "forces_ev_ang": {},
+      "stress_kbar": [
+        [
+          118.2890646918,
+          -1.03e-08,
+          0.0
+        ],
+        [
+          -1.03e-08,
+          118.2890646918,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -61.29753846
+        ]
+      ]
+    },
+    "pbe_scalar_k1_60ry_force_zp": {
+      "energy_ev": -8501.232400273982,
+      "scf_iterations": 19,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          0.7728402606
+        ],
+        "Se1": [
+          0.0,
+          0.0,
+          -3.017987559
+        ],
+        "Se2": [
+          0.0,
+          0.0,
+          2.2451472984
+        ]
+      },
+      "stress_kbar": []
+    },
+    "pbe_scalar_k1_60ry_force_zm": {
+      "energy_ev": -8501.262286404632,
+      "scf_iterations": 18,
+      "converged": true,
+      "forces_ev_ang": {
+        "Mo1": [
+          0.0,
+          0.0,
+          0.7159705579
+        ],
+        "Se1": [
+          0.0,
+          0.0,
+          -2.9588142778
+        ],
+        "Se2": [
+          0.0,
+          0.0,
+          2.2428437199
+        ]
+      },
+      "stress_kbar": []
+    },
+    "h2_r2scan_force_z0": {
+      "energy_ev": -13.40020852549277,
+      "scf_iterations": 33,
+      "converged": true,
+      "forces_ev_ang": {
+        "H1": [
+          0.0,
+          0.0,
+          166.0034983346
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          -166.0034983346
+        ],
+        "total": [
+          13.0,
+          2.03,
+          100.0
+        ]
+      },
+      "stress_kbar": []
+    },
+    "h2_r2scan_force_zp": {
+      "energy_ev": -13.31213988685112,
+      "scf_iterations": 30,
+      "converged": true,
+      "forces_ev_ang": {
+        "H1": [
+          0.0,
+          0.0,
+          166.8486010499
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          -166.8486010499
+        ],
+        "total": [
+          13.0,
+          0.58,
+          100.0
+        ]
+      },
+      "stress_kbar": []
+    },
+    "h2_r2scan_force_zm": {
+      "energy_ev": -13.48783132152217,
+      "scf_iterations": 30,
+      "converged": true,
+      "forces_ev_ang": {
+        "H1": [
+          0.0,
+          0.0,
+          165.1635571088
+        ],
+        "H2": [
+          0.0,
+          0.0,
+          -165.1635571088
+        ],
+        "total": [
+          13.0,
+          0.66,
+          100.0
+        ]
+      },
+      "stress_kbar": []
+    }
+  },
+  "derived": {
+    "r2scan_soc_k1_60ry_force_fd_se1_z_ev_ang": -3.1832532962666176,
+    "r2scan_soc_k1_60ry_force_analytic_se1_z_ev_ang": -3.1473796619,
+    "r2scan_soc_k1_60ry_force_residual_ev_ang": 0.0358736343666175,
+    "jscan_soc_k1_60ry_force_fd_se1_z_ev_ang": -3.179685558281039,
+    "jscan_soc_k1_60ry_force_analytic_se1_z_ev_ang": -3.1444520543500003,
+    "jscan_soc_k1_60ry_force_residual_ev_ang": 0.03523350393103852,
+    "jscan_minus_r2scan_force_fd_se1_z_ev_ang": 0.003567737985578745,
+    "jscan_minus_r2scan_force_analytic_se1_z_ev_ang": 0.0029276075499997667,
+    "r2scan_soc_k1_60ry_stress_zz_fd_kbar": -75.99502524541415,
+    "r2scan_soc_k1_60ry_stress_zz_analytic_kbar": -69.99379604695,
+    "r2scan_soc_k1_60ry_stress_zz_residual_kbar": 6.001229198464159,
+    "jscan_soc_k1_60ry_stress_zz_fd_kbar": -75.92634735739679,
+    "jscan_soc_k1_60ry_stress_zz_analytic_kbar": -69.92537858394999,
+    "jscan_soc_k1_60ry_stress_zz_residual_kbar": 6.0009687734468,
+    "jscan_minus_r2scan_stress_zz_fd_kbar": 0.06867788801736197,
+    "jscan_minus_r2scan_stress_zz_analytic_kbar": 0.06841746300000295,
+    "r2scan_scalar_k1_60ry_force_fd_se1_z_ev_ang": -3.19397637522473,
+    "r2scan_scalar_k1_60ry_force_center_se1_z_ev_ang": -3.1549830507,
+    "r2scan_scalar_k1_60ry_force_residual_ev_ang": 0.038993324524730255,
+    "r2scan_scalar_k1_100ry_force_fd_se1_z_ev_ang": -3.3133326538531804,
+    "r2scan_scalar_k1_100ry_force_analytic_se1_z_ev_ang": -3.3094401956,
+    "r2scan_scalar_k1_100ry_force_residual_ev_ang": 0.0038924582531802976,
+    "r2scan_scalar_k1_100ry_stress_zz_fd_kbar": -71.02595418942093,
+    "r2scan_scalar_k1_100ry_stress_zz_center_kbar": -70.9734203429,
+    "r2scan_scalar_k1_100ry_stress_zz_residual_kbar": 0.05253384652093018,
+    "pbe_scalar_k1_60ry_stress_zz_fd_kbar": -62.25060596179312,
+    "pbe_scalar_k1_60ry_stress_zz_center_kbar": -62.2677995957,
+    "pbe_scalar_k1_60ry_stress_zz_residual_kbar": -0.017193633906877892,
+    "pbe_scalar_k1_60ry_force_fd_se1_z_ev_ang": -2.9886130649186624,
+    "pbe_scalar_k1_60ry_force_analytic_se1_z_ev_ang": -2.9884009184,
+    "pbe_scalar_k1_60ry_force_residual_ev_ang": 0.00021214651866241496,
+    "h2_r2scan_force_fd_h2_z_ev_ang": -166.00434698543236,
+    "h2_r2scan_force_center_h2_z_ev_ang": -166.0034983346,
+    "h2_r2scan_force_residual_ev_ang": 0.0008486508323528597
+  },
+  "notes": "Force finite differences displace Se1 along z by +/-0.00025 in Direct coordinates (+/-0.005 Angstrom in the 20 Angstrom cell); stress finite differences use +/-0.002 strain on the c lattice vector. LCAO meta-GGA force/stress residuals at 60 Ry are dominated by grid discretization (they contract strongly at 100 Ry; the JSCAN-R2SCAN differences reproduce the finite-difference differences closely)."
+}

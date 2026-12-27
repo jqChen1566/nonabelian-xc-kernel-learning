@@ -1,0 +1,97 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with local nspin=4 meta-GGA patch",
+  "system": "2H-MoSe2 monolayer, a=3.288 Angstrom, c=20 Angstrom, z_Se=1.65 Angstrom",
+  "structure": "3 atoms, 46 valence electrons (PseudoDojo fully relativistic ONCV Mo.upf/Se.upf)",
+  "k_mesh": [
+    6,
+    6,
+    1
+  ],
+  "k_target_direct": [
+    0.3333333333,
+    0.3333333333,
+    0.0
+  ],
+  "ecutwfc_ry": 100.0,
+  "cases": {
+    "pbe_scalar_lcao": {
+      "label": "PBE scalar",
+      "energy_ev": -8510.459970089476,
+      "n_occupied": 23,
+      "k_gap_ev": 1.5108494385322107,
+      "k_valence_splitting_ev": 0.0,
+      "k_homo_ev": 0.3881709552004045,
+      "k_lumo_ev": 1.899020393732615
+    },
+    "pbe_soc_lcao": {
+      "label": "PBE SOC",
+      "energy_ev": -8510.31328520322,
+      "n_occupied": 46,
+      "k_gap_ev": 1.3979110714721574,
+      "k_valence_splitting_ev": 0.193296343522387,
+      "k_homo_ev": 0.4949280951662344,
+      "k_lumo_ev": 1.892839166638392
+    },
+    "r2scan_scalar_lcao": {
+      "label": "R2SCAN scalar",
+      "energy_ev": -8585.633739146613,
+      "n_occupied": 23,
+      "k_gap_ev": 1.5912009629971302,
+      "k_valence_splitting_ev": 0.0,
+      "k_homo_ev": 0.112632237706498,
+      "k_lumo_ev": 1.703833200703628
+    },
+    "r2scan_nspin4_nosoc_lcao": {
+      "label": "R2SCAN nspin4 no SOC",
+      "energy_ev": -8585.633739147659,
+      "n_occupied": 46,
+      "k_gap_ev": 1.5911998079050658,
+      "k_valence_splitting_ev": 4.260480856999038e-14,
+      "k_homo_ev": 0.1126277771657042,
+      "k_lumo_ev": 1.70382758507077
+    },
+    "r2scan_soc_lcao": {
+      "label": "R2SCAN SOC 8au",
+      "energy_ev": -8585.480684152832,
+      "n_occupied": 46,
+      "k_gap_ev": 1.477556409573891,
+      "k_valence_splitting_ev": 0.1945283606232439,
+      "k_homo_ev": 0.2199465862957362,
+      "k_lumo_ev": 1.697502995869627
+    },
+    "r2scan_soc_lcao_10au": {
+      "label": "R2SCAN SOC 10au",
+      "energy_ev": -8585.808968410005,
+      "n_occupied": 46,
+      "k_gap_ev": 1.4747631569847892,
+      "k_valence_splitting_ev": 0.1866649723442005,
+      "k_homo_ev": 0.2085881753643089,
+      "k_lumo_ev": 1.683351332349098
+    },
+    "r2scan_soc_lcao_k12": {
+      "label": "R2SCAN SOC 8au k12",
+      "energy_ev": -8585.48231779261,
+      "n_occupied": 46,
+      "k_gap_ev": 1.4792171337641924,
+      "k_valence_splitting_ev": 0.19453924342032852,
+      "k_homo_ev": 0.2192357085801347,
+      "k_lumo_ev": 1.698452842344327
+    }
+  },
+  "validation": {
+    "pbe_soc_abacus_vs_qe": {
+      "abacus_lcao_pbe_soc_k_gap_ev": 1.3979110714721574,
+      "qe_pbe_soc_k_gap_ev": 1.4005,
+      "abacus_lcao_pbe_soc_k_split_ev": 0.193296343522387,
+      "qe_pbe_soc_k_split_ev": 0.1868
+    },
+    "r2scan_nspin4_nosoc_vs_scalar_energy_diff_ev": 1.0459189070388675e-09,
+    "r2scan_scalar_vs_nspin4_nosoc_gap_diff_ev": 1.155092064442087e-06,
+    "pbe_scalar_to_soc_gap_reduction_ev": 0.11293836706005322,
+    "r2scan_scalar_to_soc_gap_reduction_ev": 0.11364455342323931,
+    "r2scan_8au_to_10au_gap_shift_ev": -0.00279325258910168,
+    "r2scan_8au_to_10au_split_shift_ev": -0.007863388279043398
+  },
+  "patch": "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+  "notes": "nspin=4 nonmagnetic SOC meta-GGA is evaluated as unpolarized R2SCAN on total charge density and total kinetic energy density; rows 1-3 of v and vofk are zero. The patch reproduces nspin=1 R2SCAN exactly when SOC is disabled."
+}

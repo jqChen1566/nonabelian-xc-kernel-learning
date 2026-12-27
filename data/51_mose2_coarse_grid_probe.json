@@ -1,0 +1,21 @@
+{
+  "basis": "sto-3g",
+  "mesh": [
+    48,
+    48,
+    48
+  ],
+  "nao_spatial": 63,
+  "nelectron_expected": 110,
+  "converged": false,
+  "cycles": 3,
+  "time_s": 169.66802501678467,
+  "energy_sequence_ha": [
+    -2913.6022074660214,
+    -2789.007256645472,
+    -3862.1067275764517
+  ],
+  "final_energy_ha": -3862.1067275764517,
+  "final_gap_ha": 0.919008919651759,
+  "note": "coarse uniform grid; numerical integration electron count unstable"
+}

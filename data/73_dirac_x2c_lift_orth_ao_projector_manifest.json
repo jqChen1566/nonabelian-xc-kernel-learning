@@ -1,0 +1,283 @@
+{
+  "program": "X2C picture-change lift of orthonormalized AO projector S_2c^{1/2} D_A S_2c^{1/2}",
+  "molecules": {
+    "HI": {
+      "u": "data/dirac_external/HI_x2cold_U_PICTRM.npy",
+      "checkpoint": "data/dirac_external/HI_4c_local_nucpot_HI_x2c_svpall_uncontracted_nosym.h5",
+      "n4": 409,
+      "n2": 121,
+      "u_rank": 224,
+      "s2_eig_min": 2.440363580913388e-11,
+      "s2_eig_max": 21.506898900536086,
+      "operators": {
+        "H_0": {
+          "label": "CH0OHI",
+          "component": "0",
+          "slot": 1,
+          "projection_diff_norm": 0.00794634184859517,
+          "p_norm": 4.466120042619738,
+          "inverse_error": 3.911138101401622e-14,
+          "component_norms": [
+            3.0517352341686848,
+            0.027470096523246904,
+            0.027153318072252332,
+            0.027153318071958296
+          ],
+          "size_bytes": 5353098,
+          "sha256": "9ac84d3539c416c4eb8d38d6677406736cc12f7112d7ce21b858e5370ff1101a"
+        },
+        "H_x": {
+          "label": "SHXOHI",
+          "component": "x",
+          "slot": 4,
+          "projection_diff_norm": 0.00794634184859518,
+          "p_norm": 4.466120042619738,
+          "inverse_error": 3.602960475060565e-14,
+          "component_norms": [
+            0.02715359015175702,
+            0.027153395309044412,
+            0.02747014235876788,
+            3.051735229437168
+          ],
+          "size_bytes": 5353098,
+          "sha256": "d219408dc178bed739f40a5760615eaf050eef047879e17b30a345d407da5d85"
+        },
+        "H_y": {
+          "label": "SHYOHI",
+          "component": "y",
+          "slot": 3,
+          "projection_diff_norm": 0.007946341848595113,
+          "p_norm": 4.466120042619738,
+          "inverse_error": 3.604615658445655e-14,
+          "component_norms": [
+            0.027153590152051016,
+            0.027153395308750404,
+            3.051735229437168,
+            0.027470142358767883
+          ],
+          "size_bytes": 5353098,
+          "sha256": "cc44691a58335e673ea6d0fa36d0a4941f1bced728ef5cb0d0da13619f2f3a0f"
+        },
+        "H_z": {
+          "label": "SHZOHI",
+          "component": "z",
+          "slot": 2,
+          "projection_diff_norm": 0.00794634184859514,
+          "p_norm": 4.466120042619738,
+          "inverse_error": 3.938309550914681e-14,
+          "component_norms": [
+            0.027470347558599156,
+            3.0517352297269458,
+            0.027153377182805048,
+            0.02715337718309909
+          ],
+          "size_bytes": 5353098,
+          "sha256": "3fed2443f0f000c4caa9ba394e7e177d524750e3cfa0f9fe621b12e6d2b040d6"
+        },
+        "I_0": {
+          "label": "CI0OHI",
+          "component": "0",
+          "slot": 1,
+          "projection_diff_norm": 0.03899360247385189,
+          "p_norm": 47.274869342382594,
+          "inverse_error": 2.677176708275933e-13,
+          "component_norms": [
+            19.202913497552967,
+            2.102961724864798,
+            2.1029657141347786,
+            2.1029657137618787
+          ],
+          "size_bytes": 5353098,
+          "sha256": "f128abc1a50148f96d492705199338bf934333f25c9966c3d2975659785c1c67"
+        },
+        "I_x": {
+          "label": "SIXOHI",
+          "component": "x",
+          "slot": 4,
+          "projection_diff_norm": 0.038993602473851224,
+          "p_norm": 47.274869342382594,
+          "inverse_error": 2.287113919320533e-13,
+          "component_norms": [
+            2.1465467469186565,
+            2.1097056279081925,
+            2.109701688970625,
+            19.19104823427388
+          ],
+          "size_bytes": 5353098,
+          "sha256": "335a602cd30543735224d92c6c5739687d4c3ebe08b62180ca4fc2929756efc5"
+        },
+        "I_y": {
+          "label": "SIYOHI",
+          "component": "y",
+          "slot": 3,
+          "projection_diff_norm": 0.038993602473851495,
+          "p_norm": 47.274869342382594,
+          "inverse_error": 2.284385577968004e-13,
+          "component_norms": [
+            2.1465467472959356,
+            2.10970562752131,
+            19.191048234272095,
+            2.1097016889832236
+          ],
+          "size_bytes": 5353098,
+          "sha256": "608c4d7a643f229993a89ff4d8c01de1297f57f3d4dbc5238b24d17ee5e35d20"
+        },
+        "I_z": {
+          "label": "SIZOHI",
+          "component": "z",
+          "slot": 2,
+          "projection_diff_norm": 0.038993602473851356,
+          "p_norm": 47.274869342382594,
+          "inverse_error": 2.690903551751246e-13,
+          "component_norms": [
+            2.146542821208769,
+            19.191048227127215,
+            2.1097056660468794,
+            2.10970566644635
+          ],
+          "size_bytes": 5353098,
+          "sha256": "81e14ff0f6e91793a8a7ff3ec5949b93c50c961cb24019497875641339a0f6ac"
+        }
+      }
+    },
+    "HAt": {
+      "u": "data/dirac_external/HAt_x2cold_U_PICTRM.npy",
+      "checkpoint": "data/dirac_external/HAt_4c_local_nucpot_HAt_x2c_svpall_uncontracted_nosym.h5",
+      "n4": 722,
+      "n2": 219,
+      "u_rank": 374,
+      "s2_eig_min": 1.9179806755448667e-12,
+      "s2_eig_max": 44.896870619335,
+      "operators": {
+        "H_0": {
+          "label": "CH0OHA",
+          "component": "0",
+          "slot": 1,
+          "projection_diff_norm": 0.005861414867759278,
+          "p_norm": 4.466120042619734,
+          "inverse_error": 9.952037109979093e-14,
+          "component_norms": [
+            3.054166400298886,
+            0.027453254341255503,
+            0.027186082010105295,
+            0.02718608201006862
+          ],
+          "size_bytes": 16681194,
+          "sha256": "c9419160d59e093b15a6347d70e3410fb0910eb35cd0efabcefe9f8b10840aa3"
+        },
+        "H_x": {
+          "label": "SHXOHA",
+          "component": "x",
+          "slot": 4,
+          "projection_diff_norm": 0.005861414867759245,
+          "p_norm": 4.4661200426197345,
+          "inverse_error": 7.316061637433163e-14,
+          "component_norms": [
+            0.027186356318498153,
+            0.027186159448870064,
+            0.027453301306838117,
+            3.054166395524473
+          ],
+          "size_bytes": 16681194,
+          "sha256": "28e5d02ec828b21a3dec9e6f92a47be723b0d47f810ee6dd933cbe3491ee7de8"
+        },
+        "H_y": {
+          "label": "SHYOHA",
+          "component": "y",
+          "slot": 3,
+          "projection_diff_norm": 0.005861414867759275,
+          "p_norm": 4.4661200426197345,
+          "inverse_error": 7.320581346905879e-14,
+          "component_norms": [
+            0.02718635631853475,
+            0.027186159448833454,
+            3.0541663955244727,
+            0.027453301306838117
+          ],
+          "size_bytes": 16681194,
+          "sha256": "d06be7cca6af0c3aa2746eb7192b4c38b6bf465e512545c15bd23fa71c49c958"
+        },
+        "H_z": {
+          "label": "SHZOHA",
+          "component": "z",
+          "slot": 2,
+          "projection_diff_norm": 0.005861414867759253,
+          "p_norm": 4.466120042619734,
+          "inverse_error": 9.951074006196222e-14,
+          "component_norms": [
+            0.027453508747508806,
+            3.054166395799796,
+            0.027186142033820183,
+            0.027186142033856844
+          ],
+          "size_bytes": 16681194,
+          "sha256": "2655eca46ec35390dc045824dca441adfaea7f1baeff2b8610b45ae4fb6ba0d4"
+        },
+        "At_0": {
+          "label": "CA0OHA",
+          "component": "0",
+          "slot": 1,
+          "projection_diff_norm": 0.026304089612339685,
+          "p_norm": 156.63888931603114,
+          "inverse_error": 3.769880183817755e-13,
+          "component_norms": [
+            30.17039571117236,
+            3.63578465273471,
+            3.6357873761500876,
+            3.6357873761899793
+          ],
+          "size_bytes": 16681194,
+          "sha256": "64281df66ad275c346ff8472589d7159709df538dcd75a4db1aab556568ed5ba"
+        },
+        "At_x": {
+          "label": "SAXOHA",
+          "component": "x",
+          "slot": 4,
+          "projection_diff_norm": 0.02630408961233989,
+          "p_norm": 156.63888931603114,
+          "inverse_error": 3.61424467082959e-13,
+          "component_norms": [
+            3.737612955619427,
+            3.63986388601653,
+            3.6398615055834815,
+            30.140404476300343
+          ],
+          "size_bytes": 16681194,
+          "sha256": "dcb1e6d315cc176ae153de484ddd2dc480aa9781eb6723a492657eb7bae43ee7"
+        },
+        "At_y": {
+          "label": "SAYOHA",
+          "component": "y",
+          "slot": 3,
+          "projection_diff_norm": 0.026304089612339734,
+          "p_norm": 156.63888931603114,
+          "inverse_error": 3.6166786254257803e-13,
+          "component_norms": [
+            3.7376129555753734,
+            3.639863886056138,
+            30.140404476299075,
+            3.63986150558724
+          ],
+          "size_bytes": 16681194,
+          "sha256": "c56cdaf521722ad3bdc710b4da7493bc99aa9b1b683c98ae4fcf0f1d65853022"
+        },
+        "At_z": {
+          "label": "SAZOHA",
+          "component": "z",
+          "slot": 2,
+          "projection_diff_norm": 0.026304089612340414,
+          "p_norm": 156.63888931603114,
+          "inverse_error": 3.7715765777071904e-13,
+          "component_norms": [
+            3.7376102994372373,
+            30.140404446978607,
+            3.6398640554901966,
+            3.6398640554543285
+          ],
+          "size_bytes": 16681194,
+          "sha256": "b4b22ef413bbce4eabeedfdaec537015750cf79c4ce083a0c61e07dd2ea26b6e"
+        }
+      }
+    }
+  }
+}

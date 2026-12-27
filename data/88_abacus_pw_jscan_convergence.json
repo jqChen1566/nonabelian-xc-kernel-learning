@@ -1,0 +1,153 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with PW JSCAN patch",
+  "system": "2H-MoSe2 monolayer, a=3.288 Angstrom, c=20 Angstrom, z_Se=1.65 Angstrom",
+  "basis_type": "pw",
+  "cutoff_pairs_ry": [
+    [
+      40.0,
+      160.0
+    ],
+    [
+      60.0,
+      240.0
+    ],
+    [
+      80.0,
+      320.0
+    ]
+  ],
+  "k_meshes": [
+    [
+      4,
+      4,
+      1
+    ],
+    [
+      6,
+      6,
+      1
+    ]
+  ],
+  "cases": {
+    "r2scan_soc_k4_40ry": {
+      "energy_ev": -8461.099293537975,
+      "scf_iterations": 21,
+      "converged": true
+    },
+    "jscan_soc_k4_40ry": {
+      "energy_ev": -8461.102041614244,
+      "scf_iterations": 21,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00845859,
+        "min_tau_eff": 8.64998e-05,
+        "j_integral_0": -5.51861e-08,
+        "j_integral_1": -1.71065e-06,
+        "j_integral_2": 1.73832e-08,
+        "j_integral_3": 1.6928e-06,
+        "j_integral_4": 3.77913e-08,
+        "j_integral_5": -2.06792e-08,
+        "j_integral_6": -9.76706e-08,
+        "j_integral_7": 1.25101e-08,
+        "j_integral_8": -1.71859e-08
+      },
+      "j_integral_max_abs": 1.71065e-06
+    },
+    "r2scan_soc_k6_40ry": {
+      "energy_ev": -8461.350609929845,
+      "scf_iterations": 21,
+      "converged": true
+    },
+    "jscan_soc_k6_40ry": {
+      "energy_ev": -8461.353423670947,
+      "scf_iterations": 22,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00845537,
+        "min_tau_eff": 6.36573e-05,
+        "j_integral_0": 1.7993e-09,
+        "j_integral_1": -3.1883e-08,
+        "j_integral_2": -5.76216e-09,
+        "j_integral_3": 3.24307e-08,
+        "j_integral_4": 1.442e-09,
+        "j_integral_5": 2.39219e-13,
+        "j_integral_6": 7.9091e-09,
+        "j_integral_7": 6.11102e-09,
+        "j_integral_8": -9.69351e-10
+      },
+      "j_integral_max_abs": 3.24307e-08
+    },
+    "r2scan_soc_k4_60ry": {
+      "energy_ev": -8583.121134704343,
+      "scf_iterations": 11,
+      "converged": true
+    },
+    "jscan_soc_k4_60ry": {
+      "energy_ev": -8583.12381320725,
+      "scf_iterations": 11,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00857613,
+        "min_tau_eff": 4.56923e-06,
+        "j_integral_0": -8.42728e-09,
+        "j_integral_1": 1.0618e-07,
+        "j_integral_2": -5.55718e-08,
+        "j_integral_3": -6.80509e-08,
+        "j_integral_4": 7.9309e-08,
+        "j_integral_5": 2.99817e-08,
+        "j_integral_6": -9.40559e-09,
+        "j_integral_7": 2.58022e-08,
+        "j_integral_8": -6.84461e-09
+      },
+      "j_integral_max_abs": 1.0618e-07
+    },
+    "r2scan_soc_k4_80ry": {
+      "energy_ev": -8586.367407027508,
+      "scf_iterations": 10,
+      "converged": true
+    },
+    "jscan_soc_k4_80ry": {
+      "energy_ev": -8586.3700777468,
+      "scf_iterations": 10,
+      "converged": true,
+      "jscan_diagnostics": {
+        "j2_integral": 0.00862665,
+        "min_tau_eff": 4.17541e-08,
+        "j_integral_0": -2.93169e-08,
+        "j_integral_1": -5.43593e-07,
+        "j_integral_2": -8.06047e-09,
+        "j_integral_3": 7.22735e-07,
+        "j_integral_4": -4.74162e-08,
+        "j_integral_5": -1.4576e-08,
+        "j_integral_6": 8.96607e-08,
+        "j_integral_7": -1.07997e-07,
+        "j_integral_8": -1.6764e-07
+      },
+      "j_integral_max_abs": 7.22735e-07
+    }
+  },
+  "validation": {
+    "jscan_soc_k4_40ry_minus_r2scan_soc_k4_40ry_energy_ev": -0.002748076269199373,
+    "jscan_soc_k6_40ry_minus_r2scan_soc_k6_40ry_energy_ev": -0.002813741102727363,
+    "jscan_soc_k4_60ry_minus_r2scan_soc_k4_60ry_energy_ev": -0.002678502907656366,
+    "jscan_soc_k6_40ry_minus_jscan_soc_k4_40ry_energy_ev": -0.2513820567037328,
+    "r2scan_soc_k6_40ry_minus_r2scan_soc_k4_40ry_energy_ev": -0.2513163918702048,
+    "jscan_soc_k4_60ry_minus_jscan_soc_k4_40ry_energy_ev": -122.02177159300663,
+    "r2scan_soc_k4_60ry_minus_r2scan_soc_k4_40ry_energy_ev": -122.02184116636818,
+    "jscan_soc_k4_80ry_minus_r2scan_soc_k4_80ry_energy_ev": -0.0026707192919275258,
+    "jscan_soc_k4_80ry_minus_jscan_soc_k4_60ry_energy_ev": -3.246264539549884,
+    "r2scan_soc_k4_80ry_minus_r2scan_soc_k4_60ry_energy_ev": -3.2462723231656128,
+    "jscan_r2scan_shift_k4_to_k6_ev": -6.566483352798969e-05,
+    "jscan_r2scan_shift_40ry_to_60ry_ev": 6.95733615430072e-05,
+    "jscan_r2scan_shift_60ry_to_80ry_ev": 7.783615728840232e-06
+  },
+  "patch_files": [
+    "scripts/patches/abacus_3.11.0-beta15_nspin4_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_spinor_mgga.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan.patch",
+    "scripts/patches/abacus_3.11.0-beta15_lcao_jscan_fs.patch",
+    "scripts/patches/abacus_3.11.0-beta15_pw_jscan_fs.patch"
+  ],
+  "notes": "PW k-mesh convergence compares 4x4x1 and 6x6x1 at 40/160 Ry; cutoff convergence compares 40/160, 60/240, and 80/320 Ry at 4x4x1. All calculations use nspin=4, lspinorb=1, gamma_only=0, mixing_tau=0, scf_thr=1e-5."
+}

@@ -1,0 +1,557 @@
+diff --git a/source/Makefile.Objects b/source/Makefile.Objects
+index 331eb96..ce8f826 100644
+--- a/source/Makefile.Objects
++++ b/source/Makefile.Objects
+@@ -384,6 +384,7 @@ OBJS_GINT=batch_biggrid.o\
+       gint_env_gamma.o\
+       gint_env_k.o\
+       gint_fvl_meta.o\
++      gint_fvl_jspin.o\
+       gint_fvl.o\
+       gint_info.o\
+       gint_interface.o\
+diff --git a/source/source_hamilt/module_gint/CMakeLists.txt b/source/source_hamilt/module_gint/CMakeLists.txt
+index 0e7eb40..f348f4b 100644
+--- a/source/source_hamilt/module_gint/CMakeLists.txt
++++ b/source/source_hamilt/module_gint/CMakeLists.txt
+@@ -21,6 +21,7 @@ if(ENABLE_LCAO)
+     gint_jspin.cpp
+     gint_fvl.cpp
+     gint_fvl_meta.cpp
++    gint_fvl_jspin.cpp
+     gint_env_gamma.cpp
+     gint_env_k.cpp
+     gint_dvlocal.cpp
+diff --git b/source/source_hamilt/module_gint/gint_fvl_jspin.cpp b/source/source_hamilt/module_gint/gint_fvl_jspin.cpp
+new file mode 100644
+index 0000000..6df7f1d
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_fvl_jspin.cpp
+@@ -0,0 +1,148 @@
++#include "gint_fvl_jspin.h"
++#include <algorithm>
++#include "gint_common.h"
++#include "phi_operator.h"
++#include "source_base/global_function.h"
++#include "source_base/tool_quit.h"
++
++namespace ModuleGint
++{
++
++void Gint_fvl_jspin::cal_gint()
++{
++    ModuleBase::TITLE("Gint", "cal_gint_fvl_jspin");
++    ModuleBase::timer::start("Gint", "cal_gint_fvl_jspin");
++    if (vj_.size() != 9)
++    {
++        ModuleBase::WARNING_QUIT("Gint_fvl_jspin", "JSCAN potential vector must contain 9 components.");
++    }
++    std::vector<HContainer<double>> dm_gint(4);
++    for (int is = 0; is < 4; ++is)
++    {
++        dm_gint[is] = gint_info_->get_hr<double>();
++    }
++    dm_2d_to_gint(*gint_info_, dm_im_vec_, dm_gint);
++    cal_fvl_svl_(dm_gint);
++    ModuleBase::timer::end("Gint", "cal_gint_fvl_jspin");
++}
++
++void Gint_fvl_jspin::cal_fvl_svl_(const std::vector<HContainer<double>> &dm_gint)
++{
++#pragma omp parallel
++    {
++        PhiOperator phi_op;
++        std::vector<double> phi;
++        std::vector<double> dphi_x;
++        std::vector<double> dphi_y;
++        std::vector<double> dphi_z;
++        std::vector<double> ddphi_xx;
++        std::vector<double> ddphi_xy;
++        std::vector<double> ddphi_xz;
++        std::vector<double> ddphi_yy;
++        std::vector<double> ddphi_yz;
++        std::vector<double> ddphi_zz;
++        std::vector<double> weighted;
++        std::vector<double> tmp;
++        std::vector<double> neg_g;
++        std::vector<double> hsum_x;
++        std::vector<double> hsum_y;
++        std::vector<double> hsum_z;
++        ModuleBase::matrix *fvl_thread = nullptr;
++        ModuleBase::matrix *svl_thread = nullptr;
++        if (isforce_)
++        {
++            fvl_thread = new ModuleBase::matrix(*fvl_);
++            fvl_thread->zero_out();
++        }
++        if (isstress_)
++        {
++            svl_thread = new ModuleBase::matrix(*svl_);
++            svl_thread->zero_out();
++        }
++#pragma omp for schedule(dynamic)
++        for (int i = 0; i < gint_info_->get_bgrids_num(); i++)
++        {
++            const std::shared_ptr<BigGrid> &biggrid = gint_info_->get_biggrids()[i];
++            if (biggrid->get_atoms().empty())
++            {
++                continue;
++            }
++            phi_op.set_bgrid(biggrid);
++            const int phi_len = phi_op.get_rows() * phi_op.get_cols();
++            phi.resize(phi_len);
++            dphi_x.resize(phi_len);
++            dphi_y.resize(phi_len);
++            dphi_z.resize(phi_len);
++            ddphi_xx.resize(phi_len);
++            ddphi_xy.resize(phi_len);
++            ddphi_xz.resize(phi_len);
++            ddphi_yy.resize(phi_len);
++            ddphi_yz.resize(phi_len);
++            ddphi_zz.resize(phi_len);
++            weighted.resize(phi_len);
++            tmp.resize(phi_len);
++            neg_g.resize(phi_len);
++            hsum_x.resize(phi_len);
++            hsum_y.resize(phi_len);
++            hsum_z.resize(phi_len);
++            phi_op.set_phi_dphi(phi.data(), dphi_x.data(), dphi_y.data(), dphi_z.data());
++            phi_op.set_ddphi(
++                ddphi_xx.data(), ddphi_xy.data(), ddphi_xz.data(), ddphi_yy.data(), ddphi_yz.data(), ddphi_zz.data());
++            std::fill(neg_g.begin(), neg_g.end(), 0.0);
++            std::fill(hsum_x.begin(), hsum_x.end(), 0.0);
++            std::fill(hsum_y.begin(), hsum_y.end(), 0.0);
++            std::fill(hsum_z.begin(), hsum_z.end(), 0.0);
++            const double *dphi[3] = {dphi_x.data(), dphi_y.data(), dphi_z.data()};
++            double *hsum[3] = {hsum_x.data(), hsum_y.data(), hsum_z.data()};
++            for (int a = 0; a < 3; ++a)
++            {
++                const HContainer<double> &dma = dm_gint[a + 1];
++                for (int mu = 0; mu < 3; ++mu)
++                {
++                    const double *field = vj_[a * 3 + mu];
++                    phi_op.phi_mul_vldr3(field, dr3_, dphi[mu], weighted.data());
++                    phi_op.phi_mul_dm(weighted.data(), dma, false, tmp.data());
++                    for (int idx = 0; idx < phi_len; ++idx)
++                    {
++                        neg_g[idx] -= 0.5 * tmp[idx];
++                    }
++                    phi_op.phi_mul_vldr3(field, dr3_, phi.data(), weighted.data());
++                    phi_op.phi_mul_dm(weighted.data(), dma, false, tmp.data());
++                    for (int idx = 0; idx < phi_len; ++idx)
++                    {
++                        hsum[mu][idx] += 0.5 * tmp[idx];
++                    }
++                }
++            }
++            if (isforce_)
++            {
++                phi_op.phi_dot_dphi(neg_g.data(), dphi_x.data(), dphi_y.data(), dphi_z.data(), fvl_thread);
++                phi_op.phi_dot_dphi(hsum_x.data(), ddphi_xx.data(), ddphi_xy.data(), ddphi_xz.data(), fvl_thread);
++                phi_op.phi_dot_dphi(hsum_y.data(), ddphi_xy.data(), ddphi_yy.data(), ddphi_yz.data(), fvl_thread);
++                phi_op.phi_dot_dphi(hsum_z.data(), ddphi_xz.data(), ddphi_yz.data(), ddphi_zz.data(), fvl_thread);
++            }
++            if (isstress_)
++            {
++                phi_op.phi_dot_dphi_r(neg_g.data(), dphi_x.data(), dphi_y.data(), dphi_z.data(), svl_thread);
++                phi_op.phi_dot_dphi_r(hsum_x.data(), ddphi_xx.data(), ddphi_xy.data(), ddphi_xz.data(), svl_thread);
++                phi_op.phi_dot_dphi_r(hsum_y.data(), ddphi_xy.data(), ddphi_yy.data(), ddphi_yz.data(), svl_thread);
++                phi_op.phi_dot_dphi_r(hsum_z.data(), ddphi_xz.data(), ddphi_yz.data(), ddphi_zz.data(), svl_thread);
++            }
++        }
++#pragma omp critical
++        {
++            if (isforce_)
++            {
++                fvl_[0] += fvl_thread[0];
++                delete fvl_thread;
++            }
++            if (isstress_)
++            {
++                svl_[0] += svl_thread[0];
++                delete svl_thread;
++            }
++        }
++    }
++}
++
++} // namespace ModuleGint
+diff --git b/source/source_hamilt/module_gint/gint_fvl_jspin.h b/source/source_hamilt/module_gint/gint_fvl_jspin.h
+new file mode 100644
+index 0000000..bab6d54
+--- /dev/null
++++ b/source/source_hamilt/module_gint/gint_fvl_jspin.h
+@@ -0,0 +1,44 @@
++#ifndef ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_FVL_JSPIN_H
++#define ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_FVL_JSPIN_H
++
++#include "gint.h"
++#include "gint_info.h"
++#include "source_base/matrix.h"
++#include "source_hamilt/module_hcontainer/hcontainer.h"
++#include <vector>
++
++namespace ModuleGint
++{
++
++class Gint_fvl_jspin : public Gint
++{
++  public:
++    Gint_fvl_jspin(
++        const std::vector<const double *> &vj,
++        const std::vector<HContainer<double> *> &dm_im_vec,
++        const bool isforce,
++        const bool isstress,
++        ModuleBase::matrix *fvl,
++        ModuleBase::matrix *svl)
++        : vj_(vj), dm_im_vec_(dm_im_vec), isforce_(isforce), isstress_(isstress), fvl_(fvl), svl_(svl),
++          dr3_(gint_info_->get_mgrid_volume())
++    {
++    }
++
++    void cal_gint();
++
++  private:
++    void cal_fvl_svl_(const std::vector<HContainer<double>> &dm_gint);
++
++    std::vector<const double *> vj_;
++    std::vector<HContainer<double> *> dm_im_vec_;
++    const bool isforce_;
++    const bool isstress_;
++    ModuleBase::matrix *fvl_;
++    ModuleBase::matrix *svl_;
++    double dr3_;
++};
++
++} // namespace ModuleGint
++
++#endif // ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_FVL_JSPIN_H
+diff --git a/source/source_hamilt/module_gint/gint_interface.cpp b/source/source_hamilt/module_gint/gint_interface.cpp
+index 5981206..7ad0d12 100644
+--- a/source/source_hamilt/module_gint/gint_interface.cpp
++++ b/source/source_hamilt/module_gint/gint_interface.cpp
+@@ -2,6 +2,7 @@
+ #include "gint_drho.h"
+ #include "gint_fvl.h"
+ #include "gint_fvl_meta.h"
++#include "gint_fvl_jspin.h"
+ #include "gint_jspin.h"
+ #include "gint_rho.h"
+ #include "gint_tau.h"
+@@ -200,4 +201,16 @@ void cal_gint_fvl_meta(
+     }
+ }
+ 
++void cal_gint_fvl_jspin(
++    const std::vector<const double *> &vj,
++    const std::vector<HContainer<double> *> &dm_im_vec,
++    const bool isforce,
++    const bool isstress,
++    ModuleBase::matrix *fvl,
++    ModuleBase::matrix *svl)
++{
++    Gint_fvl_jspin gint_fvl_jspin(vj, dm_im_vec, isforce, isstress, fvl, svl);
++    gint_fvl_jspin.cal_gint();
++}
++
+ } // namespace ModuleGint
+diff --git a/source/source_hamilt/module_gint/gint_interface.h b/source/source_hamilt/module_gint/gint_interface.h
+index 49b9103..2ab4d8c 100644
+--- a/source/source_hamilt/module_gint/gint_interface.h
++++ b/source/source_hamilt/module_gint/gint_interface.h
+@@ -62,6 +62,14 @@ void cal_gint_fvl_meta(
+     ModuleBase::matrix *fvl,
+     ModuleBase::matrix *svl);
+ 
++void cal_gint_fvl_jspin(
++    const std::vector<const double *> &vj,
++    const std::vector<HContainer<double> *> &dm_im_vec,
++    const bool isforce,
++    const bool isstress,
++    ModuleBase::matrix *fvl,
++    ModuleBase::matrix *svl);
++
+ } // namespace ModuleGint
+ 
+ #endif // ABACUS_SOURCE_HAMILT_MODULE_GINT_GINT_INTERFACE_H
+diff --git a/source/source_hamilt/module_xc/xc_grad.cpp b/source/source_hamilt/module_xc/xc_grad.cpp
+index 574c09c..35dde61 100644
+--- a/source/source_hamilt/module_xc/xc_grad.cpp
++++ b/source/source_hamilt/module_xc/xc_grad.cpp
+@@ -41,9 +41,12 @@ void XC_Functional::gradcorr(
+ {
+     ModuleBase::TITLE("XC_Functional", "gradcorr");
+ 
+-    if ((func_type == 3 || func_type == 5) && nspin == 4)
++    bool domag_eff = domag;
++    bool domag_z_eff = domag_z;
++    if (nspin == 4 && (func_type == 3 || func_type == 5))
+     {
+-        ModuleBase::WARNING_QUIT("gradcorr", "meta-GGA has not been implemented for nspin = 4 yet");
++        domag_eff = false;
++        domag_z_eff = false;
+     }
+ 
+     if (func_type == 0 || func_type == 1)
+@@ -67,14 +70,14 @@ void XC_Functional::gradcorr(
+         return;
+     }
+ 
+-    if (is_stress && !use_libxc && nspin == 4 && (domag || domag_z) && gga_grad == 2)
++    if (is_stress && !use_libxc && nspin == 4 && (domag_eff || domag_z_eff) && gga_grad == 2)
+     {
+         ModuleXC::NCGGA_SF_Builtin::gradcorr_ncgga_lca_builtin(chr, rhopw, ucell->tpiba, stress_gga);
+         return;
+     }
+ 
+ #ifdef __LIBXC
+-    if (is_stress && use_libxc && nspin == 4 && (domag || domag_z) && gga_grad == 2)
++    if (is_stress && use_libxc && nspin == 4 && (domag_eff || domag_z_eff) && gga_grad == 2)
+     {
+         XC_Functional_Libxc::gradcorr_ncgga_sf_libxc(
+             func_id, rhopw->nrxx, ucell->tpiba, chr, &scaling_factor_xc, hybrid_alpha_in, hse_omega_in, stress_gga);
+@@ -94,7 +97,7 @@ void XC_Functional::gradcorr(
+     {
+         nspin0 = 1;
+     }
+-    if (nspin == 4 && (domag || domag_z))
++    if (nspin == 4 && (domag_eff || domag_z_eff))
+     {
+         nspin0 = 2;
+     }
+@@ -125,8 +128,8 @@ void XC_Functional::gradcorr(
+     params.need_laplacian = need_laplacian;
+     params.is_stress = is_stress;
+     params.igcc_is_lyp = igcc_is_lyp;
+-    params.domag = domag;
+-    params.domag_z = domag_z;
++    params.domag = domag_eff;
++    params.domag_z = domag_z_eff;
+     params.gga_grad = gga_grad;
+     params.hybrid_alpha = hybrid_alpha_in;
+     params.hse_omega = hse_omega_in;
+diff --git a/source/source_hamilt/module_xc/xc_grad_kernel.cpp b/source/source_hamilt/module_xc/xc_grad_kernel.cpp
+index 6b8b3e5..f2a7162 100644
+--- a/source/source_hamilt/module_xc/xc_grad_kernel.cpp
++++ b/source/source_hamilt/module_xc/xc_grad_kernel.cpp
+@@ -117,6 +117,16 @@ void gradcorr_xc_kernel(
+                             double v3xc = 0.0;
+                             double vlaplxc = 0.0;
+                             double atau = chr->kin_r[0][ir] / 2.0;
++                            if (XC_Functional::get_jscan_flag())
++                            {
++                                double jj = 0.0;
++                                for (int ip = 0; ip < 9; ++ip)
++                                {
++                                    const double jv = chr->j_r[ip][ir];
++                                    jj += jv * jv;
++                                }
++                                atau -= jj / (2.0 * buf.rhotmp1[ir]);
++                            }
+                             double lapl_val = (!buf.lapl1.empty()) ? buf.lapl1[ir] : 0.0;
+                             XC_Functional_Libxc::tau_xc(
+                                 tls_funcs, arho, grho2a, lapl_val, atau, sxc, v1xc, v2xc, v3xc, vlaplxc,
+diff --git a/source/source_io/module_parameter/read_inp_estruc.cpp b/source/source_io/module_parameter/read_inp_estruc.cpp
+index ac1d07d..31428b6 100644
+--- a/source/source_io/module_parameter/read_inp_estruc.cpp
++++ b/source/source_io/module_parameter/read_inp_estruc.cpp
+@@ -815,12 +815,18 @@ Note: If gamma_only is set to 1, the KPT file will be overwritten. So make sure
+                 ofs << "1 1 1 0 0 0" << std::endl;
+                 ofs.close();
+             }
+-            if (para.input.basis_type == "lcao" && para.input.gamma_only)
++            if (para.input.basis_type == "lcao" && para.input.gamma_only && para.input.nspin == 4)
+             {
+-                if (para.input.nspin == 4)
+-                {
+-                    ModuleBase::WARNING_QUIT("NOTICE", "nspin=4 (soc or noncollinear-spin) does not support gamma\n only calculation");
+-                }
++                para.input.gamma_only = false;
++                GlobalV::ofs_warning << " WARNING : nspin=4 LCAO gamma_only is mapped to a single Gamma k-point "
++                                     << "on the complex spinor path (gamma_only reset to 0)." << std::endl;
++                GlobalV::ofs_warning << " Auto generating k-points file: " << para.input.kpoint_file << std::endl;
++                std::ofstream ofs(para.input.kpoint_file.c_str());
++                ofs << "K_POINTS" << std::endl;
++                ofs << "0" << std::endl;
++                ofs << "Gamma" << std::endl;
++                ofs << "1 1 1 0 0 0" << std::endl;
++                ofs.close();
+             }
+         };
+         this->add_item(item);
+diff --git a/source/source_lcao/pulay_fs_gint.h b/source/source_lcao/pulay_fs_gint.h
+index 26d935a..b34d540 100644
+--- a/source/source_lcao/pulay_fs_gint.h
++++ b/source/source_lcao/pulay_fs_gint.h
+@@ -3,6 +3,8 @@
+ 
+ #include "pulay_fs.h"
+ #include "source_lcao/stress_tools.h"
++#include "source_lcao/rho_tau_lcao.h"
++#include "source_base/tool_quit.h"
+ #include "source_hamilt/module_xc/xc_functional.h"
+ #include "source_io/module_parameter/parameter.h"
+ #include "source_hamilt/module_gint/gint_interface.h"
+@@ -29,6 +31,34 @@ namespace PulayForceStress
+                 vofk_eff[is] = pot->get_eff_vofk(is);
+             }
+             ModuleGint::cal_gint_fvl_meta(nspin, vr_eff, vofk_eff, dm.get_dmr_vec(), isforce, isstress, &f, &s);
++            if (XC_Functional::get_jscan_flag())
++            {
++                if (nspin != 4)
++                {
++                    ModuleBase::WARNING_QUIT("PulayForceStress::cal_pulay_fs",
++                                             "JSCAN force and stress require nspin = 4.");
++                }
++                std::vector<const double*> vj_eff(9, nullptr);
++                for (int ip = 0; ip < 9; ++ip)
++                {
++                    vj_eff[ip] = pot->get_eff_vj(ip);
++                    if (vj_eff[ip] == nullptr)
++                    {
++                        ModuleBase::WARNING_QUIT("PulayForceStress::cal_pulay_fs",
++                                                 "JSCAN spin-current potential is not allocated.");
++                    }
++                }
++                const std::vector<hamilt::HContainer<double>*>& dmr_vec = dm.get_dmr_vec();
++                if (dmr_vec.empty() || dmr_vec[0] == nullptr)
++                {
++                    ModuleBase::WARNING_QUIT("PulayForceStress::cal_pulay_fs",
++                                             "LCAO density matrix is not initialized.");
++                }
++                hamilt::HContainer<double> dmr_im(*dmr_vec[0]);
++                LCAO_domain::fill_jspin_dmr(dm, dmr_im);
++                std::vector<hamilt::HContainer<double>*> dm_im_vec = {&dmr_im};
++                ModuleGint::cal_gint_fvl_jspin(vj_eff, dm_im_vec, isforce, isstress, &f, &s);
++            }
+         }
+         else
+         {
+diff --git a/source/source_lcao/rho_tau_lcao.cpp b/source/source_lcao/rho_tau_lcao.cpp
+index fe24262..75ea9ce 100644
+--- a/source/source_lcao/rho_tau_lcao.cpp
++++ b/source/source_lcao/rho_tau_lcao.cpp
+@@ -55,29 +55,19 @@ void LCAO_domain::dm2tau(std::vector<hamilt::HContainer<double>*> &dmr,
+ }
+ 
+ template <typename TK>
+-void LCAO_domain::dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charge* chr)
++void LCAO_domain::fill_jspin_dmr(const module_dm::DensityMatrix<TK, double>& dm, hamilt::HContainer<double>& dmr_im)
+ {
+-    ModuleBase::TITLE("LCAO_domain", "dm2jspin");
+-    ModuleBase::timer::start("LCAO_domain", "dm2jspin");
+-    if (!XC_Functional::get_jscan_flag())
+-    {
+-        ModuleBase::timer::end("LCAO_domain", "dm2jspin");
+-        return;
+-    }
+-    if (chr == nullptr || chr->j_r == nullptr)
+-    {
+-        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "JSCAN spin-current density buffer is not allocated.");
+-    }
++    ModuleBase::TITLE("LCAO_domain", "fill_jspin_dmr");
++    ModuleBase::timer::start("LCAO_domain", "fill_jspin_dmr");
+     const std::vector<hamilt::HContainer<double>*>& dmr_vec = dm.get_dmr_vec();
+     if (dmr_vec.empty() || dmr_vec[0] == nullptr)
+     {
+-        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "LCAO density matrix is not initialized.");
++        ModuleBase::WARNING_QUIT("LCAO_domain::fill_jspin_dmr", "LCAO density matrix is not initialized.");
+     }
+     const hamilt::HContainer<double>* dmr0 = dmr_vec[0];
+     const std::vector<int> ijr_info = dmr0->get_ijr_info();
+     hamilt::HContainer<std::complex<double>> dmr_full(dmr0->get_paraV(), nullptr, &ijr_info);
+     dm.cal_dmr_full(&dmr_full, -1);
+-    hamilt::HContainer<double> dmr_im(*dmr0);
+     dmr_im.set_zero();
+     for (int iap = 0; iap < dmr_full.size_atom_pairs(); ++iap)
+     {
+@@ -114,6 +104,30 @@ void LCAO_domain::dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charg
+             }
+         }
+     }
++    ModuleBase::timer::end("LCAO_domain", "fill_jspin_dmr");
++}
++
++template <typename TK>
++void LCAO_domain::dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charge* chr)
++{
++    ModuleBase::TITLE("LCAO_domain", "dm2jspin");
++    ModuleBase::timer::start("LCAO_domain", "dm2jspin");
++    if (!XC_Functional::get_jscan_flag())
++    {
++        ModuleBase::timer::end("LCAO_domain", "dm2jspin");
++        return;
++    }
++    if (chr == nullptr || chr->j_r == nullptr)
++    {
++        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "JSCAN spin-current density buffer is not allocated.");
++    }
++    const std::vector<hamilt::HContainer<double>*>& dmr_vec = dm.get_dmr_vec();
++    if (dmr_vec.empty() || dmr_vec[0] == nullptr)
++    {
++        ModuleBase::WARNING_QUIT("LCAO_domain::dm2jspin", "LCAO density matrix is not initialized.");
++    }
++    hamilt::HContainer<double> dmr_im(*dmr_vec[0]);
++    fill_jspin_dmr(dm, dmr_im);
+     for (int ip = 0; ip < 9; ++ip)
+     {
+         ModuleBase::GlobalFunc::ZEROS(chr->j_r[ip], chr->nrxx);
+@@ -123,6 +137,10 @@ void LCAO_domain::dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charg
+     ModuleBase::timer::end("LCAO_domain", "dm2jspin");
+ }
+ 
++template void LCAO_domain::fill_jspin_dmr<double>(
++    const module_dm::DensityMatrix<double, double>&, hamilt::HContainer<double>&);
++template void LCAO_domain::fill_jspin_dmr<std::complex<double>>(
++    const module_dm::DensityMatrix<std::complex<double>, double>&, hamilt::HContainer<double>&);
+ template void LCAO_domain::dm2jspin<double>(const module_dm::DensityMatrix<double, double>&, Charge*);
+ template void LCAO_domain::dm2jspin<std::complex<double>>(
+     const module_dm::DensityMatrix<std::complex<double>, double>&, Charge*);
+diff --git a/source/source_lcao/rho_tau_lcao.h b/source/source_lcao/rho_tau_lcao.h
+index 5ff1c5d..d5ff766 100644
+--- a/source/source_lcao/rho_tau_lcao.h
++++ b/source/source_lcao/rho_tau_lcao.h
+@@ -21,6 +21,9 @@ namespace LCAO_domain
+ 
+     template <typename TK>
+     void dm2jspin(const module_dm::DensityMatrix<TK, double>& dm, Charge* chr);
++
++    template <typename TK>
++    void fill_jspin_dmr(const module_dm::DensityMatrix<TK, double>& dm, hamilt::HContainer<double>& dmr_im);
+ }
+ 
+ #endif
+diff --git a/source/source_pw/module_pwdft/force_pw_cc.cpp b/source/source_pw/module_pwdft/force_pw_cc.cpp
+index 269d481..e8e286e 100644
+--- a/source/source_pw/module_pwdft/force_pw_cc.cpp
++++ b/source/source_pw/module_pwdft/force_pw_cc.cpp
+@@ -66,10 +66,11 @@ void Forces<FPTYPE, Device>::cal_force_cc(
+     if (XC_Functional::get_ked_flag())
+     {
+ #ifdef __LIBXC
++        ModuleBase::matrix vj_dummy;
+         const std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> etxc_vtxc_v =
+             XC_Functional_Libxc::v_xc_meta(
+                 XC_Functional::get_func_id(), rho_basis->nrxx, ucell_in.omega, ucell_in.tpiba, chr, nspin, hybrid_alpha,
+-                hse_omega);
++                hse_omega, XC_Functional::get_jscan_flag() ? &vj_dummy : nullptr);
+ 
+         // etxc = std::get<0>(etxc_vtxc_v);
+         // vtxc = std::get<1>(etxc_vtxc_v);
+diff --git a/source/source_pw/module_pwdft/stress_cc.cpp b/source/source_pw/module_pwdft/stress_cc.cpp
+index d1f4ba6..2c5dac6 100644
+--- a/source/source_pw/module_pwdft/stress_cc.cpp
++++ b/source/source_pw/module_pwdft/stress_cc.cpp
+@@ -64,10 +64,11 @@ void Stress_Func<FPTYPE, Device>::stress_cc(
+     if (XC_Functional::get_ked_flag())
+     {
+ #ifdef __LIBXC
++        ModuleBase::matrix vj_dummy;
+         const std::tuple<double, double, ModuleBase::matrix, ModuleBase::matrix> etxc_vtxc_v =
+             XC_Functional_Libxc::v_xc_meta(
+                 XC_Functional::get_func_id(), rho_basis->nrxx, ucell.omega, ucell.tpiba, chr, nspin, hybrid_alpha,
+-                hse_omega);
++                hse_omega, XC_Functional::get_jscan_flag() ? &vj_dummy : nullptr);
+ 
+         // etxc = std::get<0>(etxc_vtxc_v);
+         // vtxc = std::get<1>(etxc_vtxc_v);

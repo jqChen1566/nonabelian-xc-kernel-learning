@@ -1,0 +1,30 @@
+{
+  "program": "ABACUS v3.11.0-beta15 with PW JSCAN and PW mGGA stress patches",
+  "system": "2H-MoSe2 monolayer, 4x4x1 k-mesh with SOC, 40/160 Ry",
+  "volume_ang3": 187.25104285957917,
+  "strain_eps": 0.004,
+  "force_disp_direct": 0.00025,
+  "force_disp_ang": 0.004999999999997963,
+  "r2scan_4x4_force_check": {
+    "base_energy_ev": -8461.099303743706,
+    "zp_energy_ev": -8461.100275397957,
+    "zm_energy_ev": -8461.097939063293,
+    "analytic_se1_z_ev_ang": 0.2402628349,
+    "finite_difference_se1_z_ev_ang": 0.23363346645065092,
+    "residual_ev_ang": 0.006629368449349082
+  },
+  "pbe_100ry_stress_check": {
+    "analytic_stress_zz_kbar": 14.2429681668,
+    "finite_difference_stress_zz_kbar": 14.369453531471095,
+    "residual_kbar": -0.12648536467109395,
+    "energy_ev": -8511.106021128433,
+    "zzp_energy_ev": -8511.109187336971,
+    "zzm_energy_ev": -8511.10246973767
+  },
+  "pbe_scalar_stress_zz_cutoff_kbar": {
+    "40ry": -3846.0812899408,
+    "60ry": -227.2476749396,
+    "100ry": 14.2429681668
+  },
+  "notes": "4x4x1 SOC force/stress finite-difference attempt at 40/160 Ry. The R2SCAN pair (scf_thr 1e-8, displacement +/-0.00025 direct) retains an O(1e-2) eV/Ang force residual from SCF/SCC convergence; the JSCAN 4x4x1 finite-difference pair was not completed. Dedicated force/stress validation therefore uses the 2x2x1 scf_thr 1e-10 suite in data/96. The PBE scalar 100 Ry stress check uses scf_thr 1e-8 with epsilon=+/-0.002; the 40/60/100 Ry stress entries document the cutoff/Pulay residual."
+}

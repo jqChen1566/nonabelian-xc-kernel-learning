@@ -1,0 +1,61 @@
+{
+  "unit": "Bohr",
+  "soc_reference": {},
+  "molecules": {
+    "HI": {
+      "full_r2scan": {
+        "energy_ha": -7115.603403163482,
+        "gap_ha": 0.21708098193307174,
+        "gap_eV": 5.907074446039157,
+        "cycles": 6,
+        "time_s": 1.2473783493041992,
+        "hcore_block_diff": 0.0,
+        "hcore_soc_block_norm": 0.0
+      },
+      "exchange_only_r2scan": {
+        "energy_ha": -7112.717168557615,
+        "gap_ha": 0.22354708488939745,
+        "gap_eV": 6.083026071090061,
+        "cycles": 7,
+        "time_s": 2.495058059692383,
+        "hcore_block_diff": 0.0,
+        "hcore_soc_block_norm": 0.0
+      },
+      "soc_full_gap_r2scan_eV": 5.626603562633646,
+      "soc_full_gap_jscan_eV": 5.6303838367364225,
+      "soc_shift_full_r2scan_eV": -0.28047088340551163,
+      "soc_shift_full_jscan_eV": -0.2766906093027348,
+      "soc_shift_diff_full_eV": 0.003780274102776815
+    },
+    "HAt": {
+      "full_r2scan": {
+        "energy_ha": -22878.398535997236,
+        "gap_ha": 0.1899088249565257,
+        "gap_eV": 5.167682387413746,
+        "cycles": 7,
+        "time_s": 8.047313213348389,
+        "hcore_block_diff": 0.0,
+        "hcore_soc_block_norm": 0.0
+      },
+      "exchange_only_r2scan": {
+        "energy_ha": -22873.085408773695,
+        "gap_ha": 0.19629809101716675,
+        "gap_eV": 5.3415431740182315,
+        "cycles": 7,
+        "time_s": 7.444869041442871,
+        "hcore_block_diff": 0.0,
+        "hcore_soc_block_norm": 0.0
+      },
+      "soc_full_gap_r2scan_eV": 4.466924292480826,
+      "soc_full_gap_jscan_eV": 4.4875888107153,
+      "soc_shift_full_r2scan_eV": -0.7007580949329197,
+      "soc_shift_full_jscan_eV": -0.6800935766984457,
+      "soc_shift_diff_full_eV": 0.020664518234474016,
+      "soc_exchange_only_gap_r2scan_eV": 4.643109915759455,
+      "soc_exchange_only_gap_jscan_eV": 4.671502232357192,
+      "soc_shift_exchange_only_r2scan_eV": -0.6984332582587767,
+      "soc_shift_exchange_only_jscan_eV": -0.6700409416610391,
+      "soc_shift_diff_exchange_only_eV": 0.028392316597737555
+    }
+  }
+}

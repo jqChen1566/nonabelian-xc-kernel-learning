@@ -1,0 +1,24 @@
+{
+  "program": "DIRAC (4-component Dirac-Coulomb Hartree-Fock)",
+  "input": "data/dirac_external/HAt_4c_hf.inp",
+  "molecule": "data/dirac_external/HAt.mol",
+  "output": "data/dirac_external/HAt_4c_hf_HAt.out",
+  "geometry": "HAt.mol 1.69302 Angstrom = 3.199344 bohr; PySCF 2c reference 3.2 bohr (linear, CINFV)",
+  "basis": "dyall.ae2z, all-electron, large component; small component generated internally",
+  "electrons_orbitals_line": "* Closed shell SCF calculation with    86 electrons in   43 orbitals.",
+  "electronic_energy_ha": -22940.51703958345,
+  "total_energy_ha": -22913.949091720726,
+  "homo_ha": -0.32640289,
+  "lumo_ha": 0.08358,
+  "gap_ha": 0.40998289,
+  "gap_ev": 11.15620277403641,
+  "pyscf_x2c_ghf_reference": {
+    "basis": "x2c-svpall",
+    "energy_ha": -22854.835649554734,
+    "homo_ha": -0.3192797960762538,
+    "lumo_ha": 0.10691247376403655,
+    "gap_ha": 0.42619226984029035,
+    "gap_ev": 11.597282469678483
+  },
+  "note": "DIRAC 4c HF all-electron gap 11.16 eV vs PySCF 2c X2C-GHF 11.60 eV; basis and Hamiltonian differ; single-point reference only, 4c response kernel not computed"
+}

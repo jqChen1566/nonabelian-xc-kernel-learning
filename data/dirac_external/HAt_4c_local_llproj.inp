@@ -1,0 +1,148 @@
+**DIRAC
+.TITLE
+HAt 4c x2c-SVPall uncontracted local FC response LL projection
+.WAVE FUNCTION
+.PROPERTIES
+**MOLECULE
+.SYMMETRY
+CINFV
+**WAVE FUNCTION
+.SCF
+*SCF
+.CLOSED SHELL
+ 86
+.MAXITR
+ 80
+**PROPERTIES
+*LINEAR RESPONSE
+.THRESH
+ 1.0D-6
+.A OPERATOR
+ 'H_0_p'
+ DIAGONAL
+ 'FC H  01'
+.A OPERATOR
+ 'H_0_m'
+ BETA
+ 'FC H  01'
+.A OPERATOR
+ 'H_x_p'
+ XSIGMA
+ 'FC H  01'
+.A OPERATOR
+ 'H_x_m'
+ XBETASIG
+ 'FC H  01'
+.A OPERATOR
+ 'H_y_p'
+ YSIGMA
+ 'FC H  01'
+.A OPERATOR
+ 'H_y_m'
+ YBETASIG
+ 'FC H  01'
+.A OPERATOR
+ 'H_z_p'
+ ZSIGMA
+ 'FC H  01'
+.A OPERATOR
+ 'H_z_m'
+ ZBETASIG
+ 'FC H  01'
+.A OPERATOR
+ 'At_0_p'
+ DIAGONAL
+ 'FC At 02'
+.A OPERATOR
+ 'At_0_m'
+ BETA
+ 'FC At 02'
+.A OPERATOR
+ 'At_x_p'
+ XSIGMA
+ 'FC At 02'
+.A OPERATOR
+ 'At_x_m'
+ XBETASIG
+ 'FC At 02'
+.A OPERATOR
+ 'At_y_p'
+ YSIGMA
+ 'FC At 02'
+.A OPERATOR
+ 'At_y_m'
+ YBETASIG
+ 'FC At 02'
+.A OPERATOR
+ 'At_z_p'
+ ZSIGMA
+ 'FC At 02'
+.A OPERATOR
+ 'At_z_m'
+ ZBETASIG
+ 'FC At 02'
+.B OPERATOR
+ 'H_0_p'
+ DIAGONAL
+ 'FC H  01'
+.B OPERATOR
+ 'H_0_m'
+ BETA
+ 'FC H  01'
+.B OPERATOR
+ 'H_x_p'
+ XSIGMA
+ 'FC H  01'
+.B OPERATOR
+ 'H_x_m'
+ XBETASIG
+ 'FC H  01'
+.B OPERATOR
+ 'H_y_p'
+ YSIGMA
+ 'FC H  01'
+.B OPERATOR
+ 'H_y_m'
+ YBETASIG
+ 'FC H  01'
+.B OPERATOR
+ 'H_z_p'
+ ZSIGMA
+ 'FC H  01'
+.B OPERATOR
+ 'H_z_m'
+ ZBETASIG
+ 'FC H  01'
+.B OPERATOR
+ 'At_0_p'
+ DIAGONAL
+ 'FC At 02'
+.B OPERATOR
+ 'At_0_m'
+ BETA
+ 'FC At 02'
+.B OPERATOR
+ 'At_x_p'
+ XSIGMA
+ 'FC At 02'
+.B OPERATOR
+ 'At_x_m'
+ XBETASIG
+ 'FC At 02'
+.B OPERATOR
+ 'At_y_p'
+ YSIGMA
+ 'FC At 02'
+.B OPERATOR
+ 'At_y_m'
+ YBETASIG
+ 'FC At 02'
+.B OPERATOR
+ 'At_z_p'
+ ZSIGMA
+ 'FC At 02'
+.B OPERATOR
+ 'At_z_m'
+ ZBETASIG
+ 'FC At 02'
+*END OF INPUT

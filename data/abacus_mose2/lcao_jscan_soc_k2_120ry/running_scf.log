@@ -1,0 +1,658 @@
+                                                                                     
+                              ABACUS v3.11.0-beta15
+
+               Atomic-orbital Based Ab-initio Computation at UStc                    
+
+                     Website: http://abacus.ustc.edu.cn/                             
+               Documentation: https://abacus.deepmodeling.com/                       
+                  Repository: https://github.com/abacusmodeling/abacus-develop       
+                              https://github.com/deepmodeling/abacus-develop         
+                      Commit: unknown
+
+    Start Time is Sun Dec 27 00:03:46 2026
+                                                                                     
+ ------------------------------------------------------------------------------------
+
+ READING GENERAL INFORMATION
+                           global_out_dir = OUT.mose2_lcao_jscan_soc_k2_120ry/
+                           global_in_card = INPUT
+ Write Input parameters to file: OUT.mose2_lcao_jscan_soc_k2_120ry/INPUT.info
+                               pseudo_dir = work/pseudo/
+                              orbital_dir = work/abacus_mose2/orb/
+                                    DRANK = 1
+                                    DSIZE = 16
+                                   DCOLOR = 1
+                                    GRANK = 1
+                                    GSIZE = 1
+
+ #ENERGY SOLVER# ksdft_lcao
+ RUNNING WITH DEVICE  : CPU / AMD EPYC 7502 32-Core Processor (x2)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                        #Setup Unitcell#                            |
+ | From the input file and the structure file we know the number of   |
+ | different elements in this unitcell, then we list the detail       |
+ | information for each element, especially the zeta and polar atomic |
+ | orbital number for each element. The total atom number is counted. |
+ | We calculate the nearest atom distance for each atom and show the  |
+ | Cartesian and Direct coordinates for each atom. We list the file   |
+ | address for atomic orbitals. The volume and the lattice vectors    |
+ | in real and reciprocal space is also shown.                        |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ READING UNITCELL INFORMATION
+                       Number of elements = 2
+                  Lattice constant (Bohr) = 1
+              Lattice constant (Angstrom) = 0.529177
+
+ READING ATOM TYPE 1
+                               Atom label = Mo
+                      L=0, number of zeta = 4
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 1
+              Magnetization for this type = [ 0, 0, 0 ]
+
+ READING ATOM TYPE 2
+                               Atom label = Se
+                      L=0, number of zeta = 2
+                      L=1, number of zeta = 2
+                      L=2, number of zeta = 2
+                      L=3, number of zeta = 1
+            Number of atoms for this type = 2
+              Magnetization for this type = [ 0, 0, 0 ]
+
+ WARNING: nspin=4 but no initial magnetization is set in STRU; all atoms start from zero magnetic moment.
+          If a magnetic ground state is expected, set 'mag' explicitly in STRU for the magnetic atoms.
+          With noncolin=0 the x/y components of 'mag' are discarded, so a moment given purely along x/y also leaves a zero starting moment.
+
+                        TOTAL ATOM NUMBER = 3
+
+ DIRECT COORDINATES
+ atom                  x                  y                  z     mag
+   Mo     0.000000000000     0.000000000000     0.500000000000  0.0000
+   Se     0.333333333299     0.666666666701     0.582500000000  0.0000
+   Se     0.333333333299     0.666666666701     0.417500000000  0.0000
+
+ ATOMIC VELOCITIES
+ atom                 vx                 vy                 vz
+   Mo                  0                  0                  0
+   Se                  0                  0                  0
+   Se                  0                  0                  0
+
+                     Cell volume (Bohr^3) = 1263.63
+                        Cell volume (A^3) = 187.251
+
+ Lattice vectors: (Cartesian coordinate: in unit of a_0)
+             +6.21342                  +0                  +0
+             -3.10671            +5.38098                  +0
+                   +0                  +0            +37.7945
+ Reciprocal vectors: (Cartesian coordinate: in unit of 2 pi/a_0)
+            +0.160942          +0.0929199                  -0
+                   +0            +0.18584                  -0
+                   +0                  -0          +0.0264589
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                 #Read Pseudopotentials Files#                      |
+ | ABACUS supports norm-conserving (NC) pseudopotentials for both     |
+ | plane wave basis set and numerical atomic orbital basis set.       |
+ | In addition, ABACUS supports ultrasoft pseudopotentials (USPP)     |
+ | for plane wave basis set.                                          |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Mo.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 1
+                        Valence electrons = 14
+                                     Lmax = 2
+                           Number of zeta = 6
+                     Number of projectors = 10
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = JSCAN
+                PAO radial cut off (Bohr) = 15
+
+                     Pseudopotential file = Se.upf
+                     Pseudopotential type = NC
+          Exchange-correlation functional = PBE
+                 Nonlocal core correction = 1
+                        Valence electrons = 16
+                                     Lmax = 2
+                           Number of zeta = 5
+                     Number of projectors = 10
+                           L of projector = 0
+                           L of projector = 0
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 1
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                           L of projector = 2
+                    DFT functional set to = JSCAN
+         Number of pseudo atomic orbitals = 56
+            Electron number of element Mo = 14
+      Total electron number of element Mo = 14
+            Electron number of element Se = 16
+      Total electron number of element Se = 32
+          Autoset the number of electrons = 46
+               Occupied electronic states = 46
+                 Number of basis (NLOCAL) = 154
+     Number of electronic states (NBANDS) = 66
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ Warning: the number of valence electrons in pseudopotential > 6 for Mo: [Kr] 4d5 5s1
+ Warning: the number of valence electrons in pseudopotential > 6 for Se: [Ar] 3d10 4s2 4p4
+ Pseudopotentials with additional electrons can yield (more) accurate outcomes, but may be less efficient.
+ If you're confident that your chosen pseudopotential is appropriate, you can safely ignore this warning.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+                  
+ Libxc v7.0.0
+	S. Lehtola, C. Steigemann, M. J.T. Oliveira, and M. A.L. Marques.,  SoftwareX 7, 1–5 (2018)
+ XC: Re-regularized SCAN exchange by Furness et al
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020)
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020)
+ XC: Re-regularized SCAN correlation by Furness et al
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 8208-8215 (2020)
+	J. W. Furness, A. D. Kaplan, J. Ning, J. P. Perdew, and J. Sun.,  J. Phys. Chem. Lett. 11, 9248-9248 (2020)
+
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |           #Setup Plane Waves of Charge/Potential#                  |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR CHARGE/POTENTIAL
+  Energy cutoff for charge/potential (Ry) = 480
+            FFT grid for charge/potential = [ 45, 45, 270 ]
+           Number of FFT grids this proc. = 36450
+                Division for big FFT grid = [ 5, 5, 3 ]
+      FFT (big) grid for charge/potential = [ 9, 9, 90 ]
+     Number of FFT (big) grids this proc. = 486
+                    Number of plane waves = 224723
+        Number of sticks on FFT x-y plane = 1285
+
+ PARALLEL PW FOR CHARGE/POTENTIAL
+     PROC   COLUMNS(POT)             PW
+        1             80          14046
+        2             80          14046
+        3             80          14044
+        4             81          14051
+        5             80          14044
+        6             81          14051
+        7             81          14051
+        8             80          14038
+        9             81          14051
+       10             81          14051
+       11             80          14036
+       12             80          14038
+       13             80          14044
+       14             80          14044
+       15             80          14044
+       16             80          14044
+ --------------- SUM -------------------
+       16           1285         224723
+
+                            Number of |g| = 5606
+                                  Max |g| = 12.1569
+                                  Min |g| = 0.103609
+ DONE : SETUP UNITCELL Time : 0.225534 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                       #Setup K-points#                             |
+ | We setup the k-points according to input parameters.               |
+ | The reduced k-points are set according to symmetry operations.     |
+ | We treat the spin as another set of k-points.                      |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+ SETUP K-POINTS
+                                    nspin = 4
+                   Input type of k points = Monkhorst-Pack(Gamma)
+                                   nkstot = 4
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.2500
+       2  0.50000000  0.00000000  0.00000000  0.2500
+       3  0.00000000  0.50000000  0.00000000  0.2500
+       4  0.50000000  0.50000000  0.00000000  0.2500
+
+ Write K-point information to file: OUT.mose2_lcao_jscan_soc_k2_120ry/KPT.info
+
+       Number of k-points in this process = 4
+       Minimum distributed k-point number = 4
+
+ K-POINTS CARTESIAN COORDINATES
+ KPOINTS CARTESIAN_X CARTESIAN_Y CARTESIAN_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.2500
+       2  0.08047099  0.04645995  0.00000000  0.2500
+       3  0.00000000  0.09291989  0.00000000  0.2500
+       4  0.08047099  0.13937984  0.00000000  0.2500
+
+
+ K-POINTS DIRECT COORDINATES
+ KPOINTS    DIRECT_X    DIRECT_Y    DIRECT_Z  WEIGHT
+       1  0.00000000  0.00000000  0.00000000  0.2500
+       2  0.50000000  0.00000000  0.00000000  0.2500
+       3  0.00000000  0.50000000  0.00000000  0.2500
+       4  0.50000000  0.50000000  0.00000000  0.2500
+
+ DONE : INIT K-POINTS Time : 0.227182 (SEC)
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ | Setup charge mixing parameters                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+                              mixing_type = pulay
+                              mixing_beta = 0.1
+                               mixing_gg0 = 1
+                           mixing_gg0_min = 0.1
+                          mixing_beta_mag = 0.4
+                           mixing_gg0_mag = 0
+                              mixing_ndim = 8
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |              #Setup Plane Waves of Wave Functions#                 |
+ | Use the kinetic energy cutoff and the lattice vectors to generate  |
+ | the dimensions of FFT grid, which is used to represent the wave    |
+ | functions of electrons.                                            |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP PLANE WAVES FOR WAVE FUNCTIONS
+     Energy cutoff for wavefunc (unit:Ry) = 120
+              FFT grid for wave functions = [ 45, 45, 270 ]
+              Number of total plane waves = 36569
+        Number of sticks on FFT x-y plane = 379
+
+ PARALLEL PW FOR WAVE FUNCTIONS
+     PROC   COLUMNS(POT)             PW
+        1             23           2275
+        2             24           2288
+        3             24           2292
+        4             23           2275
+        5             23           2275
+        6             24           2292
+        7             24           2292
+        8             24           2292
+        9             24           2282
+       10             24           2292
+       11             24           2292
+       12             24           2292
+       13             24           2292
+       14             24           2292
+       15             23           2273
+       16             23           2273
+ --------------- sum -------------------
+       16            379          36569
+ DONE : INIT PLANEWAVE Time : 0.271473 (SEC)
+
+                                 init_chg = atomic
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 20.1484 MB
+
+ *** Memory Allocation Warning ***  ORB::Jl(x) 26.8646 MB
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Mo
+ SET NONLOCAL PSEUDOPOTENTIAL PROJECTORS FOR ELEMENT Se
+ Max number of nonlocal projectors (all elements) = 10
+
+ ABACUS: LCAO dense-matrix memory estimate (lower bound)
+   NLOCAL=154  nbands=66  nspin=4  nks=4  gamma_only=false  solver=scalapack_gvx
+   required (full matrices, one copy): H 370.56 KB + S 370.56 KB + DMK 1.45 MB + Psi 635.25 KB
+     = 2.79 MB total
+
+ DONE : CHARGE Time : 1.36091 (SEC)
+
+ DONE : POTENTIALS Time : 1.79209 (SEC)
+
+ ================================================================
+ SELF-CONSISTENT
+ ================================================================
+
+
+ >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ |                                                                    |
+ |                    #Search Adjacent Atoms#                         |
+ | Set the adjacent atoms for each atom and set the periodic boundary |
+ | condition for the atoms on real space FFT grid. For k-dependent    |
+ | algorithm, we also need to set the sparse H and S matrix element   |
+ | for each atom.                                                     |
+ |                                                                    |
+ <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+ SETUP SEARCHING RADIUS
+         Orbital max radius cutoff (Bohr) = 8
+  Nonlocal proj. max radius cutoff (Bohr) = 1.94
+                     Search radius (Bohr) = 19.9
+ SEARCH ADJACENT ATOMS
+                  searching radius (Bohr) = 19.9
+          Radius (unit: lattice constant) = 19.9
+                      Max number of cells = [ 5, 5, 2 ]
+                      Min number of cells = [ 4, 4, 1 ]
+                 Min coordinates of atoms = [ -37.3, -21.5, -22 ]
+                 Max coordinates of atoms = [ 37.3, 25.1, 59.8 ]
+                   Number of needed cells = [ 9, 9, 3 ]
+                                ParaV.nnr = 36224
+ DONE : INIT SCF Time : 2.47331 (SEC)
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         1
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ 5.67301e-16, 9.97901e-16, 2.87247e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 8.93805e-15
+               Electron density deviation = 0.0573811
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -625.4489807061      -8509.6699458951     
+  E_Harris       -636.6780278259      -8662.4489698341     
+  E_Fermi        0.1246271443         1.6956392881         
+  E_gap(k)       0.1989767857         2.7072180555         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         2
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -7.50544e-16, 9.66637e-16, 3.0812e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 9.72304e-15
+               Electron density deviation = 0.0404771
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9978963596      -8585.1668165046     
+  E_Harris       -629.4293833596      -8563.8261023171     
+  E_Fermi        0.0328403722         0.4468161863         
+  E_gap(k)       0.1652909236         2.2488983891         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         3
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -1.55676e-15, 8.03531e-16, 0 ]
+       Absolute magnetism (Bohr mag/cell) = 1.08248e-14
+               Electron density deviation = 0.0259936
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9719945857      -8584.8144047912     
+  E_Harris       -625.8358479673      -8514.9335450174     
+  E_Fermi        0.0356699032         0.4853139301         
+  E_gap(k)       0.1465564725         1.9940031054         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         4
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -9.35438e-16, 0, 6.47464e-16 ]
+       Absolute magnetism (Bohr mag/cell) = 9.94451e-15
+               Electron density deviation = 0.0104816
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9471321037      -8584.4761333690     
+  E_Harris       -630.8399579683      -8583.0179544489     
+  E_Fermi        0.0685288069         0.9323822509         
+  E_gap(k)       0.1486885530         2.0230115484         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         5
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ 0, 0, 1.03839e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 1.00228e-14
+               Electron density deviation = 0.00615313
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9400000038      -8584.3790961715     
+  E_Harris       -633.3901455690      -8617.7150367885     
+  E_Fermi        0.0850324135         1.1569253389         
+  E_gap(k)       0.1513452817         2.0591581960         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         6
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -3.3064e-16, -1.11253e-15, -3.72058e-16 ]
+       Absolute magnetism (Bohr mag/cell) = 9.63155e-15
+               Electron density deviation = 0.00127511
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9498485060      -8584.5130919185     
+  E_Harris       -630.6299947240      -8580.1612579560     
+  E_Fermi        0.0658021797         0.8952845843         
+  E_gap(k)       0.1442033251         1.9619868920         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         7
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -1.28411e-16, -1.58318e-15, -4.24385e-16 ]
+       Absolute magnetism (Bohr mag/cell) = 1.00367e-14
+               Electron density deviation = 0.000996509
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9438256060      -8584.4311461596     
+  E_Harris       -631.0505427184      -8585.8831069628     
+  E_Fermi        0.0672819414         0.9154177751         
+  E_gap(k)       0.1457145862         1.9825486540         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         8
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ 1.80633e-15, -1.24145e-15, 4.95136e-16 ]
+       Absolute magnetism (Bohr mag/cell) = 9.36962e-15
+               Electron density deviation = 0.00030558
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9471675478      -8584.4766156113     
+  E_Harris       -630.8768693582      -8583.5201596725     
+  E_Fermi        0.0666484489         0.9067986675         
+  E_gap(k)       0.1460320501         1.9868679720         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#         9
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -3.33648e-16, 8.01828e-16, -6.20151e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 1.04736e-14
+               Electron density deviation = 0.000240534
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9450220717      -8584.4474249106     
+  E_Harris       -631.0136956294      -8585.3817765969     
+  E_Fermi        0.0669156990         0.9104347915         
+  E_gap(k)       0.1465731557         1.9942300908         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        10
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -1.57721e-15, 2.31403e-15, 3.57622e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 1.06728e-14
+               Electron density deviation = 8.38246e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9461601551      -8584.4629093297     
+  E_Harris       -630.9721769974      -8584.8168866291     
+  E_Fermi        0.0668167200         0.9090881133         
+  E_gap(k)       0.1463825833         1.9916372205         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        11
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ -2.14177e-15, 8.81153e-16, -2.53395e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 9.89769e-15
+               Electron density deviation = 1.24161e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9460438660      -8584.4613271353     
+  E_Harris       -630.9511603519      -8584.5309404974     
+  E_Fermi        0.0667559957         0.9082619177         
+  E_gap(k)       0.1462707653         1.9901158590         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        12
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ 0, -1.69059e-15, 2.82474e-16 ]
+       Absolute magnetism (Bohr mag/cell) = 8.63173e-15
+               Electron density deviation = 1.0199e-05
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9459309374      -8584.4597906638     
+  E_Harris       -630.9487854891      -8584.4986288321     
+  E_Fermi        0.0667349406         0.9079754479         
+  E_gap(k)       0.1462637375         1.9900202410         
+ ----------------------------------------------------------
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ --> #ION MOVE#         1  #ELEC ITER#        13
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+          Total magnetism (Bohr mag/cell) = [ 0, -4.1587e-16, 2.86769e-15 ]
+       Absolute magnetism (Bohr mag/cell) = 8.38264e-15
+ Write Charge density restart file to file: OUT.mose2_lcao_jscan_soc_k2_120ry/mose2_lcao_jscan_soc_k2_120ry-CHARGE-DENSITY.restart
+ Write Kinetic energy density restart file to file: OUT.mose2_lcao_jscan_soc_k2_120ry/mose2_lcao_jscan_soc_k2_120ry-TAU-DENSITY.restart
+               Electron density deviation = 3.01748e-06
+ ----------------------------------------------------------
+      Energy           Rydberg                 eV          
+ ----------------------------------------------------------
+  E_KohnSham     -630.9459238625      -8584.4596944045     
+  E_KS(sigma->0) -630.9459238625      -8584.4596944045     
+  E_Harris       -630.9455626750      -8584.4547801967     
+  E_band         -102.4174835372      -1393.4613509272     
+  E_one_elec     -3069.2704760689     -41759.5671777101    
+  E_Hartree      1529.7320932806      20813.0728820830     
+  E_xc           -123.1569956811      -1675.6368898238     
+  E_Ewald        1031.7494546069      14037.6714910464     
+  E_entropy(-TS) -0.0000000000        -0.0000000000        
+  E_descf        0.0000000000         0.0000000000         
+  E_localpp      -3233.0810284744     -43988.3240829521    
+  E_exx          0.0000000000         0.0000000000         
+  E_Fermi        0.0666967829         0.9074562857         
+  E_gap(k)       0.1462623855         1.9900018464         
+ ----------------------------------------------------------
+
+ #SCF IS CONVERGED#
+ #TOTAL ENERGY# -8584.4596944 eV
+ #FERMI ENERGY# 0.90745628573 eV
+ Write Eigenvalues and occupations to file: OUT.mose2_lcao_jscan_soc_k2_120ry/eig_occ.txt
+
+ --------------------------------------------
+ !FINAL_ETOT_IS -8584.459694404486 eV
+ --------------------------------------------
+
+
+
+ TIME STATISTICS
+---------------------------------------------------------------------
+  CLASS_NAME            NAME           TIME/s  CALLS   AVG/s  PER/%  
+---------------------------------------------------------------------
+              total                    785.09 13       60.39  100.00 
+ Driver       atomic_world             785.09 1        785.09 100.00 
+ Relax_Driver relax_driver             783.28 1        783.28 99.77  
+ ESolver_KS   runner                   783.28 1        783.28 99.77  
+ ESolver_KS   scf_loop                 782.14 1        782.14 99.63  
+ ElecState    cal_delta_eband          190.58 26       7.33   24.27  
+ HSolverLCAO  solve                    485.79 13       37.37  61.88  
+ HamiltLCAO   updateHk                 449.28 52       8.64   57.23  
+ OperatorLCAO init                     449.28 260      1.73   57.23  
+ Veff         contributeHR             449.19 13       34.55  57.21  
+ Gint         cal_gint_vl              169.00 13       13.00  21.53  
+ Gint_k       transfer_pvpR            169.00 13       13.00  21.53  
+ Gint         cal_gint_vl_jspin_nspin4 280.19 13       21.55  35.69  
+ LCAO_domain  dm2rho                   34.41  13       2.65   4.38   
+ Gint         dm_2d_to_gint            104.49 39       2.68   13.31  
+ LCAO_domain  dm2jspin                 104.22 13       8.02   13.27  
+ Gint         cal_gint_jspin           104.21 13       8.02   13.27  
+---------------------------------------------------------------------
+
+
+ NAME-------------------------|MEMORY(MB)------------------
+                         total           1040
+                    ORB::Jl(x)          429.8
+      TwoCenterTable: Nonlocal          103.9
+       TwoCenterTable: Kinetic          78.41
+       TwoCenterTable: Overlap          78.41
+                      Chg::j_r          37.54
+                 Chg::j_r_save          37.54
+                       Pot::vj          37.54
+                Pot::vj_smooth          37.54
+                    HContainer          26.63
+                      Chg::rho          16.69
+                 Chg::rho_save          16.69
+                     Pot::veff          16.69
+              Pot::veff_smooth          16.69
+                     Pot::vofk          16.69
+              Pot::vofk_smooth          16.69
+                HamiltLCAO::hR           8.43
+                HamiltLCAO::sR           8.43
+                  SF::strucFac          6.858
+                     Chg::rhog          6.858
+                Chg::rhog_save          6.858
+                    Chg::kin_r          6.858
+               Chg::kin_r_save          6.858
+            DensityMatrix::DMR          4.333
+                 Chg::rho_core          4.171
+                 Pot::veff_fix          4.171
+                  PW_B_K::gcar          2.618
+                RealGauntTable          1.889
+                Chg::rhog_core          1.715
+            DensityMatrix::DMK          1.448
+ -------------   < 1.0 MB has been ignored ----------------
+ ----------------------------------------------------------
+
+ Start  Time  : Sun Dec 27 00:03:46 2026
+ Finish Time  : Sun Dec 27 00:16:52 2026
+ Total  Time  : 0 h 13 mins 6 secs 

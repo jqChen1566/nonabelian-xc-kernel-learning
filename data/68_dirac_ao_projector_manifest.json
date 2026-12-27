@@ -1,0 +1,216 @@
+{
+  "basis": "x2c-SVPAll uncontracted",
+  "cartesian": true,
+  "unit": "Bohr",
+  "operator": "spatial AO indicator of atom A on both large and small AO shells (LL+SS), diagonal in 4c spatial AO basis",
+  "fockmat_slot": {
+    "0": 1,
+    "z": 2,
+    "y": 3,
+    "x": 4
+  },
+  "molecules": {
+    "HI": {
+      "checkpoint": "data/dirac_external/HI_4c_local_nucpot_HI_x2c_svpall_uncontracted_nosym.h5",
+      "aobasis_dim": 409,
+      "nz": 4,
+      "groups": [
+        {
+          "key": "1",
+          "nao": 121,
+          "offset": 0
+        },
+        {
+          "key": "2",
+          "nao": 288,
+          "offset": 121
+        }
+      ],
+      "operators": {
+        "H_0": {
+          "label": "CH0HI",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock\\HI\\CH0HI",
+          "size_bytes": 5353098,
+          "sha256": "1b18a95b6df9e37c3c7e2f42a87e7fac79a0ac7992f343e7467a04a55d663348",
+          "slot": 1,
+          "n_weight": 26
+        },
+        "H_x": {
+          "label": "SHXHI",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock\\HI\\SHXHI",
+          "size_bytes": 5353098,
+          "sha256": "ecaae32143ee1e687fce67e7db26f35ba9574a2f661ccb848fc2538437acd48a",
+          "slot": 4,
+          "n_weight": 26
+        },
+        "H_y": {
+          "label": "SHYHI",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock\\HI\\SHYHI",
+          "size_bytes": 5353098,
+          "sha256": "8e41d79ebcc84e7910d226f66e54542a2aeb52e6af0b61ae46c49b5ccb1df404",
+          "slot": 3,
+          "n_weight": 26
+        },
+        "H_z": {
+          "label": "SHZHI",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock\\HI\\SHZHI",
+          "size_bytes": 5353098,
+          "sha256": "14396dc7f21369fa297c7aba9849d173c054df3fde9228ee9402bca78ebd28c4",
+          "slot": 2,
+          "n_weight": 26
+        },
+        "I_0": {
+          "label": "CI0HI",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock\\HI\\CI0HI",
+          "size_bytes": 5353098,
+          "sha256": "1fd12af96dc6fff53b23fde300bd4965f7169a9d086aeafe413b65db34a9d5cb",
+          "slot": 1,
+          "n_weight": 383
+        },
+        "I_x": {
+          "label": "SIXHI",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock\\HI\\SIXHI",
+          "size_bytes": 5353098,
+          "sha256": "babf140bc15f281d96a0b64bccc695d25597bdbc3a70ba7f372f27314f4fdfdd",
+          "slot": 4,
+          "n_weight": 383
+        },
+        "I_y": {
+          "label": "SIYHI",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock\\HI\\SIYHI",
+          "size_bytes": 5353098,
+          "sha256": "666b10f482f1d5eca03f97f4f578aaad2793f031dbd9378d3b60fba9e173465d",
+          "slot": 3,
+          "n_weight": 383
+        },
+        "I_z": {
+          "label": "SIZHI",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock\\HI\\SIZHI",
+          "size_bytes": 5353098,
+          "sha256": "e163e27b5417e741f9923cb715d15850b479bbcd4722fe0ed73714f401782eb7",
+          "slot": 2,
+          "n_weight": 383
+        }
+      },
+      "labels": {
+        "H": {
+          "full_weight_count": 26,
+          "large_weight_count": 7
+        },
+        "I": {
+          "full_weight_count": 383,
+          "large_weight_count": 114
+        }
+      }
+    },
+    "HAt": {
+      "checkpoint": "data/dirac_external/HAt_4c_local_nucpot_HAt_x2c_svpall_uncontracted_nosym.h5",
+      "aobasis_dim": 722,
+      "nz": 4,
+      "groups": [
+        {
+          "key": "1",
+          "nao": 219,
+          "offset": 0
+        },
+        {
+          "key": "2",
+          "nao": 503,
+          "offset": 219
+        }
+      ],
+      "operators": {
+        "H_0": {
+          "label": "CH0HA",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock\\HAt\\CH0HA",
+          "size_bytes": 16681194,
+          "sha256": "a09fe939c4760e6db5925b10d3cabee54c0c5ec3f708bd2a55dbc370fb9e2f41",
+          "slot": 1,
+          "n_weight": 26
+        },
+        "H_x": {
+          "label": "SHXHA",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock\\HAt\\SHXHA",
+          "size_bytes": 16681194,
+          "sha256": "54a31bc29bb34290fa91e14b6c49ee0db557d92a1f72e41ad88c32a8a96f30c1",
+          "slot": 4,
+          "n_weight": 26
+        },
+        "H_y": {
+          "label": "SHYHA",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock\\HAt\\SHYHA",
+          "size_bytes": 16681194,
+          "sha256": "05227eecaf6b4d22ba43f691c62b1452d6697f599d51d0dbe34e50143e07334f",
+          "slot": 3,
+          "n_weight": 26
+        },
+        "H_z": {
+          "label": "SHZHA",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock\\HAt\\SHZHA",
+          "size_bytes": 16681194,
+          "sha256": "93175eed657bc78387e6a68a78f4c026778cfe4f948fb2da40d9f8a7a413302f",
+          "slot": 2,
+          "n_weight": 26
+        },
+        "At_0": {
+          "label": "CA0HA",
+          "component": "0",
+          "path": "work\\dirac_stage\\fock\\HAt\\CA0HA",
+          "size_bytes": 16681194,
+          "sha256": "aded89746da19554b680f99cedc522dad685b262126dff68f37d597ef52f37e5",
+          "slot": 1,
+          "n_weight": 696
+        },
+        "At_x": {
+          "label": "SAXHA",
+          "component": "x",
+          "path": "work\\dirac_stage\\fock\\HAt\\SAXHA",
+          "size_bytes": 16681194,
+          "sha256": "c392384d0c05523cf4683e55e50d9d0c6f3ab4894b94e637b12c46331d36a7a4",
+          "slot": 4,
+          "n_weight": 696
+        },
+        "At_y": {
+          "label": "SAYHA",
+          "component": "y",
+          "path": "work\\dirac_stage\\fock\\HAt\\SAYHA",
+          "size_bytes": 16681194,
+          "sha256": "e9f7c8eec14e61f72aafcbcac110dbb67904f79c2c3f3bf684f3d7bd4cf79713",
+          "slot": 3,
+          "n_weight": 696
+        },
+        "At_z": {
+          "label": "SAZHA",
+          "component": "z",
+          "path": "work\\dirac_stage\\fock\\HAt\\SAZHA",
+          "size_bytes": 16681194,
+          "sha256": "57fd590b31407cf06fbdbf47095ce39629663e08678596a27eda792804f69666",
+          "slot": 2,
+          "n_weight": 696
+        }
+      },
+      "labels": {
+        "H": {
+          "full_weight_count": 26,
+          "large_weight_count": 7
+        },
+        "At": {
+          "full_weight_count": 696,
+          "large_weight_count": 212
+        }
+      }
+    }
+  }
+}
